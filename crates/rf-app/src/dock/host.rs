@@ -218,6 +218,8 @@ pub struct Changes {
     pub status: bool,
     /// The left island's search.
     pub search: bool,
+    /// 3Efiles: the side islands' rows read the other way now (`apps_rtl`, `layout::sides_active`).
+    pub sides_rtl: bool,
     pub autohide: bool,
     pub opaque: bool,
     pub magnify: bool,
@@ -236,6 +238,7 @@ pub fn changes(old: &Prefs, new: &Prefs) -> Changes {
         side_size: old.side_same != new.side_same || old.side_size != new.side_size,
         status: old.status != new.status || old.position != new.position,
         search: old.search != new.search || old.start_main_only != new.start_main_only || old.position != new.position,
+        sides_rtl: old.apps_rtl != new.apps_rtl,
         autohide: old.autohide != new.autohide,
         opaque: old.effective_plain() != new.effective_plain(),
         magnify: old.magnify != new.magnify,
@@ -534,6 +537,8 @@ fn geo_for(mon: &MonitorInfo, area: Rect, widths: Widths, size: f32, side_size: 
     // island may grow into is the same on both sides, so it is measured on the islands as laid out.
     let mirror = layout::mirrored() && edge == DockEdge::Bottom;
     layout::set_mirror_active(mirror);
+    // (and the side islands' own rows read right to left only on a bottom dock: on a side one they are columns)
+    layout::set_sides_edge_bottom(edge == DockEdge::Bottom);
     let islands = if mirror { layout::mirror_islands(natural, area) } else { natural };
     Geo {
         scale,
@@ -2580,6 +2585,18 @@ fn apply_reloaded(fresh: Option<Settings>, stamp: Option<SystemTime>, cx: &mut A
             resync_glass_of(id, cx);
         }
     }
+    if ch.sides_rtl {
+        // 3Efiles: the side islands' rows turn round with the apps (`layout::sides_active`): they are drawn again, and so is the tray
+        // strip, whose cells are told to the programs where they now stand
+        super::panel::close(rf_win::dock::panel::CloseCause::LayoutChanged, cx);
+        super::tray_strip::layout_changed(cx);
+        for island in left_islands(cx) {
+            island.update(cx, |v, cx| v.search_setting_changed(cx));
+        }
+        for right in right_islands(cx) {
+            right.update(cx, |v, cx| v.drives_changed(cx));
+        }
+    }
     if ch.status {
         // the right island's own buttons have another order, or one was hidden or shown: its width and its picture follow
         for right in right_islands(cx) {
@@ -3248,8 +3265,8 @@ mod tests {
     fn the_switch_for_the_position_changes_the_weather_source_like_the_city_does() {
         let base = prefs(true, "Ankara");
         let located = Prefs { location: true, ..base.clone() };
-        assert_eq!(changes(&base, &located), Changes { reserve: false, city: true, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
-        assert_eq!(changes(&located, &located), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &located), Changes { reserve: false, city: true, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&located, &located), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
         // off by default, and the settings carry it through
         assert!(!Prefs::of(&Settings::default()).location);
         assert!(Prefs::of(&Settings { dock_weather_location: true, ..Default::default() }).location);
@@ -3258,14 +3275,14 @@ mod tests {
     #[test]
     fn only_what_changed_is_applied() {
         let base = prefs(true, "Ankara");
-        assert_eq!(changes(&base, &base), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
-        assert_eq!(changes(&base, &prefs(false, "Ankara")), Changes { reserve: true, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
-        assert_eq!(changes(&base, &prefs(true, "İzmir")), Changes { reserve: false, city: true, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
-        assert_eq!(changes(&base, &prefs(false, "")), Changes { reserve: true, city: true, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &base), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &prefs(false, "Ankara")), Changes { reserve: true, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &prefs(true, "İzmir")), Changes { reserve: false, city: true, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &prefs(false, "")), Changes { reserve: true, city: true, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
         let still = Prefs { magnify: crate::settings::DockMagnify::Off, ..base.clone() };
         assert!(changes(&base, &still).magnify, "issue 2431: the running dock redraws the icons when magnification changes");
         let bigger = Prefs { size: crate::dock::size_pref::DockSizePref::from_permille(1200), ..base.clone() };
-        assert_eq!(changes(&base, &bigger), Changes { reserve: false, city: false, size: true, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &bigger), Changes { reserve: false, city: false, size: true, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
     }
 
     /// What a window has before the first layout is the layout's own margins, times the dock's size factor.
@@ -3296,10 +3313,10 @@ mod tests {
     fn the_switch_and_the_apps_rule_are_changes_the_running_dock_acts_on() {
         let base = prefs(true, "Ankara");
         let off = Prefs { all_monitors: false, ..base.clone() };
-        assert_eq!(changes(&base, &off), Changes { reserve: false, city: false, size: false, monitors: true, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &off), Changes { reserve: false, city: false, size: false, monitors: true, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
         let by_window = Prefs { apps_where: crate::settings::DockAppsWhere::Window, ..base.clone() };
-        assert_eq!(changes(&base, &by_window), Changes { reserve: false, city: false, size: false, monitors: false, apps: true, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
-        assert_eq!(changes(&base, &base), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &by_window), Changes { reserve: false, city: false, size: false, monitors: false, apps: true, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &base), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
     }
 
     #[test]
@@ -3307,11 +3324,11 @@ mod tests {
         let base = prefs(true, "Ankara");
         assert!(changes(&base, &Prefs { window_titles: true, ..base.clone() }).apps, "task buttons lay the middle island out again");
         let tall = Prefs { side_tall: true, ..base.clone() };
-        assert_eq!(changes(&base, &tall), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: true, side_size: false, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &tall), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: true, side_size: false, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
         let bigger_sides = Prefs { side_size: 125, ..base.clone() };
-        assert_eq!(changes(&base, &bigger_sides), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: true, status: false, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &bigger_sides), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: true, status: false, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
         let reordered = Prefs { status: [vec!["volume".into()], Vec::new()], ..base.clone() };
-        assert_eq!(changes(&base, &reordered), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: true, search: false, autohide: false, opaque: false, magnify: false, opacity: false });
+        assert_eq!(changes(&base, &reordered), Changes { reserve: false, city: false, size: false, monitors: false, apps: false, side: false, side_size: false, status: true, search: false, sides_rtl: false, autohide: false, opaque: false, magnify: false, opacity: false });
         let hidden = Prefs { status: [Vec::new(), vec!["security".into()]], ..base.clone() };
         assert!(changes(&base, &hidden).status);
         // off and untouched by default, and the settings carry them through

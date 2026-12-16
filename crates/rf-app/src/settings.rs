@@ -3129,6 +3129,7 @@ impl Settings {
         #[cfg(not(test))]
         gpui_kit::set_layout_rtl(rtl && self.rtl_windows);
         rf_win::dock::layout::set_mirrored(rtl && self.mirror_dock_rtl);
+        rf_win::dock::layout::set_sides_reversed(self.rtl_dock_apps_active());
         crate::aliases::set(self.folder_aliases.clone());
         crate::quick_search::set_file_search_options(self.show_hidden, self.quick_search_file_limit());
         rf_win::openrules::set(self.open_rules.clone());

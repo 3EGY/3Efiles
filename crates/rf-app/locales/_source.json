@@ -20819,9 +20819,9 @@
   "en": "Line the Dock's icons up from the right"
  },
  {
-  "id": "585eceed",
-  "key": "Sabitlenen uygulamalar sağdan başlar. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
-  "tr": "Sabitlenen uygulamalar sağdan başlar. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
-  "en": "Pinned apps start at the right. While this is on, icons cannot be dragged into another order."
+  "id": "3cc38dcb",
+  "key": "Sabitlenen uygulamalar sağdan başlar; Başlat ve saat adaları da sağdan sola dizilir. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
+  "tr": "Sabitlenen uygulamalar sağdan başlar; Başlat ve saat adaları da sağdan sola dizilir. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
+  "en": "Pinned apps start at the right; the Start and clock islands also read right to left. While this is on, icons cannot be dragged into another order."
  }
 ]

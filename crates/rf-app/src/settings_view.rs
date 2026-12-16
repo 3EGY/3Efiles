@@ -2046,7 +2046,7 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                     p,
                     L::ArrowDownWideNarrow,
                     t!("Dock simgelerini sağdan sola diz"),
-                    Some(t!("Sabitlenen uygulamalar sağdan başlar. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.")),
+                    Some(t!("Sabitlenen uygulamalar sağdan başlar; Başlat ve saat adaları da sağdan sola dizilir. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.")),
                     sw("rtl-dock-apps", p, s.rtl_dock_apps, |s, v| s.rtl_dock_apps = v),
                 ),
             ];

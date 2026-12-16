@@ -81,6 +81,38 @@ pub fn mirror_active() -> bool {
     MIRROR_ACTIVE.load(std::sync::atomic::Ordering::Relaxed)
 }
 
+/// 3Efiles: the side islands' own rows read right to left (Settings › General › Language, "Dock simgelerini sağdan sola diz"): the
+/// left island has Start at its right end and the weather at its left, the right island the notifications and the clock at its left
+/// end and the tray at its right. The setting (`set_sides_reversed`) and whether the dock now lies along the bottom
+/// (`set_sides_edge_bottom`, from the host's layout): a side dock's islands are columns, which are not turned round.
+static SIDES_REVERSED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+static SIDES_EDGE_BOTTOM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+
+/// Settings: the side islands' rows read right to left (a right-to-left interface with the dock's icons from the right).
+pub fn set_sides_reversed(on: bool) {
+    SIDES_REVERSED.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// The host's layout: the dock lies along the bottom of the screen.
+pub fn set_sides_edge_bottom(on: bool) {
+    SIDES_EDGE_BOTTOM.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether the side islands draw their rows right to left now, so every place in them is counted from their right edge.
+pub fn sides_active() -> bool {
+    SIDES_REVERSED.load(std::sync::atomic::Ordering::Relaxed) && SIDES_EDGE_BOTTOM.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// `r` mirrored across `glass` sideways: as far from `glass`'s right edge as it was from its left one.
+pub fn flip_in(glass: Rect, r: Rect) -> Rect {
+    Rect::from_xywh(glass.left + glass.right - r.right, r.top, r.width(), r.height())
+}
+
+/// The device pixel column `x` mirrored across `glass` (the same pixel counted from the other edge).
+pub fn flip_x_in(glass: Rect, x: i32) -> i32 {
+    glass.left + glass.right - 1 - x
+}
+
 /// The islands mirrored across `work` (a bottom dock's area): each rectangle keeps its size and its distance from the far edge.
 pub fn mirror_islands(islands: Islands, work: Rect) -> Islands {
     let flip = |r: Rect| Rect::from_xywh(work.left + work.right - r.right, r.top, r.width(), r.height());
@@ -429,6 +461,19 @@ mod tests {
         assert!(m.right.right < m.middle.left && m.middle.right < m.left.left, "{m:?}");
         assert_eq!((m.left.width(), m.middle.width(), m.right.width()), (natural.left.width(), natural.middle.width(), natural.right.width()));
         assert_eq!(mirror_islands(m, work), natural, "mirrored twice: as it was");
+    }
+
+    /// 3Efiles: a box mirrored across the glass keeps its size, swaps its distances from the two edges, and comes back when mirrored
+    /// again; a pixel column does the same.
+    #[test]
+    fn a_box_mirrored_in_the_glass_swaps_its_distances_from_the_edges() {
+        let glass = Rect::from_xywh(100, 900, 300, 48);
+        let cell = Rect::from_xywh(108, 908, 32, 32);
+        let m = flip_in(glass, cell);
+        assert_eq!((m.left, m.right, m.top, m.bottom), (360, 392, 908, 940));
+        assert_eq!(flip_in(glass, m), cell);
+        assert_eq!(flip_x_in(glass, glass.left), glass.right - 1);
+        assert_eq!(flip_x_in(glass, flip_x_in(glass, 123)), 123);
     }
 
     const W: Widths = Widths { left: 330.0, middle: 600.0, right: 280.0 };
