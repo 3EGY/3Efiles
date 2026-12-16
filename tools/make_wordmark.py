@@ -1,4 +1,4 @@
-"""Writes crates/rf-app/assets/rustyfiles-wordmark.svg: the logo (assets/rustyfiles.svg) beside the name, "rusty" in ink and
+"""Writes crates/rf-app/assets/rustyfiles-wordmark.svg: the logo (assets/rustyfiles.svg) beside the name, "3E" in ink and
 "files" in ember, with the letters drawn as outlines from Bricolage Grotesque 96pt SemiBold (assets/fonts), so the file is the
 whole picture on its own: no font needed to show it. The speed test card and the About page draw it; the site and posts can
 use it as it is.
@@ -49,7 +49,7 @@ def main():
     baseline = LOGO_SIZE * 0.80
     x = LOGO_SIZE + GAP
     parts = []
-    for word, colour in (("rusty", INK), ("files", EMBER)):
+    for word, colour in (("3E", INK), ("files", EMBER)):
         pen = SVGPathPen(glyphs)
         for gid, adv, xo, yo in shape(data, word):
             # font units have y up; the SVG has y down
@@ -63,7 +63,7 @@ def main():
     m = re.search(r'<svg[^>]*viewBox="([^"]+)"[^>]*>(.*)</svg>', logo, re.S)
     view, body = m.group(1), m.group(2).strip()
     out = (
-        "<!-- rustyfiles wordmark: the logo and the name, letters as outlines (Bricolage Grotesque, SIL OFL 1.1, see fonts/OFL.txt). "
+        "<!-- 3Efiles wordmark: the logo and the name, letters as outlines (Bricolage Grotesque, SIL OFL 1.1, see fonts/OFL.txt). "
         "Made by tools/make_wordmark.py. -->\n"
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.1f} {LOGO_SIZE:.0f}">\n'
         f'<svg x="0" y="0" width="{LOGO_SIZE:.0f}" height="{LOGO_SIZE:.0f}" viewBox="{view}">\n{body}\n</svg>\n'

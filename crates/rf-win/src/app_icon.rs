@@ -9,8 +9,8 @@ use std::path::{Path, PathBuf};
 
 use crate::shortcut;
 
-/// The name Velopack gives the shortcuts (the package title).
-const LINK: &str = "rustyfiles.lnk";
+/// The name Velopack gives the shortcuts (the package title, `--packTitle 3Efiles` in release.yml).
+const LINK: &str = "3Efiles.lnk";
 
 /// The places rustyfiles' shortcuts are kept in: the Start menu's programs, the desktop, the taskbar's pins.
 pub fn candidates() -> Vec<PathBuf> {

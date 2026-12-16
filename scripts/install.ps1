@@ -27,8 +27,8 @@ function Set-Verb($key, $command) {
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 $dest = Join-Path $env:LOCALAPPDATA "Programs\rustyfiles"
-$startMenu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\rustyfiles.lnk"
-$desktopLnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "rustyfiles.lnk"
+$startMenu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\3Efiles.lnk"
+$desktopLnk = Join-Path ([Environment]::GetFolderPath("Desktop")) "3Efiles.lnk"
 
 if ($Uninstall) {
     Get-Process rustyfiles, directlook -ErrorAction SilentlyContinue | Stop-Process
