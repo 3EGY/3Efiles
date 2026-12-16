@@ -2019,7 +2019,7 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
             L::PanelBottom,
             t!("Dock'u da yansıt"),
             Some(t!("Arayüz sağdan sola iken alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.")),
-            sw("dock-mirror", p, s.dock_mirrored, |s, v| s.dock_mirrored = v),
+            sw("dock-mirror", p, s.mirror_dock_rtl, |s, v| s.mirror_dock_rtl = v),
         ),
         card(
             p,

@@ -1001,7 +1001,7 @@ pub struct Settings {
     /// 3Efiles: the windows' direction (Settings › General › Language): follow the language, or always right / left to right.
     pub layout_direction: LayoutDirection,
     /// 3Efiles: in a right-to-left layout the bottom dock is mirrored too: Start and search at the right end, the clock at the left.
-    pub dock_mirrored: bool,
+    pub mirror_dock_rtl: bool,
     pub default_view: DefaultView,
     /// The size a folder without a layout of its own opens at (Discussion 730): the row size of Details and List, and the tile size
     /// of the grid, as indexes of their size steps (0 the smallest, 4 the largest).
@@ -2126,7 +2126,7 @@ impl Default for Settings {
             theme: ThemePref::System,
             language: Lang::from_code("ar"),
             layout_direction: LayoutDirection::Auto,
-            dock_mirrored: true,
+            mirror_dock_rtl: true,
             default_view: DefaultView::Adaptive,
             default_row_size: 1,
             default_grid_size: 2,
@@ -3124,7 +3124,7 @@ impl Settings {
         let rtl = self.layout_direction.is_rtl(crate::i18n::active());
         #[cfg(not(test))]
         gpui_kit::set_layout_rtl(rtl);
-        rf_win::dock::layout::set_mirrored(rtl && self.dock_mirrored);
+        rf_win::dock::layout::set_mirrored(rtl && self.mirror_dock_rtl);
         crate::aliases::set(self.folder_aliases.clone());
         crate::quick_search::set_file_search_options(self.show_hidden, self.quick_search_file_limit());
         rf_win::openrules::set(self.open_rules.clone());
