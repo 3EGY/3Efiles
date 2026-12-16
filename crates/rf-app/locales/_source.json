@@ -20777,33 +20777,51 @@
   "en": "Safe to remove"
  },
  {
-  "id": "ea898faa",
-  "key": "Arayüz yönü",
-  "tr": "Arayüz yönü",
-  "en": "Interface direction"
+  "id": "fce8a705",
+  "key": "Sağdan sola düzen (RTL)",
+  "tr": "Sağdan sola düzen (RTL)",
+  "en": "Right-to-left layout (RTL)"
  },
  {
-  "id": "bb52e947",
-  "key": "Otomatik: Arapça, İbranice ve Farsça için sağdan sola. Pencereler yansıtılır: kenar çubuğu sağa, düğmeler ve sütunlar ters sıraya geçer.",
-  "tr": "Otomatik: Arapça, İbranice ve Farsça için sağdan sola. Pencereler yansıtılır: kenar çubuğu sağa, düğmeler ve sütunlar ters sıraya geçer.",
-  "en": "Automatic: right to left for Arabic, Hebrew and Persian. The windows are mirrored: the sidebar goes to the right, buttons and columns turn round."
+  "id": "b1f4a21d",
+  "key": "Arapça gibi sağdan sola yazılan diller için. Açıkken aşağıdaki seçenekler neyin yansıtılacağını belirler.",
+  "tr": "Arapça gibi sağdan sola yazılan diller için. Açıkken aşağıdaki seçenekler neyin yansıtılacağını belirler.",
+  "en": "For languages written right to left, such as Arabic. While it is on, the options below choose what is mirrored."
  },
  {
-  "id": "87159bc1",
-  "key": "Otomatik (dile göre)",
-  "tr": "Otomatik (dile göre)",
-  "en": "Automatic (by language)"
+  "id": "dba57fad",
+  "key": "Pencereleri yansıt",
+  "tr": "Pencereleri yansıt",
+  "en": "Mirror the windows"
  },
  {
-  "id": "b0d82123",
-  "key": "Dock'u da yansıt",
-  "tr": "Dock'u da yansıt",
-  "en": "Mirror the Dock too"
+  "id": "e566fe17",
+  "key": "Kenar çubuğu sağa, pencere düğmeleri sola geçer; düğmeler ve sütunlar ters sıraya girer.",
+  "tr": "Kenar çubuğu sağa, pencere düğmeleri sola geçer; düğmeler ve sütunlar ters sıraya girer.",
+  "en": "The sidebar goes to the right and the window buttons to the left; buttons and columns turn round."
  },
  {
-  "id": "30c120a0",
-  "key": "Arayüz sağdan sola iken alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.",
-  "tr": "Arayüz sağdan sola iken alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.",
-  "en": "While the interface is right to left, Start and search go to the right end of the bottom Dock, the clock and the notifications to the left end."
+  "id": "c7e9f3d3",
+  "key": "Dock'un iki ucunu değiştir",
+  "tr": "Dock'un iki ucunu değiştir",
+  "en": "Swap the Dock's ends"
+ },
+ {
+  "id": "04587638",
+  "key": "Alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.",
+  "tr": "Alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.",
+  "en": "On the bottom Dock, Start and search go to the right end, the clock and the notifications to the left end."
+ },
+ {
+  "id": "6371f9a0",
+  "key": "Dock simgelerini sağdan sola diz",
+  "tr": "Dock simgelerini sağdan sola diz",
+  "en": "Line the Dock's icons up from the right"
+ },
+ {
+  "id": "585eceed",
+  "key": "Sabitlenen uygulamalar sağdan başlar. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
+  "tr": "Sabitlenen uygulamalar sağdan başlar. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
+  "en": "Pinned apps start at the right. While this is on, icons cannot be dragged into another order."
  }
 ]

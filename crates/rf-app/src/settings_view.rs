@@ -1996,31 +1996,6 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 |s, v| s.language = v,
             ),
         ),
-        // 3Efiles: the direction of the windows, and whether the dock follows it
-        card(
-            p,
-            L::ArrowLeftRight,
-            t!("Arayüz yönü"),
-            Some(t!("Otomatik: Arapça, İbranice ve Farsça için sağdan sola. Pencereler yansıtılır: kenar çubuğu sağa, düğmeler ve sütunlar ters sıraya geçer.")),
-            dropdown(
-                "layout-dir",
-                p,
-                s.layout_direction,
-                vec![
-                    (settings::LayoutDirection::Auto, t!("Otomatik (dile göre)").into()),
-                    (settings::LayoutDirection::Rtl, t!("Sağdan sola").into()),
-                    (settings::LayoutDirection::Ltr, t!("Soldan sağa").into()),
-                ],
-                |s, v| s.layout_direction = v,
-            ),
-        ),
-        card(
-            p,
-            L::PanelBottom,
-            t!("Dock'u da yansıt"),
-            Some(t!("Arayüz sağdan sola iken alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.")),
-            sw("dock-mirror", p, s.mirror_dock_rtl, |s, v| s.mirror_dock_rtl = v),
-        ),
         card(
             p,
             L::CalendarClock,
@@ -2039,6 +2014,47 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
             ),
         ),
     ];
+    // 3Efiles: the right-to-left layout, for a right-to-left language only; what it mirrors shows while it is on
+    if s.rtl_language() {
+        v.insert(
+            1,
+            card(
+                p,
+                L::ArrowLeftRight,
+                t!("Sağdan sola düzen (RTL)"),
+                Some(t!("Arapça gibi sağdan sola yazılan diller için. Açıkken aşağıdaki seçenekler neyin yansıtılacağını belirler.")),
+                sw("rtl", p, s.rtl_enabled, |s, v| s.rtl_enabled = v),
+            ),
+        );
+        if s.rtl_enabled {
+            let rows = [
+                card(
+                    p,
+                    L::AppWindow,
+                    t!("Pencereleri yansıt"),
+                    Some(t!("Kenar çubuğu sağa, pencere düğmeleri sola geçer; düğmeler ve sütunlar ters sıraya girer.")),
+                    sw("rtl-windows", p, s.rtl_windows, |s, v| s.rtl_windows = v),
+                ),
+                card(
+                    p,
+                    L::PanelBottom,
+                    t!("Dock'un iki ucunu değiştir"),
+                    Some(t!("Alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.")),
+                    sw("rtl-dock", p, s.mirror_dock_rtl, |s, v| s.mirror_dock_rtl = v),
+                ),
+                card(
+                    p,
+                    L::ArrowDownWideNarrow,
+                    t!("Dock simgelerini sağdan sola diz"),
+                    Some(t!("Sabitlenen uygulamalar sağdan başlar. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.")),
+                    sw("rtl-dock-apps", p, s.rtl_dock_apps, |s, v| s.rtl_dock_apps = v),
+                ),
+            ];
+            for (k, row) in rows.into_iter().enumerate() {
+                v.insert(2 + k, row);
+            }
+        }
+    }
     let startup_dd = dropdown(
         "startup",
         p,
