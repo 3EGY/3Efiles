@@ -756,7 +756,7 @@ mod tests {
         s.first_start_ms = now - 15 * DAY_MS;
         s.starts = 40;
         assert!(!donate_due(&s), "3Efiles never asks for a coffee");
-        let donate_due = donate_schedule_due;
+        let donate_due = super::donate_schedule_due;
         s.starts = 39;
         assert!(!donate_due(&s)); // too few starts
         s.starts = 40;
