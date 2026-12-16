@@ -975,7 +975,7 @@ pub enum DialogPlacement {
 #[serde(default)]
 pub struct Settings {
     pub theme: ThemePref,
-    /// UI language (`system` follows the Windows UI language).
+    /// UI language (`system` follows the Windows UI language). 3Efiles starts in Arabic; Settings can change it.
     pub language: Lang,
     pub default_view: DefaultView,
     /// The size a folder without a layout of its own opens at (Discussion 730): the row size of Details and List, and the tile size
@@ -2099,7 +2099,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             theme: ThemePref::System,
-            language: Lang::System,
+            language: Lang::from_code("ar"),
             default_view: DefaultView::Adaptive,
             default_row_size: 1,
             default_grid_size: 2,
