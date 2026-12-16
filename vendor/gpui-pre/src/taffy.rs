@@ -382,7 +382,7 @@ impl TaffyLayoutEngine {
                 // 3Efiles: right to left, the child stands mirrored inside its parent (see rtl.rs)
                 if crate::layout_rtl() && self.mirrors(id) {
                     let parent_layout = self.taffy.layout(parent_id.into()).expect(EXPECT_MESSAGE);
-                    let across = parent_layout.size.width.max(parent_layout.content_size.width);
+                    let across = parent_layout.size.width + parent_layout.scroll_width();
                     location.x = crate::rtl::mirrored_x(location.x, layout_size.width, across);
                 }
                 parent_origin + Point::from(location)
