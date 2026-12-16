@@ -73,7 +73,7 @@ impl Lang {
     /// Every language offered: Turkish, English, then the locale files, by name. Right-to-left
     /// languages are offered too: the GPUI fork places the glyphs of a right-to-left run from the
     /// right (its FORK.md, "Right-to-left glyph runs"), so Arabic, Hebrew and Persian words read
-    /// the right way. The window's layout itself stays left to right.
+    /// the right way, and [`set`] lays the windows out mirrored for them.
     pub fn all() -> Vec<Lang> {
         let mut v = vec![Lang::Tr, Lang::En];
         let mut others: Vec<Lang> = (0..LOCALES.len() as u16).map(Lang::Other).collect();
@@ -232,6 +232,10 @@ pub fn set(lang: Lang) {
     TEST_ACTIVE.set(Some(code));
     #[cfg(not(test))]
     ACTIVE.store(code, Ordering::Relaxed);
+    // 3Efiles: a right-to-left language lays the windows out mirrored (vendor/gpui-pre/src/rtl.rs). Not in a test build: one test
+    // goes through every language while others lay elements out on their own threads, and the setting is the process's.
+    #[cfg(not(test))]
+    gpui_kit::set_layout_rtl(l.is_rtl());
     rf_core::format::set_english(l != Lang::Tr);
     rf_core::format::set_relative_words(relative_words);
     // (the size names of the language, where it has its own: issue 283, "МБ instead of MB" in Russian)
