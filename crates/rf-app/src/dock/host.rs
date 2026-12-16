@@ -3235,7 +3235,10 @@ mod tests {
     #[test]
     fn preferences_come_from_the_settings_trimmed() {
         let s = Settings { dock_reserve: false, dock_weather_city: "  Erzincan ".into(), ..Default::default() };
-        assert_eq!(Prefs::of(&s), prefs(false, "Erzincan"));
+        // (3Efiles starts in Arabic with the right-to-left layout on: the dock's ends swap and its apps line up from the right)
+        assert_eq!(Prefs::of(&s), Prefs { mirror: true, apps_rtl: true, ..prefs(false, "Erzincan") });
+        let ltr = Settings { rtl_enabled: false, ..s.clone() };
+        assert_eq!(Prefs::of(&ltr), prefs(false, "Erzincan"), "the RTL switch off: the dock as it always was");
         let d = Prefs::of(&Settings::default());
         assert!(d.reserve);
         assert!(d.city.is_empty());
