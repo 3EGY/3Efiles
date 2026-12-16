@@ -1062,6 +1062,9 @@ fn open_output_devices(cx: &mut App) {
 
 impl Render for RightIsland {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        // 3Efiles: an island counts its clicks, its magnification and its region from its left edge, so its own layout stays left
+        // to right in a right-to-left interface; the dock mirrors where the islands stand instead (host.rs, `geo_for`)
+        window.keep_left_to_right(true);
         let (pal, fallback) = super::host::frame_palette(&self.glass, window);
         // While a panel's glass has grown out of this island (grow_host.rs) the island's own glass is put away and the whole row stays on
         // the panel's glass: the island paints no fill of its own over it (nothing of the row fades, so no frames are asked for).

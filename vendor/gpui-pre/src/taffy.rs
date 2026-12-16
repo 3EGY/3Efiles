@@ -35,6 +35,8 @@ pub struct TaffyLayoutEngine {
     absolute_outer_origins: FxHashMap<LayoutId, Point<f32>>,
     computed_layouts: FxHashSet<LayoutId>,
     layout_bounds_scratch_space: Vec<LayoutId>,
+    /// 3Efiles: this window keeps a left-to-right layout while the others are right to left (`Window::keep_left_to_right`).
+    pub(crate) left_to_right: bool,
 }
 
 const EXPECT_MESSAGE: &str = "we should avoid taffy layout errors by construction if possible";
@@ -49,6 +51,7 @@ impl TaffyLayoutEngine {
             absolute_outer_origins: FxHashMap::default(),
             computed_layouts: FxHashSet::default(),
             layout_bounds_scratch_space: Vec::new(),
+            left_to_right: false,
         }
     }
 
@@ -380,7 +383,7 @@ impl TaffyLayoutEngine {
                     .expect("parent absolute outer origin should be cached");
                 let mut location = layout_location;
                 // 3Efiles: right to left, the child stands mirrored inside its parent (see rtl.rs)
-                if crate::layout_rtl() && self.mirrors(id) {
+                if crate::layout_rtl() && !self.left_to_right && self.mirrors(id) {
                     let parent_layout = self.taffy.layout(parent_id.into()).expect(EXPECT_MESSAGE);
                     let across = parent_layout.size.width + parent_layout.scroll_width();
                     location.x = crate::rtl::mirrored_x(location.x, layout_size.width, across);

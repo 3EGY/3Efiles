@@ -20775,5 +20775,35 @@
   "key": "Çıkarılabilir",
   "tr": "Çıkarılabilir",
   "en": "Safe to remove"
+ },
+ {
+  "id": "ea898faa",
+  "key": "Arayüz yönü",
+  "tr": "Arayüz yönü",
+  "en": "Interface direction"
+ },
+ {
+  "id": "bb52e947",
+  "key": "Otomatik: Arapça, İbranice ve Farsça için sağdan sola. Pencereler yansıtılır: kenar çubuğu sağa, düğmeler ve sütunlar ters sıraya geçer.",
+  "tr": "Otomatik: Arapça, İbranice ve Farsça için sağdan sola. Pencereler yansıtılır: kenar çubuğu sağa, düğmeler ve sütunlar ters sıraya geçer.",
+  "en": "Automatic: right to left for Arabic, Hebrew and Persian. The windows are mirrored: the sidebar goes to the right, buttons and columns turn round."
+ },
+ {
+  "id": "87159bc1",
+  "key": "Otomatik (dile göre)",
+  "tr": "Otomatik (dile göre)",
+  "en": "Automatic (by language)"
+ },
+ {
+  "id": "b0d82123",
+  "key": "Dock'u da yansıt",
+  "tr": "Dock'u da yansıt",
+  "en": "Mirror the Dock too"
+ },
+ {
+  "id": "30c120a0",
+  "key": "Arayüz sağdan sola iken alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.",
+  "tr": "Arayüz sağdan sola iken alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.",
+  "en": "While the interface is right to left, Start and search go to the right end of the bottom Dock, the clock and the notifications to the left end."
  }
 ]

@@ -2473,6 +2473,20 @@ impl ContentMask<Pixels> {
 }
 
 impl Window {
+    /// 3Efiles: keeps this window's layout left to right while the others are mirrored for a right-to-left language
+    /// (`set_layout_rtl`): for a window that works out the places of what it draws itself (a dock island: its clicks and
+    /// magnification are counted from its left edge). Call it when the window is rendered; it lasts as long as the window.
+    pub fn keep_left_to_right(&mut self, on: bool) {
+        if let Some(engine) = self.layout_engine.as_mut() {
+            engine.left_to_right = on;
+        }
+    }
+
+    /// 3Efiles: whether this window is laid out right to left (`set_layout_rtl`, and not `keep_left_to_right`).
+    pub fn is_layout_rtl(&self) -> bool {
+        crate::layout_rtl() && !self.layout_engine.as_ref().is_some_and(|e| e.left_to_right)
+    }
+
     fn mark_view_dirty(&mut self, view_id: EntityId) {
         // Mark ancestor views as dirty. If already in the `dirty_views` set, then all its ancestors
         // should already be dirty.

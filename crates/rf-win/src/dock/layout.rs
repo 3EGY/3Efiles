@@ -54,6 +54,39 @@ pub fn edge_axes(rect: Rect, edge: DockEdge) -> Rect {
     }
 }
 
+/// 3Efiles: the bottom dock mirrored for a right-to-left interface: the left island (Start and search) at the right end of the screen
+/// and the right island (the tray, the clock, the notifications) at the left end, as Windows' own taskbar stands in Arabic. The
+/// setting (`set_mirrored`, from Settings) and whether the layout made now is a bottom one (`set_mirror_active`, from the host's
+/// layout): the panels that open above an island line up with its outer edge and grow from its outer corner only while both hold.
+static MIRRORED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+static MIRROR_ACTIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Settings: mirror the bottom dock (a right-to-left interface and "Mirror the Dock").
+pub fn set_mirrored(on: bool) {
+    MIRRORED.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether the bottom dock is to be mirrored (the setting).
+pub fn mirrored() -> bool {
+    MIRRORED.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// The host's layout: the islands now on screen are mirrored ([`mirrored`] on a bottom dock).
+pub fn set_mirror_active(on: bool) {
+    MIRROR_ACTIVE.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether the islands on screen are mirrored, so a panel's "left" island is the one at the right end.
+pub fn mirror_active() -> bool {
+    MIRROR_ACTIVE.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// The islands mirrored across `work` (a bottom dock's area): each rectangle keeps its size and its distance from the far edge.
+pub fn mirror_islands(islands: Islands, work: Rect) -> Islands {
+    let flip = |r: Rect| Rect::from_xywh(work.left + work.right - r.right, r.top, r.width(), r.height());
+    Islands { left: flip(islands.left), middle: flip(islands.middle), right: flip(islands.right) }
+}
+
 /// Distance of every island's bottom edge from the bottom of the work area, logical px. The same room is kept above the middle island
 /// (`RESERVED_HEIGHT`), so this is both gaps a maximized window's user sees: under the dock and between the dock and the window.
 /// (10, then 6, until a user asked twice for less room above and below the dock.)
@@ -383,6 +416,20 @@ pub fn placement_area_on_edge(work: Rect, band: Option<Rect>, monitor: Rect, edg
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// 3Efiles: a mirrored bottom dock puts Start at the right end and the clock at the left, each island as wide as before and as
+    /// far from the screen's edge as it was from the other one.
+    #[test]
+    fn a_mirrored_dock_swaps_the_ends_and_keeps_the_sizes() {
+        let work = Rect::from_xywh(0, 0, 1920, 1040);
+        let natural = islands(work, 1.0, Widths { left: 300.0, middle: 600.0, right: 200.0 });
+        let m = mirror_islands(natural, work);
+        assert_eq!(m.left.right, work.right - (natural.left.left - work.left));
+        assert_eq!(m.right.left, work.left + (work.right - natural.right.right));
+        assert!(m.right.right < m.middle.left && m.middle.right < m.left.left, "{m:?}");
+        assert_eq!((m.left.width(), m.middle.width(), m.right.width()), (natural.left.width(), natural.middle.width(), natural.right.width()));
+        assert_eq!(mirror_islands(m, work), natural, "mirrored twice: as it was");
+    }
 
     const W: Widths = Widths { left: 330.0, middle: 600.0, right: 280.0 };
 

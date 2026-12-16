@@ -1455,6 +1455,9 @@ struct Draw {
 
 impl Render for MiddleIsland {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        // 3Efiles: an island counts its clicks, its magnification and its region from its left edge, so its own layout stays left
+        // to right in a right-to-left interface; the dock mirrors where the islands stand instead (host.rs, `geo_for`)
+        window.keep_left_to_right(true);
         let env = host::env_on(self.mon, cx);
         let mon = self.mon;
         let vertical = host::vertical(cx);

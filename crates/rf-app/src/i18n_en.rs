@@ -3452,5 +3452,10 @@ pub const EN: &[(&str, &str)] = &[
     ("Pil azaldı", "Battery low"),
     ("Pilde", "On battery"),
     ("Çıkarılabilir", "Safe to remove"),
+    ("Arayüz yönü", "Interface direction"),
+    ("Otomatik: Arapça, İbranice ve Farsça için sağdan sola. Pencereler yansıtılır: kenar çubuğu sağa, düğmeler ve sütunlar ters sıraya geçer.", "Automatic: right to left for Arabic, Hebrew and Persian. The windows are mirrored: the sidebar goes to the right, buttons and columns turn round."),
+    ("Otomatik (dile göre)", "Automatic (by language)"),
+    ("Dock'u da yansıt", "Mirror the Dock too"),
+    ("Arayüz sağdan sola iken alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.", "While the interface is right to left, Start and search go to the right end of the bottom Dock, the clock and the notifications to the left end."),
 ];
 

@@ -1996,6 +1996,31 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 |s, v| s.language = v,
             ),
         ),
+        // 3Efiles: the direction of the windows, and whether the dock follows it
+        card(
+            p,
+            L::ArrowLeftRight,
+            t!("Arayüz yönü"),
+            Some(t!("Otomatik: Arapça, İbranice ve Farsça için sağdan sola. Pencereler yansıtılır: kenar çubuğu sağa, düğmeler ve sütunlar ters sıraya geçer.")),
+            dropdown(
+                "layout-dir",
+                p,
+                s.layout_direction,
+                vec![
+                    (settings::LayoutDirection::Auto, t!("Otomatik (dile göre)").into()),
+                    (settings::LayoutDirection::Rtl, t!("Sağdan sola").into()),
+                    (settings::LayoutDirection::Ltr, t!("Soldan sağa").into()),
+                ],
+                |s, v| s.layout_direction = v,
+            ),
+        ),
+        card(
+            p,
+            L::PanelBottom,
+            t!("Dock'u da yansıt"),
+            Some(t!("Arayüz sağdan sola iken alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.")),
+            sw("dock-mirror", p, s.dock_mirrored, |s, v| s.dock_mirrored = v),
+        ),
         card(
             p,
             L::CalendarClock,

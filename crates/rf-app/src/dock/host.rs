@@ -522,14 +522,20 @@ fn geo_for(mon: &MonitorInfo, area: Rect, widths: Widths, size: f32, side_size: 
     let scale = mon.scale();
     let unit = rf_win::dock::size::unit(scale, size);
     let side_unit = rf_win::dock::size::unit(scale, side_size);
-    let islands = layout::islands_sized_on_edge(area, unit, side_unit, widths, side_tall || edge == DockEdge::Right, edge, apps_left, left_centre.map(f32::from));
+    let natural = layout::islands_sized_on_edge(area, unit, side_unit, widths, side_tall || edge == DockEdge::Right, edge, apps_left, left_centre.map(f32::from));
+    // 3Efiles: a right-to-left interface mirrors the bottom dock (Settings, `layout::set_mirrored`): Start and search at the right
+    // end, the tray and the clock at the left. Each island draws itself as before; only where it stands changes. The room the middle
+    // island may grow into is the same on both sides, so it is measured on the islands as laid out.
+    let mirror = layout::mirrored() && edge == DockEdge::Bottom;
+    layout::set_mirror_active(mirror);
+    let islands = if mirror { layout::mirror_islands(natural, area) } else { natural };
     Geo {
         scale,
         unit,
         side_unit,
         islands,
         placements: layout::placements_on_edge(&islands, mon.rect, unit, layout::shadow_on(), edge),
-        growth_px: layout::growth_room_on_edge(&islands, unit, edge),
+        growth_px: layout::growth_room_on_edge(&natural, unit, edge),
         area_width: layout::edge_axes(area, edge).width(),
     }
 }
@@ -615,7 +621,12 @@ pub fn full_glass_span_on(mon: MonId, cx: &App) -> Option<Rect> {
 }
 
 fn full_glass_span(islands: &Islands, side_tall: bool) -> Rect {
-    if side_tall { Rect { left: islands.left.left, right: islands.right.right, ..islands.middle } } else { islands.middle }
+    // (min and max: on a mirrored dock the left island stands at the right end)
+    if side_tall {
+        Rect { left: islands.left.left.min(islands.right.left), right: islands.left.right.max(islands.right.right), ..islands.middle }
+    } else {
+        islands.middle
+    }
 }
 
 /// How high the side islands' glass is on this monitor's dock at this moment, in side-island dock units: the usual height, the middle

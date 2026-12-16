@@ -832,7 +832,7 @@ impl TextLayout {
         let mut line_origin = bounds.origin;
         let text_style = window.text_style();
         // 3Efiles: in a right-to-left layout text aligned to one side goes to the other (rtl.rs)
-        let text_align = crate::mirrored_text_align(text_style.text_align);
+        let text_align = if window.is_layout_rtl() { crate::mirrored_text_align(text_style.text_align) } else { text_style.text_align };
         for line in &element_state.lines {
             if matches!(pass, TextPaintPass::All | TextPaintPass::Background) {
                 line.paint_background(

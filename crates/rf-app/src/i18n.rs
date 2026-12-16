@@ -232,10 +232,6 @@ pub fn set(lang: Lang) {
     TEST_ACTIVE.set(Some(code));
     #[cfg(not(test))]
     ACTIVE.store(code, Ordering::Relaxed);
-    // 3Efiles: a right-to-left language lays the windows out mirrored (vendor/gpui-pre/src/rtl.rs). Not in a test build: one test
-    // goes through every language while others lay elements out on their own threads, and the setting is the process's.
-    #[cfg(not(test))]
-    gpui_kit::set_layout_rtl(l.is_rtl());
     rf_core::format::set_english(l != Lang::Tr);
     rf_core::format::set_relative_words(relative_words);
     // (the size names of the language, where it has its own: issue 283, "МБ instead of MB" in Russian)
