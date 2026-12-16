@@ -442,7 +442,12 @@ mod tests {
         // the open verb lost while the explore verb is ours: written again whole (issue 97)
         let _ = base.remove_tree(r"Folder\shell\open\command");
         assert!(!is_enabled(&root));
-        assert!(heal(&std::env::current_exe().unwrap().display().to_string(), &root));
+        // named like the app: "is it ours" looks for the name in the command, and the test binary's path has it only where the
+        // repository's folder happens to be called rustyfiles (not in a fork named otherwise)
+        let fake = std::env::temp_dir().join(format!("rustyfiles-enable-{}.exe", std::process::id()));
+        std::fs::copy(std::env::current_exe().unwrap(), &fake).unwrap();
+        assert!(heal(&fake.display().to_string(), &root));
+        let _ = std::fs::remove_file(&fake);
         assert!(is_enabled(&root));
         disable(&root).unwrap();
         assert!(!is_enabled(&root));
