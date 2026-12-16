@@ -1333,6 +1333,9 @@ enum Msg {
     ShellTrail(Vec<(String, String)>),
     /// What a search is doing now, shown while it runs (issue 67: the steps are shown, so a slow search is understood).
     Stage(SearchStage),
+    /// Where new items of the library being listed go (its file, the folder): known once the library is read, which the places do not
+    /// do for a sidebar that shows no libraries.
+    LibrarySave(PathBuf, PathBuf),
     Done(Result<usize, String>),
 }
 
@@ -2136,7 +2139,7 @@ impl FolderView {
                 dirs_first: prefs.folders_first,
                 files_first: !prefs.folders_first && prefs.files_first,
             },
-            sort_then: SortThen::NONE,
+            sort_then: SortThen::from_list(prefs.default_sort, &prefs.default_sort_then),
             group: GroupBy::None,
             collapsed: HashSet::new(),
             tag_snap: Default::default(),
@@ -3164,6 +3167,10 @@ impl FolderView {
         crate::hover_tip::dismiss(cx);
         // every folder landed on (navigating, Back/Forward, a refresh) is remembered for the palette's folder search
         crate::folder_history::record(self.location());
+        // (Home lists the recent items, which the places read later in a start that opens a folder: see `Places::first_recent`)
+        if matches!(self.location(), Location::Home) {
+            self.places.update(cx, |p, cx| p.ensure_recent(cx));
+        }
         self.apply_folder_layout(cx);
         self.images.update(cx, |c, _| c.cancel_pending());
         self.git = None;
@@ -3523,6 +3530,9 @@ impl FolderView {
                         let _ = tx.unbounded_send(Msg::Done(Err("Kütüphane açılamadı".into())));
                         return;
                     };
+                    if let Some(dir) = lib.default_save.clone().or_else(|| lib.folders.first().cloned()) {
+                        let _ = tx.unbounded_send(Msg::LibrarySave(file.clone(), dir));
+                    }
                     let mut total = 0usize;
                     let mut last_err = None;
                     for dir in &lib.folders {
@@ -4036,6 +4046,7 @@ impl FolderView {
                 Msg::ShellName(n) => self.shell_title = Some(n),
                 Msg::ShellTrail(t) => self.shell_trail = t,
                 Msg::Stage(s) => self.search_stage = Some(s),
+                Msg::LibrarySave(file, dir) => self.library_save = Some((file, dir)),
                 Msg::Done(r) => {
                     done = true;
                     self.loading = false;
@@ -4244,7 +4255,7 @@ impl FolderView {
                         p.extend(b)
                     }
                 }
-                Msg::Hits(..) | Msg::Shell(..) | Msg::ShellKept(..) | Msg::ShellName(_) | Msg::ShellTrail(_) | Msg::Stage(_) => {}
+                Msg::Hits(..) | Msg::Shell(..) | Msg::ShellKept(..) | Msg::ShellName(_) | Msg::ShellTrail(_) | Msg::Stage(_) | Msg::LibrarySave(..) => {}
                 Msg::Done(Err(e)) if e.contains("bulunamadı") => {
                     // The folder we are showing was deleted/renamed away: step up.
                     self.soft_pending = None;
@@ -4693,6 +4704,9 @@ impl FolderView {
             if !l.sort.is_extra() {
                 s.default_sort = l.sort;
                 s.default_sort_desc = l.desc;
+                // the whole ordered list of columns, not only the first (issue 3226); a single
+                // column layout clears any extra columns an earlier default held
+                s.default_sort_then = l.then.to_list();
             }
             s.folders_first = l.dirs_first;
             s.files_first = l.files_first;
@@ -4932,7 +4946,7 @@ fn folder_layout_for(p: &Path, s: &crate::settings::Settings, cx: &mut App) -> (
                         row_size: s.default_row_size.min(ROW_SIZES.len() as u8 - 1),
                         grid_size: s.default_grid_size.min(GRID_SIZES.len() as u8 - 1),
                         group: if grid { crate::settings_view::group_ix(&s.default_group) as u8 } else { 3 },
-                        then: SortThen::NONE,
+                        then: if grid { SortThen::from_list(s.default_sort, &s.default_sort_then) } else { SortThen::NONE },
                         sort_property: None,
                         group_property: None,
                     },
@@ -4955,7 +4969,7 @@ fn folder_layout_for(p: &Path, s: &crate::settings::Settings, cx: &mut App) -> (
                     row_size: s.default_row_size.min(ROW_SIZES.len() as u8 - 1),
                     grid_size: s.default_grid_size.min(GRID_SIZES.len() as u8 - 1),
                     group: crate::settings_view::group_ix(&s.default_group) as u8,
-                    then: SortThen::NONE,
+                    then: SortThen::from_list(s.default_sort, &s.default_sort_then),
                     sort_property: None,
                     group_property: None,
                 },
@@ -8452,6 +8466,16 @@ impl FolderView {
             } else {
                 self.navigate(Location::Path(path), cx);
             }
+        } else if !self.picking && is_library_file(&path) {
+            // A `.library-ms` file listed in a folder (the Libraries folder under AppData opened by hand) opens as the library, here
+            // (issue 3280: it went to the shell, which opens Windows' own window, and with the sidebar's libraries off nothing here did).
+            let name = path.file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            let at = Location::Library { file: path, name };
+            if cx.global::<crate::settings::Settings>().open_folders_in_new_tab {
+                cx.emit(FolderEvent::OpenInNewTab(at));
+            } else {
+                self.navigate(at, cx);
+            }
         } else if self.picking && is_lnk(&path) {
             // a shortcut to a folder opens the folder in the dialog, one to a file is picked as before (issue 1298)
             self.open_shortcut(path, cx);
@@ -10345,6 +10369,7 @@ impl FolderView {
         let pinned = places.pinned.clone();
         let drives = places.drives.clone();
         let windows_file_explorer_theme = cx.global::<crate::settings::Settings>().windows_file_explorer_theme;
+        let sidebar_windows_icons = cx.global::<crate::settings::Settings>().sidebar_windows_icons;
         let devices = places.devices.clone();
         let network = places.network.clone();
         let (hidden, cleared, removed) = {
@@ -10457,7 +10482,9 @@ impl FolderView {
         for (i, f) in pinned.into_iter().enumerate() {
             let path = f.path.clone();
             let menu_path = f.path.clone();
-            let shell_icon = if windows_file_explorer_theme {
+            // the sidebar asks the shell for every pinned folder when its "Windows icons" switch is on, so a folder given a Windows
+            // icon (imageres.dll, shell32.dll) showed it there and a drawn glyph here (Discord, 2026-12-16: "Different icons in sidebar and quick access")
+            let shell_icon = if windows_file_explorer_theme || sidebar_windows_icons {
                 self.images.update(cx, |images, cx| {
                     images.shell_icon_ui(&path.to_string_lossy(), 28, cx)
                 })
@@ -12183,6 +12210,11 @@ mod gutter_tests {
 /// Whether `path` names a `.lnk` shortcut (by its name only).
 fn is_lnk(path: &std::path::Path) -> bool {
     path.extension().is_some_and(|e| e.eq_ignore_ascii_case("lnk"))
+}
+
+/// Whether `path` names a Windows library (`.library-ms`), by its name only.
+fn is_library_file(path: &std::path::Path) -> bool {
+    path.extension().is_some_and(|e| e.eq_ignore_ascii_case("library-ms"))
 }
 
 /// The folder a `.lnk` file points at, if it points at one (reads the link and asks the disk: call it off the UI thread).
@@ -14282,5 +14314,21 @@ mod view_cost_tests {
         let after = super::patch_entries(&es, found.clone(), None);
         assert_eq!(before.2, after.kept);
         assert_eq!(before.1, after.remap);
+    }
+}
+
+#[cfg(test)]
+mod library_file_tests {
+    // (no `use super::*`: it brings gpui's own `test` attribute in and `#[test]` then recurses)
+    use super::is_library_file;
+    use std::path::Path;
+
+    /// Issue 3280: a library file opens as the library, whatever the case of its name; other files do not.
+    #[test]
+    fn a_library_file_is_known_by_its_extension() {
+        assert!(is_library_file(Path::new(r"C:\Users\x\AppData\Roaming\Microsoft\Windows\Libraries\Documents.library-ms")));
+        assert!(is_library_file(Path::new("Pictures.LIBRARY-MS")));
+        assert!(!is_library_file(Path::new("Documents.library-ms.txt")));
+        assert!(!is_library_file(Path::new("library-ms")));
     }
 }
