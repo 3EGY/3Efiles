@@ -2442,6 +2442,11 @@ pub const EN: &[(&str, &str)] = &[
     ("Az önce", "Just now"),
     ("önce", "ago"),
     ("Son eklenen", "Recently added"),
+    // the Start panel's search history (3Efiles)
+    ("Önceki aramalar", "Previous searches"),
+    ("Alt+↑↓: taşı", "Alt+↑↓: move"),
+    ("Delete: listeden kaldır", "Delete: remove from list"),
+    ("Esc: ana sayfa", "Esc: home"),
     ("Başlat'ta sabitlenenleri ve tüm uygulamaları birlikte göster", "Show pinned and all apps together in Start"),
     ("Tüm uygulamalar, önerilenler yerine sabitlenenlerin altında görünür.", "Show all apps under the pinned apps instead of recommendations."),
     ("Başlat'ta önerilenler", "Recommended in Start"),

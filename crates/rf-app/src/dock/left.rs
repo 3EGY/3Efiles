@@ -612,6 +612,8 @@ impl Render for LeftIsland {
                 d.on_click(move |_, _, cx| {
                     // (HyperSearch when the setting says so: issue 41)
                     if own_start(cx) && !cx.global::<crate::settings::Settings>().dock_search_hypersearch {
+                        // (opened from the search field, the panel shows the search history first: `search_history.rs`)
+                        super::start::open_from_field();
                         super::panel::toggle_start_on(mon, cx);
                     } else {
                         super::actions::open_quick_search();

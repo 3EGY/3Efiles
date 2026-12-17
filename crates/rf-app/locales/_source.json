@@ -20823,5 +20823,47 @@
   "key": "Sabitlenen uygulamalar sağdan başlar; Başlat ve saat adaları da sağdan sola dizilir. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
   "tr": "Sabitlenen uygulamalar sağdan başlar; Başlat ve saat adaları da sağdan sola dizilir. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
   "en": "Pinned apps start at the right; the Start and clock islands also read right to left. While this is on, icons cannot be dragged into another order."
+ },
+ {
+  "id": "a0d3a96b",
+  "key": "Tarayıcıda aç",
+  "tr": "Tarayıcıda aç",
+  "en": "Open in browser"
+ },
+ {
+  "id": "ac3468ad",
+  "key": "Önceki aramalar",
+  "tr": "Önceki aramalar",
+  "en": "Previous searches"
+ },
+ {
+  "id": "bedd17fb",
+  "key": "Alt+↑↓: taşı",
+  "tr": "Alt+↑↓: taşı",
+  "en": "Alt+↑↓: move"
+ },
+ {
+  "id": "e5d3f00d",
+  "key": "Delete: listeden kaldır",
+  "tr": "Delete: listeden kaldır",
+  "en": "Delete: remove from list"
+ },
+ {
+  "id": "45ed2bc0",
+  "key": "Esc: ana sayfa",
+  "tr": "Esc: ana sayfa",
+  "en": "Esc: home"
+ },
+ {
+  "id": "689e05ed",
+  "key": "{name} kendi içine ya da kendi alt klasörüne kopyalanamaz ya da taşınamaz. Hiçbir şey değiştirilmedi.",
+  "tr": "{name} kendi içine ya da kendi alt klasörüne kopyalanamaz ya da taşınamaz. Hiçbir şey değiştirilmedi.",
+  "en": "{name} cannot be copied or moved into itself or into one of its own subfolders. Nothing was changed."
+ },
+ {
+  "id": "cb4c6a9a",
+  "key": "Yeterli yer yok: arşiv {need} olarak açılıyor, hedefte {free} boş yer var.",
+  "tr": "Yeterli yer yok: arşiv {need} olarak açılıyor, hedefte {free} boş yer var.",
+  "en": "Not enough space: the archive unpacks to {need} and the destination has {free} free."
  }
 ]

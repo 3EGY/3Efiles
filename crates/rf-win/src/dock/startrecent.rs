@@ -5,8 +5,9 @@
 //! WHERE THEY COME FROM. The recent files Windows keeps are the `.lnk` files in `%APPDATA%\Microsoft\Windows\Recent`: a shortcut per
 //! document, whose modification time is when the document was last opened (this is also what the file manager's Home page lists,
 //! `places.rs`). Nothing here asks for a permission, and nothing is ever written. RECENTLY INSTALLED APPS: the list of installed apps
-//! the panel has (`apps::list`, the AppsFolder) gives a name and an id and no date of installation, so there is no source for them
-//! today; [`Source::App`] and [`When::Added`] are what an app entry would be, if a source is found, and are tested, but nothing makes one.
+//! the panel has (`apps::list`, the AppsFolder) gives a name and an id and no date of installation; [`Source::App`] and [`When::Added`]
+//! are what an app entry among the recommended would be, and nothing makes one there. 3Efiles shows the apps installed lately in a
+//! section of their own instead, from the creation times of the Start menu's shortcuts: [`added_candidates`].
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -226,6 +227,92 @@ pub fn recent_candidates() -> Vec<Candidate> {
     )
 }
 
+// ---------------------------------------------------------------- recently installed apps
+
+// "Son eklenen" in the Start panel (3Efiles: the user wanted the programs installed last shown when Start opens). The AppsFolder
+// gives no date of installation (see the module notes), but an installer makes the program's shortcut in the Start menu when it
+// installs it: the shortcut file's creation time is the moment of the installation. So the source is the Start menu's own folders
+// (the machine's and the user's), read on a worker thread. A Store app, which has no shortcut there, is not found this way.
+
+/// How many recently installed apps the section shows at most.
+pub const ADDED_LIMIT: usize = 4;
+/// How old an installation may be and still be "recent": 30 days.
+pub const ADDED_WITHIN_MS: i64 = 30 * 86_400_000;
+/// How many of the newest shortcuts are resolved to find that many apps (a shortcut to a document or to an uninstaller is skipped).
+const ADDED_SCAN: usize = 12;
+
+/// A shortcut of the Start menu: when its file was made (Unix ms), its name (the file's name without `.lnk`) and its path.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MenuLink {
+    pub made_ms: i64,
+    pub name: String,
+    pub path: PathBuf,
+}
+
+/// The shortcuts made within `within_ms` before `now_ms`, newest first, each name once (the machine's and the user's folder can both
+/// have one), at most `scan`; an "Uninstall X" shortcut is left out. A time in the future (a clock that was put back) counts as now.
+pub fn newest_links(mut links: Vec<MenuLink>, now_ms: i64, within_ms: i64, scan: usize) -> Vec<MenuLink> {
+    links.retain(|l| l.made_ms > 0 && now_ms - l.made_ms <= within_ms && !l.name.trim().is_empty() && !crate::apps::is_uninstaller(&l.name));
+    links.sort_by(|a, b| b.made_ms.cmp(&a.made_ms).then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase())));
+    let mut out: Vec<MenuLink> = Vec::new();
+    for l in links {
+        if out.len() >= scan {
+            break;
+        }
+        if out.iter().any(|o| o.name.eq_ignore_ascii_case(&l.name)) {
+            continue;
+        }
+        out.push(l);
+    }
+    out
+}
+
+/// The `.lnk` files under `roots`, three folders deep, with their creation times. Disk: a worker thread.
+fn menu_links(roots: &[PathBuf]) -> Vec<MenuLink> {
+    fn walk(dir: &Path, depth: u32, out: &mut Vec<MenuLink>) {
+        let Ok(rd) = std::fs::read_dir(dir) else { return };
+        for e in rd.flatten() {
+            let p = e.path();
+            match e.file_type() {
+                Ok(t) if t.is_dir() && depth > 0 => walk(&p, depth - 1, out),
+                Ok(t) if t.is_file() && p.extension().is_some_and(|x| x.eq_ignore_ascii_case("lnk")) => {
+                    let made = e.metadata().ok().and_then(|m| m.created().ok()).and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok());
+                    if let (Some(made), Some(stem)) = (made, p.file_stem()) {
+                        out.push(MenuLink { made_ms: made.as_millis() as i64, name: stem.to_string_lossy().into_owned(), path: p.clone() });
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    let mut out = Vec::new();
+    for r in roots {
+        walk(r, 3, &mut out);
+    }
+    out
+}
+
+/// The apps installed lately, newest first, at most [`ADDED_LIMIT`]: each is the Start menu's shortcut (its id is the shortcut's path,
+/// which `apps::App::parsing` starts and draws as it is), `at_ms` the time it was made. The shortcuts are resolved on the shell thread
+/// to leave out those that point at a document (a "Read me", a manual); one that cannot be resolved in time is kept as it is (an
+/// installer's advertised shortcut has no plain target). Blocks (the disk, the shell thread): a worker thread.
+pub fn added_candidates(now_ms: i64) -> Vec<Candidate> {
+    let links = newest_links(menu_links(&crate::apps_direct::start_menu_roots()), now_ms, ADDED_WITHIN_MS, ADDED_SCAN);
+    if links.is_empty() {
+        return Vec::new();
+    }
+    let paths: Vec<PathBuf> = links.iter().map(|l| l.path.clone()).collect();
+    let targets: Vec<Option<PathBuf>> = crate::sta::call(RESOLVE_LIMIT, move || paths.iter().map(|p| crate::shortcut::resolve(p).ok().map(|i| i.target)).collect::<Vec<_>>())
+        .unwrap_or_else(|| vec![None; links.len()]);
+    links
+        .into_iter()
+        .zip(targets)
+        .filter(|(_, t)| !t.as_ref().is_some_and(|t| crate::apps::is_document(&t.to_string_lossy())))
+        .take(ADDED_LIMIT)
+        .map(|(l, _)| Candidate { name: l.name, source: Source::App(l.path.to_string_lossy().into_owned()), at_ms: l.made_ms })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -249,6 +336,26 @@ mod tests {
 
     fn pick(c: Vec<Candidate>) -> Vec<Pick> {
         choose(c, NOW, LIMIT, day_of, |_| true)
+    }
+
+    fn link(name: &str, made_ms: i64) -> MenuLink {
+        MenuLink { made_ms, name: name.into(), path: PathBuf::from(format!(r"C:\Start\{name}.lnk")) }
+    }
+
+    #[test]
+    fn recently_installed_apps_are_the_newest_shortcuts_of_the_last_thirty_days() {
+        let links = vec![
+            link("Old", NOW - 40 * DAY),
+            link("Paint.NET", NOW - 2 * DAY),
+            link("Uninstall Paint.NET", NOW - 2 * DAY),
+            link("VLC", NOW - DAY),
+            link("vlc", NOW - 3 * DAY),
+            link("Never", 0),
+        ];
+        let got: Vec<String> = newest_links(links, NOW, ADDED_WITHIN_MS, 10).into_iter().map(|l| l.name).collect();
+        assert_eq!(got, ["VLC", "Paint.NET"], "newest first, each name once, no uninstaller, nothing older than 30 days");
+        let many: Vec<MenuLink> = (0..20).map(|i| link(&format!("app{i}"), NOW - i * 1_000)).collect();
+        assert_eq!(newest_links(many, NOW, ADDED_WITHIN_MS, 5).len(), 5);
     }
 
     #[test]
