@@ -114,13 +114,19 @@ pub fn data_dir() -> Option<PathBuf> {
     .clone()
 }
 
-/// The portable copy's own launcher, `<root>\rustyfiles.exe`: Velopack's stub beside `current\`, which an update leaves where it is.
+/// The portable copy's own launcher: Velopack's stub beside `current\`, which an update leaves where it is.
 /// `None` for an installed copy, or a portable folder without one.
 pub fn launcher() -> Option<PathBuf> {
     data_dir()?;
-    let exe = std::env::current_exe().ok()?;
-    let stub = exe.parent()?.parent()?.join(exe.file_name()?);
-    stub.is_file().then_some(stub)
+    launcher_for(&std::env::current_exe().ok()?, &|p| p.is_file())
+}
+
+/// The launcher beside `exe`'s `current\` folder (`is_file` says whether a path is a file). Velopack names it after the pack
+/// title, not after the program (vpk 1.2.161: PackTitle ?? PackId), and 3Efiles packs with --packTitle 3Efiles (release.yml), so
+/// the root file is `3Efiles.exe`; a folder packed before the rename has `rustyfiles.exe` there instead.
+fn launcher_for(exe: &Path, is_file: &dyn Fn(&Path) -> bool) -> Option<PathBuf> {
+    let root = exe.parent()?.parent()?;
+    [root.join("3Efiles.exe"), root.join(exe.file_name()?)].into_iter().find(|p| is_file(p))
 }
 
 /// Gives a window of the portable copy what the taskbar pins: the launcher ([`launcher`]), not the running program.
@@ -167,6 +173,15 @@ mod tests {
         assert_eq!(data_dir_for(exe, &marker(r"E:\Tools\rustyfiles")), Some(PathBuf::from(r"E:\Tools\rustyfiles\data")));
         assert_eq!(data_dir_for(exe, &|_| false), None, "an installed copy has no .portable beside current");
         assert_eq!(data_dir_for(Path::new(r"E:\build\rustyfiles.exe"), &|_| true), None, "a build is not in current");
+    }
+
+    #[test]
+    fn the_launcher_is_the_file_named_after_the_pack_title() {
+        let exe = Path::new(r"E:\Tools\3Efiles\current\rustyfiles.exe");
+        let only = |f: &'static str| move |p: &Path| p == Path::new(f);
+        assert_eq!(launcher_for(exe, &only(r"E:\Tools\3Efiles\3Efiles.exe")), Some(PathBuf::from(r"E:\Tools\3Efiles\3Efiles.exe")));
+        assert_eq!(launcher_for(exe, &only(r"E:\Tools\3Efiles\rustyfiles.exe")), Some(PathBuf::from(r"E:\Tools\3Efiles\rustyfiles.exe")), "packed before the rename");
+        assert_eq!(launcher_for(exe, &|_| false), None);
     }
 
     #[test]

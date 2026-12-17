@@ -183,19 +183,21 @@ jobs:
       - name: Pack (ARM64)
         run: vpk pack -u rustyfiles -v ${{ steps.v.outputs.version }} -r win-arm64 -c win-arm64 -o Releases-arm64 -p publish-arm64 -e rustyfiles.exe --packTitle 3Efiles --packAuthors "3EGY" -i crates/rf-app/assets/rustyfiles.ico -s crates/rf-app/assets/splash.gif --splashProgressColor "#ff6a1a" --signParallel 1 --signTemplate "powershell -NoProfile -ExecutionPolicy Bypass -File ${{ github.workspace }}/scripts/vpk-sign.ps1 ${{ github.workspace }}/launcher/arm64/rustyfiles-launcher.exe {{file}}"
       - name: Check that our launcher was packed
-        # nothing goes out with Velopack's stub by mistake: the portable zips' root rustyfiles.exe must be our launcher
+        # nothing goes out with Velopack's stub by mistake: the portable zips' root launcher must be ours. Velopack names that file
+        # after --packTitle (vpk 1.2.161: GetStubBaseName is PackTitle ?? PackId), so it is 3Efiles.exe, not rustyfiles.exe.
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           foreach ($pair in @(@('Releases/rustyfiles-win-Portable.zip', 'launcher/x64/rustyfiles-launcher.exe'), @('Releases-arm64/rustyfiles-win-arm64-Portable.zip', 'launcher/arm64/rustyfiles-launcher.exe'))) {
             $z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $pair[0]))
-            $e = $z.Entries | Where-Object FullName -eq 'rustyfiles.exe'
+            $e = $z.Entries | Where-Object FullName -eq '3Efiles.exe'
+            if (-not $e) { $z.Dispose(); throw "$($pair[0]): there is no root 3Efiles.exe" }
             $tmp = New-TemporaryFile
             [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $tmp.FullName, $true)
             $z.Dispose()
             $a = (Get-FileHash $tmp.FullName).Hash; $b = (Get-FileHash $pair[1]).Hash
-            if ($a -ne $b) { throw "$($pair[0]): the root rustyfiles.exe is not our launcher" }
-            Write-Host "$($pair[0]): root rustyfiles.exe is our launcher"
+            if ($a -ne $b) { throw "$($pair[0]): the root 3Efiles.exe is not our launcher" }
+            Write-Host "$($pair[0]): root 3Efiles.exe is our launcher"
           }
       # The installers are signed after packing (.signpath/installers.xml), as Velopack's own signing does it.
       - name: Stage installers for signing
