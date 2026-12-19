@@ -1,11 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/rf-core", "crates/rf-win", "crates/rf-glass", "crates/rf-linux", "crates/rf-app", "crates/rf-nearby", "crates/rf-archive", "crates/rf-dialog", "crates/rf-shellguard", "crates/rf-elevate", "crates/rf-launcher", "crates/rf-player", "crates/rustdecoder", "crates/rf-jxl", "crates/rf-convert", "tools/gpustress"]
+members = ["crates/rf-core", "crates/rf-win", "crates/rf-startup", "crates/rf-glass", "crates/rf-linux", "crates/rf-app", "crates/rf-nearby", "crates/rf-archive", "crates/rf-dialog", "crates/rf-shellguard", "crates/rf-elevate", "crates/rf-launcher", "crates/rf-player", "crates/rustdecoder", "crates/rf-jxl", "crates/rf-convert", "tools/gpustress"]
 # The macOS app (Swift in macos/, its Rust bridge in crates/rf-mac) is built on the Mac only, as a workspace of its own.
-exclude = ["crates/rf-mac", "macos", "vendor/velopack", "vendor/gpui-pre", "vendor/gpui-pre-windows"]
+exclude = ["crates/rf-mac", "macos", "vendor/velopack"]
 
 [workspace.package]
-version = "1.3.0-beta.1"
+version = "1.3.1"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -13,7 +13,9 @@ publish = false
 [workspace.dependencies]
 rf-core = { path = "crates/rf-core" }
 rf-win = { path = "crates/rf-win" }
+rf-startup = { path = "crates/rf-startup" }
 rf-glass = { path = "crates/rf-glass" }
+rf-linux = { path = "crates/rf-linux" }
 libc = "0.2"
 rf-player = { path = "crates/rf-player" }
 rf-nearby = { path = "crates/rf-nearby" }
@@ -25,8 +27,8 @@ filmcraft-frame = { git = "https://github.com/storytold/filmcraft", rev = "c2f65
 filmcraft-color = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
 filmcraft-opus = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
 filmcraft-time = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
-# (exactly this version: a newer one asks for a newer gpui-pre-windows, which our fork below would then no longer replace)
-gpui-kit = "=0.9.0"
+# the GPUI kit on the official GPUI (every gpui crate is our fork, rf-gpui, patched in below)
+gpui-kit = "1.0.0"
 anyhow = "1"
 thiserror = "2"
 log = "0.4"
@@ -115,6 +117,7 @@ windows = { version = "0.62", features = [
     "Win32_System_LibraryLoader",
     "Win32_System_Pipes",
     "Win32_System_Diagnostics_Debug",
+    "Win32_System_Kernel",
     "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_StationsAndDesktops",
     "Win32_Storage_EnhancedStorage",
@@ -217,10 +220,30 @@ codegen-units = 16
 incremental = true
 
 [patch.crates-io]
+# rf-gpui: our fork of the official GPUI (github.com/gelenmedya/rf-gpui, branch `rf`; what it carries is in its FORK.md).
+# 3Efiles: the same rf-gpui revision plus a right-to-left layout for Arabic, Hebrew and Persian (github.com/3EGY/rf-gpui,
+# branch `rf-rtl`, see its RTL-3EFILES.md). To follow rustyfiles, merge the revision it pins into `rf-rtl` and use the merge here.
+# Every gpui crate comes from it, and gpui-component 1.0 with the one line the newer GPUI needs (its `compat` folder).
+gpui_bench_metrics = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_derive_refineable = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui-macros = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_platform = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_platform_apple = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_platform_ios = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_platform_linux = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_platform_macos = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_platform_web = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_platform_windows = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_renderer_d3d11 = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_renderer_metal = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_renderer_wgpu = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_scheduler = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_shared_string = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_util = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_http_client = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_refineable = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui_sum_tree = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
+gpui-component = { git = "https://github.com/3EGY/rf-gpui", rev = "5af165d4fbbb54cb145edbfcbe239c2cfe46011e" }
 # Velopack with one change: its downloads trust the Windows certificate store (issue 121), see vendor/velopack/VENDORED.md
 velopack = { path = "vendor/velopack" }
-# 3Efiles: GPUI 0.3.11 with right-to-left layout (the window mirrored for Arabic, Hebrew and Persian), see vendor/gpui-pre/VENDORED.md
-gpui-pre = { path = "vendor/gpui-pre" }
-# our fork of GPUI's Windows layer (GPU/CPU hot-swap renderer), see its FORK.md
-# (3Efiles: vendored from that commit, with right-to-left paragraphs for Arabic lines; see vendor/gpui-pre-windows/VENDORED.md)
-gpui-pre-windows = { path = "vendor/gpui-pre-windows" }
