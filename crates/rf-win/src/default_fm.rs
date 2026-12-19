@@ -77,16 +77,16 @@ pub fn register_app(exe: &str, classes_root: &str) -> anyhow::Result<()> {
     base.create(format!(r"{PROGID}\shell\open\command"))?.set_string("", format!("\"{exe}\" \"%1\""))?;
     // the name and icon "Open with" / Default apps show for this handler
     let app = base.create(format!(r"{PROGID}\Application"))?;
-    app.set_string("ApplicationName", "rustyfiles")?;
+    app.set_string("ApplicationName", "3Efiles")?;
     app.set_string("ApplicationIcon", format!("\"{exe}\",0"))?;
-    app.set_string("ApplicationCompany", "rustyfiles")?;
+    app.set_string("ApplicationCompany", "3EGY")?;
     for e in ARCHIVE_EXTS {
         base.create(format!(r"{e}\OpenWithProgids"))?.set_string(PROGID, "")?;
     }
     let root = software_root(classes_root);
     let caps_path = format!(r"{root}\rustyfiles\Capabilities");
     let caps = CURRENT_USER.create(&caps_path)?;
-    caps.set_string("ApplicationName", "rustyfiles")?;
+    caps.set_string("ApplicationName", "3Efiles")?;
     caps.set_string("ApplicationDescription", crate::tr::tr("Hızlı dosya yöneticisi"))?;
     let fa = caps.create("FileAssociations")?;
     for e in ARCHIVE_EXTS {
@@ -442,7 +442,12 @@ mod tests {
         // the open verb lost while the explore verb is ours: written again whole (issue 97)
         let _ = base.remove_tree(r"Folder\shell\open\command");
         assert!(!is_enabled(&root));
-        assert!(heal(&std::env::current_exe().unwrap().display().to_string(), &root));
+        // named like the app: "is it ours" looks for the name in the command, and the test binary's path has it only where the
+        // repository's folder happens to be called rustyfiles (not in a fork named otherwise)
+        let fake = std::env::temp_dir().join(format!("rustyfiles-enable-{}.exe", std::process::id()));
+        std::fs::copy(std::env::current_exe().unwrap(), &fake).unwrap();
+        assert!(heal(&fake.display().to_string(), &root));
+        let _ = std::fs::remove_file(&fake);
         assert!(is_enabled(&root));
         disable(&root).unwrap();
         assert!(!is_enabled(&root));

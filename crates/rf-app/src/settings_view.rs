@@ -316,7 +316,7 @@ const FIND_MARK_FOR: std::time::Duration = std::time::Duration::from_millis(1600
 
 /// A setting's row as drawn: when a search result was picked for it, with a soft accent wash, and the page scrolled (at its first paint)
 /// so that the row stands near the top.
-fn found_mark<E: Styled + ParentElement>(title: &str, p: &Palette, row: E) -> E {
+pub(crate) fn found_mark<E: Styled + ParentElement>(title: &str, p: &Palette, row: E) -> E {
     if collecting() || !FIND.with(|f| f.borrow().as_ref().is_some_and(|t| t.title == title)) {
         return row;
     }
@@ -1440,7 +1440,7 @@ pub fn render(p: &Palette, window: &mut Window, cx: &mut App, lens_owner: bool, 
 
 /// Marks a setting's row for a moment and scrolls the page to it at its first paint (a search result or a related setting was
 /// picked: issue 126).
-fn mark_found(title: String, window: &mut Window, cx: &mut App) {
+pub(crate) fn mark_found(title: String, window: &mut Window, cx: &mut App) {
     FIND.with(|f| *f.borrow_mut() = Some(FindTarget { title, scrolled: false }));
     window
         .spawn(cx, async move |cx| {
@@ -2014,6 +2014,47 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
             ),
         ),
     ];
+    // 3Efiles: the right-to-left layout, for a right-to-left language only; what it mirrors shows while it is on
+    if s.rtl_language() {
+        v.insert(
+            1,
+            card(
+                p,
+                L::ArrowLeftRight,
+                t!("Sağdan sola düzen (RTL)"),
+                Some(t!("Arapça gibi sağdan sola yazılan diller için. Açıkken aşağıdaki seçenekler neyin yansıtılacağını belirler.")),
+                sw("rtl", p, s.rtl_enabled, |s, v| s.rtl_enabled = v),
+            ),
+        );
+        if s.rtl_enabled {
+            let rows = [
+                card(
+                    p,
+                    L::AppWindow,
+                    t!("Pencereleri yansıt"),
+                    Some(t!("Kenar çubuğu sağa, pencere düğmeleri sola geçer; düğmeler ve sütunlar ters sıraya girer.")),
+                    sw("rtl-windows", p, s.rtl_windows, |s, v| s.rtl_windows = v),
+                ),
+                card(
+                    p,
+                    L::PanelBottom,
+                    t!("Dock'un iki ucunu değiştir"),
+                    Some(t!("Alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.")),
+                    sw("rtl-dock", p, s.mirror_dock_rtl, |s, v| s.mirror_dock_rtl = v),
+                ),
+                card(
+                    p,
+                    L::ArrowDownWideNarrow,
+                    t!("Dock simgelerini sağdan sola diz"),
+                    Some(t!("Sabitlenen uygulamalar sağdan başlar; Başlat ve saat adaları da sağdan sola dizilir. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.")),
+                    sw("rtl-dock-apps", p, s.rtl_dock_apps, |s, v| s.rtl_dock_apps = v),
+                ),
+            ];
+            for (k, row) in rows.into_iter().enumerate() {
+                v.insert(2 + k, row);
+            }
+        }
+    }
     let startup_dd = dropdown(
         "startup",
         p,
@@ -6635,11 +6676,11 @@ fn download_update_now(cx: &mut App) {
     .detach();
 }
 
-const REPO_URL: &str = "https://github.com/gelenmedya/rustyfiles";
-const SITE_URL: &str = "https://rustyfiles.com";
-const DISCORD_URL: &str = "https://discord.gg/rustyfiles";
-const ISSUES_URL: &str = "https://github.com/gelenmedya/rustyfiles/issues/new";
-const RELEASES_URL: &str = "https://github.com/gelenmedya/rustyfiles/releases";
+const REPO_URL: &str = "https://github.com/3EGY/3Efiles";
+const ISSUES_URL: &str = "https://github.com/3EGY/3Efiles/issues/new";
+const RELEASES_URL: &str = "https://github.com/3EGY/3Efiles/releases";
+/// The project 3Efiles is made from (MIT): named on the About page, as its license asks.
+const UPSTREAM_URL: &str = "https://github.com/gelenmedya/rustyfiles";
 
 /// The About page's top: the logo beside the name (the brand wordmark, as on rustyfiles.com and the speed test card), drawn once per
 /// theme at twice its size so it stays sharp up to 200 % scaling.
@@ -6700,19 +6741,23 @@ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
         card(
             p,
             L::FolderOpen,
-            "rustyfiles",
+            "3Efiles",
             Some(&version),
-            button("copy-ver", p, t!("Kopyala"), move |_, cx| cx.write_to_clipboard(ClipboardItem::new_string(format!("rustyfiles {ver}")))),
+            button("copy-ver", p, t!("Kopyala"), move |_, cx| cx.write_to_clipboard(ClipboardItem::new_string(format!("3Efiles {ver}")))),
         ),
         update_card(p, &s),
         section(p, "GitHub"),
         link_row(p, "gh-star", L::Star, t!("GitHub'da yıldız ver"), Some(t!("rustyfiles işinize yarıyorsa başkalarının da bulmasına yardım eder.")), |_, _| open_url(REPO_URL)),
-        link_row(p, "coffee", L::Coffee, t!("Geliştiriciye bir kahve ısmarla"), Some(t!("rustyfiles'ı tek başıma geliştiriyorum; her destek, devam etmeme yardım eder.")), |_, _| open_url(crate::installer::DONATE)),
         link_row(p, "gh-issue", L::MessageSquare, t!("Hata bildir ya da öneride bulun"), None, |_, _| open_url(ISSUES_URL)),
         link_row(p, "gh-notes", L::ScrollText, t!("Sürüm notları"), None, |_, _| open_url(RELEASES_URL)),
-        section(p, t!("Topluluk")),
-        link_row(p, "site", L::Globe, t!("Web sitesi"), Some("rustyfiles.com"), |_, _| open_url(SITE_URL)),
-        link_row(p, "discord", L::Users, t!("Discord sunucusu"), Some(t!("Soru sor, fikir paylaş, yeni sürümlerden haberdar ol.")), |_, _| open_url(DISCORD_URL)),
+        link_row(
+            p,
+            "upstream",
+            L::Globe,
+            if crate::i18n::active().is_rtl() { "مبني على rustyfiles" } else { "Based on rustyfiles" },
+            Some("Gelen Medya · MIT"),
+            |_, _| open_url(UPSTREAM_URL),
+        ),
         div()
             .px_1()
             .text_xs()

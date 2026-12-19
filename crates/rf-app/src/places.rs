@@ -482,6 +482,41 @@ fn same_folder(a: &std::path::Path, b: &std::path::Path) -> bool {
     plain(a) == plain(b)
 }
 
+/// Where Google Drive for desktop may keep its folder, most likely first: the "My Drive" folder of a virtual drive (any letter, as
+/// "stream files" mounts it), and, when the app is installed (`installed`), the folder a "mirror files" setup uses: under the user
+/// profile or at the root of a drive (`D:\\Google Drive`). Only drives in `present` are tried; the caller keeps the ones that exist.
+fn google_drive_candidates(present: &[char], home: Option<&std::path::Path>, installed: bool) -> Vec<PathBuf> {
+    let mut out: Vec<PathBuf> = present.iter().map(|l| PathBuf::from(format!("{l}:\\My Drive"))).collect();
+    if installed {
+        for name in ["My Drive", "Google Drive"] {
+            out.extend(home.map(|h| h.join(name)));
+            out.extend(present.iter().map(|l| PathBuf::from(format!("{l}:\\{name}"))));
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+mod google_drive_tests {
+    use super::google_drive_candidates;
+    use std::path::{Path, PathBuf};
+
+    #[test]
+    fn a_folder_on_another_drive_and_a_virtual_drive_of_any_letter_are_candidates() {
+        let c = google_drive_candidates(&['C', 'D', 'P'], Some(Path::new("C:\\Users\\u")), true);
+        assert!(c.contains(&PathBuf::from("D:\\Google Drive")), "{c:?}");
+        assert!(c.contains(&PathBuf::from("P:\\My Drive")), "a stream drive is not always G:");
+        assert!(c.contains(&PathBuf::from("C:\\Users\\u\\Google Drive")));
+        assert!(!c.contains(&PathBuf::from("E:\\Google Drive")), "a drive that is not there is not tried");
+    }
+
+    #[test]
+    fn without_the_app_only_the_virtual_drive_folder_is_looked_for() {
+        let c = google_drive_candidates(&['C', 'D'], Some(Path::new("C:\\Users\\u")), false);
+        assert_eq!(c, vec![PathBuf::from("C:\\My Drive"), PathBuf::from("D:\\My Drive")]);
+    }
+}
+
 /// Cloud folders (OneDrive, Dropbox, iCloud, Google Drive) and WSL distributions.
 fn load_cloud_and_wsl() -> Vec<Pinned> {
     let mut out = Vec::new();
@@ -524,8 +559,12 @@ fn load_cloud_and_wsl() -> Vec<Pinned> {
             }
         }
     }
-    for letter in ['G', 'H'] {
-        add("Google Drive".into(), PathBuf::from(format!("{letter}:\\My Drive")), L::Cloud, None);
+    // (issue 3259: only G: and H: were looked at, so a folder on D:, or a virtual drive with another letter, was never listed)
+    let installed = windows_registry::CURRENT_USER.open(r"Software\Google\DriveFS").is_ok();
+    let network: Vec<char> = rf_win::drives::mapped_drives().into_iter().map(|(l, _)| l).collect();
+    let present: Vec<char> = ('A'..='Z').filter(|&l| !network.contains(&l) && rf_win::drives::letter_present(l)).collect();
+    for path in google_drive_candidates(&present, dirs::home_dir().as_deref(), installed) {
+        add("Google Drive".into(), path, L::Cloud, None);
     }
     // every other sync root Windows knows (issue 141: Proton Drive, pCloud, Nextcloud, Box, MEGA ...), as Explorer lists them; one
     // that is already in the list above (OneDrive) stays as it is. Each with its navigation-pane item's picture, as in Explorer.
@@ -585,6 +624,12 @@ pub struct Places {
     recent_read: Option<std::time::Instant>,
     /// The watch on Windows' Recent folder (see `watch_recent`).
     _recent_watch: Option<rf_win::watch::DirWatch>,
+    /// The cloud / WSL entries have been read (the other half of `extras_loaded`).
+    cloud_done: bool,
+    /// The first reading of the recent items (see `first_recent`): waiting its moment, or reading.
+    _first_recent: Option<Task<()>>,
+    /// The first reading has been asked for now (Home is shown), not for later.
+    first_recent_now: bool,
 }
 
 impl Places {
@@ -615,6 +660,9 @@ impl Places {
                 _recent_task: None,
                 recent_read: None,
                 _recent_watch: None,
+                cloud_done: false,
+                _first_recent: None,
+                first_recent_now: false,
             };
         this.refresh(cx);
         this.watch_recent(cx);
@@ -623,18 +671,21 @@ impl Places {
         // and the pins, when they change anywhere (a pinned folder deleted or renamed: `pins_follow`)
         let mut pins = cx.global::<crate::settings::Settings>().pinned.clone();
         let mut recycle_theme = cx.global::<crate::settings::Settings>().windows_file_explorer_theme;
+        let mut show_libraries = cx.global::<crate::settings::Settings>().show_libraries;
         cx.observe_global::<crate::settings::Settings>(move |p, cx| {
             let now = rf_win::drives::hidden();
             let settings = cx.global::<crate::settings::Settings>();
             let now_pins = settings.pinned.clone();
+            let now_libraries = settings.show_libraries;
             let now_recycle_theme = settings.windows_file_explorer_theme;
             if recycle_theme && !now_recycle_theme {
                 p.set_recycle_icon_hovered(false, cx);
             }
             recycle_theme = now_recycle_theme;
-            if now != hidden || now_pins != pins {
+            if now != hidden || now_pins != pins || now_libraries != show_libraries {
                 hidden = now;
                 pins = now_pins;
+                show_libraries = now_libraries;
                 p.refresh(cx);
             }
         })
@@ -820,8 +871,48 @@ impl Places {
         }));
     }
 
+    /// Home is shown: the recent items it lists are read now, not at the moment `refresh` set for them.
+    pub fn ensure_recent(&mut self, cx: &mut Context<Self>) {
+        if self.recent_read.is_none() && !self.first_recent_now {
+            self.first_recent(None, cx);
+        }
+    }
+
+    /// The first reading of the recent items, `delay` after it was asked for (`None`: at once; it also takes the place of one that
+    /// is still waiting). WHY LATER: the list is shown by Home and by the jump list only, and its reading (a shortcut file resolved
+    /// for each item) took 60 to 100 ms of CPU in the first seconds of a start that opens a folder, which the first window does not wait for.
+    fn first_recent(&mut self, delay: Option<std::time::Duration>, cx: &mut Context<Self>) {
+        self.first_recent_now = delay.is_none();
+        self._first_recent = Some(cx.spawn(async move |this, cx| {
+            if let Some(d) = delay {
+                cx.background_executor().timer(d).await;
+            }
+            let began = std::time::Instant::now();
+            let removed: Vec<(std::path::PathBuf, i64)> = cx.try_read_global::<crate::settings::Settings, _>(|s, _| s.recent_removed.clone()).unwrap_or_default();
+            let (recent, tracking) = cx
+                .background_spawn(async move {
+                    let recent = recent_without(load_recent(RECENT_SHOWN), &removed);
+                    rf_win::localized::warm(recent.iter().filter(|r| r.is_dir).flat_map(|r| crate::nav_touch::label_paths(&r.target)));
+                    (recent, rf_win::dock::startrecent::recent_tracking_on())
+                })
+                .await;
+            let _ = this.update(cx, |p, cx| {
+                if p.recent_read.is_none_or(|at| at <= began) {
+                    p.recent = recent;
+                    p.recent_off = !tracking;
+                    p.recent_read = Some(began);
+                }
+                p.extras_loaded = p.cloud_done;
+                cx.notify();
+            });
+        }));
+    }
+
     pub fn refresh(&mut self, cx: &mut Context<Self>) {
         let user_pins = cx.try_global::<crate::settings::Settings>().and_then(|s| s.pinned.clone());
+        // (the libraries are listed in the sidebar only when the setting is on; reading them costs 30 to 50 ms of CPU at a start, and a
+        // library that is opened some other way is read by its own listing: `Msg::LibrarySave`)
+        let want_libraries = cx.try_global::<crate::settings::Settings>().is_some_and(|s| s.show_libraries);
         // Two pieces of work, so that the sidebar does not wait for the slow one. The recent items ask the disk about the place each
         // one names (a stat each), and so do the cloud entries (OneDrive, Dropbox, Google Drive...); a place that has to wake up first
         // (an offline share, a sleeping disk, a WSL folder opened lately) answers after seconds. The WSL distributions are read from
@@ -856,20 +947,31 @@ impl Places {
             };
             // (less the drives the user hides and the ones Explorer hides)
             let drives = rf_win::drives::visible_drives();
-            let libraries = rf_win::libraries::list();
+            let libraries = if want_libraries { rf_win::libraries::list() } else { Vec::new() };
             let network = rf_win::network::network_shortcuts();
             log::debug!("places: pins, drives, libraries and network read in {} ms", t.elapsed().as_millis());
             (pinned, user_folders, drives, libraries, network)
         });
         let began = std::time::Instant::now();
+        // The first reading of the recent items waits (see `first_recent`): only Home and the jump list show them, and reading them
+        // costs 60 to 100 ms of CPU in the first seconds of a start that opens a folder. The cloud entries go on now: the sidebar has them.
+        let first = self.recent_read.is_none();
+        if first && self._first_recent.is_none() {
+            self.first_recent(Some(std::time::Duration::from_secs(3)), cx);
+        }
         // "Remove from recent items" (issue 2360): read the removals here, on the UI thread, before the background read
         let removed: Vec<(std::path::PathBuf, i64)> = cx.try_global::<crate::settings::Settings>().map(|s| s.recent_removed.clone()).unwrap_or_default();
         let extras = cx.background_spawn(async move {
-            let recent = recent_without(load_recent(RECENT_SHOWN), &removed);
-            // the localized names the jump list and the Home view show for these folders are read here, on this thread: the
-            // drawing only looks in the cache (see rf_win::localized::label_if_known)
-            rf_win::localized::warm(recent.iter().filter(|r| r.is_dir).flat_map(|r| crate::nav_touch::label_paths(&r.target)));
-            let r = (recent, rf_win::dock::startrecent::recent_tracking_on(), load_cloud_and_wsl());
+            let recent = if first {
+                None
+            } else {
+                let recent = recent_without(load_recent(RECENT_SHOWN), &removed);
+                // the localized names the jump list and the Home view show for these folders are read here, on this thread: the
+                // drawing only looks in the cache (see rf_win::localized::label_if_known)
+                rf_win::localized::warm(recent.iter().filter(|r| r.is_dir).flat_map(|r| crate::nav_touch::label_paths(&r.target)));
+                Some((recent, rf_win::dock::startrecent::recent_tracking_on()))
+            };
+            let r = (recent, load_cloud_and_wsl());
             log::debug!("places: recent, cloud and WSL read in {} ms", began.elapsed().as_millis());
             r
         });
@@ -922,16 +1024,19 @@ impl Places {
                 p.remember_read();
                 cx.notify();
             });
-            let (recent, tracking, cloud) = extras.await;
+            let (recent, cloud) = extras.await;
             let _ = this.update(cx, |p, cx| {
                 // (the cloud entries can take seconds: the watch may have read the recent items again meanwhile)
-                if p.recent_read.is_none_or(|at| at <= began) {
+                if let Some((recent, tracking)) = recent
+                    && p.recent_read.is_none_or(|at| at <= began)
+                {
                     p.recent = recent;
                     p.recent_off = !tracking;
                     p.recent_read = Some(began);
                 }
                 p.cloud = cloud;
-                p.extras_loaded = true;
+                p.cloud_done = true;
+                p.extras_loaded = p.recent_read.is_some();
                 p.remember_read();
                 cx.notify();
             });

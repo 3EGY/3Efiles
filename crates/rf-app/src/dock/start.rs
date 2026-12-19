@@ -52,6 +52,7 @@ use super::backdrop::IslandGlass;
 use super::icons::{self, IconCache};
 use super::look::{Env, Palette};
 use super::search::{self, Entry, Files, Note, Selection};
+use super::search_history as history;
 use crate::glass_watch::{self, PopupGlass};
 use crate::quick_search::{self, Item, Section, Target};
 use crate::search_pipe::{self, Reply};
@@ -279,6 +280,19 @@ pub struct StartView {
     detail: detail::Detail,
     _detail: Option<Task<()>>,
     pane_cursor: Option<usize>,
+
+    /// The search history (`search_history.rs`, 3Efiles): the kept results; whether it has been read from its file (until then a
+    /// choice waits in `history_pending`, so that a choice made in the first moments does not write a list without the older ones);
+    /// whether the panel shows it (it was opened from the island's search field, and nothing is typed yet); the row the keyboard is on.
+    history: Vec<history::Entry>,
+    history_loaded: bool,
+    history_pending: Vec<Item>,
+    history_mode: bool,
+    history_sel: Option<usize>,
+    _history_task: Option<Task<()>>,
+    /// "Son eklenen" (3Efiles): the apps installed in the last days, with their second lines (`rf_win::dock::startrecent::added_candidates`).
+    added: Vec<home::RecEntry>,
+    _added_task: Option<Task<()>>,
 }
 
 use std::cell::RefCell;
@@ -301,6 +315,16 @@ mod detail;
 mod folder;
 
 static WRITER: startpins::OrderedWriter = startpins::OrderedWriter::new();
+
+/// The island's search field was clicked to open Start (3Efiles): the panel opens on the search history (`search_history.rs`), not
+/// on its home page. Set just before the panel is asked to open, taken by `on_open`, and dropped when the panel is hidden, so that a
+/// click that closed the panel does not leave it set for the next opening by the Start button or the Windows key.
+static FROM_FIELD: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// See [`FROM_FIELD`]: called by the island's search field before it opens the panel.
+pub(super) fn open_from_field() {
+    FROM_FIELD.store(true, std::sync::atomic::Ordering::Relaxed);
+}
 
 fn pins_path() -> Option<PathBuf> {
     crate::settings::app_dir().map(|d| d.join(startpins::FILE))
@@ -501,6 +525,14 @@ impl StartView {
             detail: detail::Detail::default(),
             _detail: None,
             pane_cursor: None,
+            history: Vec::new(),
+            history_loaded: false,
+            history_pending: Vec::new(),
+            history_mode: false,
+            history_sel: None,
+            _history_task: None,
+            added: Vec::new(),
+            _added_task: None,
         };
         // (the list of apps, the pins and the user's name are read when the panel opens, `on_open`: the view is made by the first click
         // on the Start button, so there is nothing to warm up before it, and a timer started here would only read it all a second time)
@@ -554,6 +586,10 @@ impl StartView {
         quick_search::reload_usage();
         self.load_data(cx);
         self.load_recs(cx);
+        self.history_mode = FROM_FIELD.swap(false, std::sync::atomic::Ordering::Relaxed);
+        self.history_sel = None;
+        self.load_history(cx);
+        self.load_added(cx);
         cx.notify();
     }
 
@@ -590,6 +626,12 @@ impl StartView {
     pub fn focus_search(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if self.open() {
             self.focus_field(window, cx);
+            // (a press on the search field with nothing typed shows the search history, as a click that opened the panel does)
+            if self.query.trim().is_empty() && !self.history_mode {
+                self.history_mode = true;
+                self.history_sel = None;
+                cx.notify();
+            }
         }
     }
 
@@ -647,6 +689,10 @@ impl StartView {
         // (the pictures of the entries recommended now stay too: at most six, and the next opening shows them at once)
         self.trim_icons_on_hide();
         self._recs_task = None;
+        FROM_FIELD.store(false, std::sync::atomic::Ordering::Relaxed);
+        self.history_mode = false;
+        self.history_sel = None;
+        self._added_task = None;
         self.reset_query(window, cx);
         cx.notify();
     }
@@ -1177,12 +1223,27 @@ impl StartView {
         match entry {
             Entry::StartMain => self.start_main(cx),
             Entry::Item(item) => {
+                if matches!(how, How::Open) {
+                    self.note_history(&item);
+                }
+                let query = self.query.clone();
+                self.open_item(item, how, &query, cx);
+            }
+        }
+    }
+
+    /// Opens a result (`Open`) or shows it in its folder (`ShowInFolder`), and remembers the choice for `query` (empty: a result of
+    /// the search history, which nothing was typed for).
+    fn open_item(&mut self, item: Item, how: How, query: &str, cx: &mut Context<Self>) {
+        let typed = !query.trim().is_empty();
+        {
+            {
                 let engine = cx.global::<Settings>().web_search;
                 match (&item.target, how) {
                     (Target::App { id, name }, how) => {
                         // (the app's use is counted where it is started; the choice for these letters is kept here)
-                        if matches!(how, How::Open) {
-                            quick_search::remember_pick(&self.query, &item.target);
+                        if matches!(how, How::Open) && typed {
+                            quick_search::remember_pick(query, &item.target);
                         }
                         self.activate_app(AppEntry { id: id.clone(), name: name.clone() }, how, cx);
                         return;
@@ -1222,9 +1283,96 @@ impl StartView {
                         cx.write_to_clipboard(ClipboardItem::new_string(result.clone()));
                         self.finish(cx);
                     }
+                    (Target::RecycleBin, _) => {
+                        Self::let_it_come_forward();
+                        super::actions::run_rustyfiles(vec!["shell:RecycleBinFolder".to_string()]);
+                        self.finish(cx);
+                    }
                 }
-                quick_search::remember_for(&self.query, &item);
+                if typed {
+                    quick_search::remember_for(query, &item);
+                } else {
+                    quick_search::remember(&item);
+                }
             }
+        }
+    }
+
+    // ------------------------------------------------------------------ the search history (3Efiles)
+
+    /// Reads the search history from its file, once for the life of the dock (only this panel writes it, so the list in memory stays
+    /// right after that). A choice made before the reading came is put in when it comes.
+    fn load_history(&mut self, cx: &mut Context<Self>) {
+        if self.history_loaded || self._history_task.is_some() {
+            return;
+        }
+        let work = cx.background_spawn(async move { history::load() });
+        self._history_task = Some(cx.spawn(async move |this, cx| {
+            let list = work.await;
+            let _ = this.update(cx, |me, cx| {
+                me.history = list;
+                me.history_loaded = true;
+                me._history_task = None;
+                let mut changed = false;
+                for item in std::mem::take(&mut me.history_pending) {
+                    changed |= history::add(&mut me.history, &item);
+                }
+                if changed {
+                    history::save(me.history.clone());
+                }
+                cx.notify();
+            });
+        }));
+    }
+
+    /// A result was opened from the search: it goes into the history.
+    fn note_history(&mut self, item: &Item) {
+        if !self.history_loaded {
+            self.history_pending.push(item.clone());
+            return;
+        }
+        if history::add(&mut self.history, item) {
+            history::save(self.history.clone());
+        }
+    }
+
+    /// Whether the panel shows the search history now: it was asked for, nothing is typed, the home page is the page, and there is a
+    /// history to show (an empty one leaves the home page as it is).
+    fn showing_history(&self) -> bool {
+        self.history_mode && self.query.trim().is_empty() && self.page == Page::Home && self.alphabet.is_none() && !self.history.is_empty()
+    }
+
+    /// A click or Enter on a row of the history: opens what it stands for, as the search does.
+    fn open_history(&mut self, ix: usize, how: How, cx: &mut Context<Self>) {
+        if !self.live() {
+            return;
+        }
+        let Some(entry) = self.history.get(ix).cloned() else { return };
+        self.open_item(entry.item(), how, "", cx);
+    }
+
+    /// The row's delete button (or the Delete key): takes the entry off the list (only the list: nothing on the disk is touched).
+    fn remove_history(&mut self, ix: usize, cx: &mut Context<Self>) {
+        if !self.live() || !history::remove(&mut self.history, ix) {
+            return;
+        }
+        history::save(self.history.clone());
+        let n = self.history.len();
+        self.history_sel = self.history_sel.and_then(|_| (n > 0).then(|| ix.min(n - 1)));
+        cx.notify();
+    }
+
+    /// The row's up and down buttons (or Alt+Up and Alt+Down): moves the entry one place.
+    fn step_history(&mut self, ix: usize, up: bool, cx: &mut Context<Self>) {
+        if !self.live() {
+            return;
+        }
+        if let Some(to) = history::step(&mut self.history, ix, up) {
+            history::save(self.history.clone());
+            if self.history_sel.is_some() {
+                self.history_sel = Some(to);
+            }
+            cx.notify();
         }
     }
 
@@ -1481,6 +1629,46 @@ impl StartView {
         // typing from the bottom row's buttons goes to the field: the field takes the focus, and the character that follows is typed
         if footer && ev.keystroke.key_char.is_some() && !m.control && !m.alt && !m.platform && key != "space" && key != "enter" {
             self.focus_field(window, cx);
+        }
+        // the search history's keys while it is shown: the arrows move through it (with Alt they move the entry), Enter opens, Delete
+        // takes the entry off the list, Escape leaves it for the home page
+        if self.showing_history() && !footer {
+            let n = self.history.len();
+            match (key, self.history_sel) {
+                ("escape", _) => {
+                    cx.stop_propagation();
+                    self.history_mode = false;
+                    self.history_sel = None;
+                    cx.notify();
+                    return;
+                }
+                ("up" | "down", Some(i)) if m.alt => {
+                    cx.stop_propagation();
+                    self.step_history(i, key == "up", cx);
+                    return;
+                }
+                ("up" | "down", sel) => {
+                    cx.stop_propagation();
+                    self.history_sel = Some(match sel {
+                        None if key == "up" => n - 1,
+                        None => 0,
+                        Some(i) => startlist::step_results(i.min(n - 1), key == "up", n),
+                    });
+                    cx.notify();
+                    return;
+                }
+                ("enter", Some(i)) => {
+                    cx.stop_propagation();
+                    self.open_history(i, if m.control { How::ShowInFolder } else { How::Open }, cx);
+                    return;
+                }
+                ("delete", Some(i)) => {
+                    cx.stop_propagation();
+                    self.remove_history(i, cx);
+                    return;
+                }
+                _ => {}
+            }
         }
         let searching = !self.query.trim().is_empty();
         match key {
@@ -1750,10 +1938,13 @@ impl Render for StartView {
         }
         let searching = !self.query.trim().is_empty();
         let theme = theme_of(pal);
-        self.page_button_drawn = page::page_button_shown(searching, self.apps_ready);
+        // (the search history has no "Tümü" button: Tab must not stop on one that is not drawn)
+        self.page_button_drawn = page::page_button_shown(searching || self.showing_history(), self.apps_ready);
 
         let body = if searching {
             self.render_results(pal, theme, cx)
+        } else if self.showing_history() {
+            self.render_history(pal, theme, cx)
         } else if self.alphabet.is_some() {
             self.render_alphabet(pal, theme, cx)
         } else if self.page == Page::Home {
@@ -1895,6 +2086,7 @@ impl StartView {
                         Target::Web { .. } => Icon::new(L::Search).size(px(20.)).text_color(secondary).into_any_element(),
                         Target::Setting { .. } => Icon::new(L::Settings).size(px(20.)).text_color(secondary).into_any_element(),
                         Target::Calc { .. } => Icon::new(L::Copy).size(px(20.)).text_color(secondary).into_any_element(),
+                        Target::RecycleBin => Icon::new(L::Trash).size(px(20.)).text_color(secondary).into_any_element(),
                     };
                     (title, item.detail.clone(), icon)
                 }
@@ -2008,6 +2200,106 @@ impl StartView {
                         .child(t!("Esc: temizle")),
                 )
             })
+            .into_any_element()
+    }
+
+    /// The search history (3Efiles), shown when the panel was opened from the island's search field and nothing is typed yet: the
+    /// results opened before, in the user's order, each with buttons that move it up or down and take it off the list.
+    fn render_history(&mut self, pal: Palette, theme: ThemePalette, cx: &mut Context<Self>) -> AnyElement {
+        let (hover, sel_fill) = (pal.hover_fill().hsla(), theme.selection);
+        let (text, secondary) = (pal.text().hsla(), pal.text_secondary().hsla());
+        let entries = self.history.clone();
+        let last = entries.len().saturating_sub(1);
+        let mut list = v_flex().pl(px(PAD - 10.0)).pr(px(PAD - 10.0)).pb(px(8.));
+        for (ix, entry) in entries.iter().enumerate() {
+            let sel = self.history_sel == Some(ix);
+            let icon = match &entry.target {
+                Target::App { id, name } => self.app_picture(&AppEntry { id: id.clone(), name: name.clone() }, 28.0, pal, cx),
+                Target::Path { path, .. } => self.picture(format!("file:{}", path.to_string_lossy().to_lowercase()), IconSource::File(path.clone()), &entry.title, 28.0, pal, cx),
+                Target::Url { .. } => Icon::new(L::Globe).size(px(20.)).text_color(secondary).into_any_element(),
+                Target::Web { .. } => Icon::new(L::Search).size(px(20.)).text_color(secondary).into_any_element(),
+                Target::Setting { .. } => Icon::new(L::Settings).size(px(20.)).text_color(secondary).into_any_element(),
+                Target::Calc { .. } => Icon::new(L::Copy).size(px(20.)).text_color(secondary).into_any_element(),
+                Target::RecycleBin => Icon::new(L::Trash).size(px(20.)).text_color(secondary).into_any_element(),
+            };
+            // a small square button of the row: it does its job and nothing else (the row's own click opens the entry)
+            let button = |id: &'static str, icon: L, enabled: bool, act: fn(&mut StartView, usize, &mut Context<StartView>)| {
+                div()
+                    .id((id, ix))
+                    .size(px(26.))
+                    .flex_shrink_0()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(6.))
+                    .when(!enabled, |d| d.opacity(0.3))
+                    .when(enabled, |d| d.cursor_pointer().hover(move |s| s.bg(hover)))
+                    .child(Icon::new(icon).size(px(14.)).text_color(secondary))
+                    .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                        cx.stop_propagation();
+                        if enabled {
+                            act(this, ix, cx);
+                        }
+                    }))
+            };
+            let row = h_flex()
+                .id(("start-history", ix))
+                .relative()
+                .h(px(RESULT_H))
+                .px(px(10.))
+                .gap_3()
+                .items_center()
+                .rounded(px(8.))
+                .cursor_pointer()
+                .when(sel, |d| d.bg(sel_fill).child(theme::selection_pill(&theme)))
+                .when(!sel, |d| d.hover(move |s| s.bg(hover)))
+                .child(div().size(px(28.)).flex_shrink_0().flex().items_center().justify_center().child(icon))
+                .child(
+                    v_flex()
+                        .flex_1()
+                        .min_w_0()
+                        .child(div().text_sm().truncate().child(entry.title.clone()))
+                        .when(!entry.detail.is_empty(), |d| d.child(div().text_xs().text_color(secondary).truncate().child(entry.detail.clone()))),
+                )
+                .child(button("start-history-up", L::ChevronUp, ix > 0, |this, ix, cx| this.step_history(ix, true, cx)))
+                .child(button("start-history-down", L::ChevronDown, ix < last, |this, ix, cx| this.step_history(ix, false, cx)))
+                .child(button("start-history-remove", L::X, true, |this, ix, cx| this.remove_history(ix, cx)))
+                .on_click(cx.listener(move |this, ev: &ClickEvent, _, cx| {
+                    this.history_sel = Some(ix);
+                    this.open_history(ix, if ev.modifiers().control { How::ShowInFolder } else { How::Open }, cx);
+                }));
+            list = list.child(row);
+        }
+        v_flex()
+            .size_full()
+            .child(
+                div()
+                    .h(px(page::HEAD_H))
+                    .px(px(PAD))
+                    .flex_shrink_0()
+                    .flex()
+                    .items_center()
+                    .text_size(px(14.))
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .text_color(text)
+                    .child(t!("Önceki aramalar")),
+            )
+            .child(div().id("start-history").flex_1().min_h_0().overflow_y_scroll().child(list))
+            .child(
+                h_flex()
+                    .h(px(30.))
+                    .px(px(PAD))
+                    .gap_4()
+                    .items_center()
+                    .border_t_1()
+                    .border_color(pal.separator().hsla())
+                    .text_xs()
+                    .text_color(secondary)
+                    .child(t!("Enter: aç"))
+                    .child(t!("Alt+↑↓: taşı"))
+                    .child(t!("Delete: listeden kaldır"))
+                    .child(t!("Esc: ana sayfa")),
+            )
             .into_any_element()
     }
 

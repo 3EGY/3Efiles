@@ -10,7 +10,7 @@ use std::time::Duration;
 use velopack::sources::GithubSource;
 use velopack::{UpdateCheck, UpdateInfo, UpdateManager, VelopackApp};
 
-pub const REPO: &str = "https://github.com/gelenmedya/rustyfiles";
+pub const REPO: &str = "https://github.com/3EGY/3Efiles";
 /// AppUserModelID of the installed app (Velopack names shortcuts "velopack.<pack id>").
 pub const APP_ID: &str = "velopack.rustyfiles";
 
@@ -598,7 +598,17 @@ const DAY_MS: i64 = 24 * 3600 * 1000;
 
 /// The "buy me a coffee" strip: after two weeks and 40 starts, then again some weeks after each
 /// answer, until turned off. Never on the same day as the star strip.
+///
+/// 3Efiles does not ask for a coffee (the button is the original author's): the strip never shows. The timing below is kept as it
+/// was, behind [`ASK_FOR_COFFEE`].
 pub fn donate_due(s: &crate::settings::Settings) -> bool {
+    ASK_FOR_COFFEE && donate_schedule_due(s)
+}
+
+/// Off in 3Efiles: see [`donate_due`].
+const ASK_FOR_COFFEE: bool = false;
+
+fn donate_schedule_due(s: &crate::settings::Settings) -> bool {
     let now = chrono::Utc::now().timestamp_millis();
     if s.donate_never || star_due(s) || s.first_start_ms == 0 || s.starts < 40 {
         return false;
@@ -744,6 +754,9 @@ mod tests {
         let mut s = crate::settings::Settings::default();
         s.star_asked = true;
         s.first_start_ms = now - 15 * DAY_MS;
+        s.starts = 40;
+        assert!(!donate_due(&s), "3Efiles never asks for a coffee");
+        let donate_due = super::donate_schedule_due;
         s.starts = 39;
         assert!(!donate_due(&s)); // too few starts
         s.starts = 40;

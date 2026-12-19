@@ -75,6 +75,31 @@ fn read_recs() -> Vec<(Pick, String)> {
         .collect()
 }
 
+/// Reads the apps installed lately (`startrecent::added_candidates`) and works out their second lines: how long ago, or the date
+/// written in the user's format. Blocks (the disk, the shell thread): a worker thread.
+fn read_added() -> Vec<(Pick, String)> {
+    let now_ms = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64);
+    let found = startrecent::added_candidates(now_ms);
+    if found.is_empty() {
+        return Vec::new();
+    }
+    let today = toasts::local_day(now_ms.div_euclid(1000));
+    let f = clock::system_formats();
+    found
+        .into_iter()
+        .map(|c| {
+            let when = When::Ago(toasts::ago((now_ms - c.at_ms).max(0) / 1000, today, toasts::local_day(c.at_ms.div_euclid(1000))));
+            let date = toasts::local_clock(c.at_ms.div_euclid(1000)).map(|t| clock::format_pattern(&f.date, &t, &f.am, &f.pm)).unwrap_or_default();
+            (Pick { name: c.name, source: c.source, at_ms: c.at_ms, when }, date)
+        })
+        .collect()
+}
+
+/// The height "Son eklenen" takes with `rows` rows (the gap above it and its heading included); nothing without rows.
+fn added_cost(rows: usize) -> f32 {
+    if rows == 0 { 0.0 } else { page::SECTION_GAP + page::HEAD_H + rows as f32 * page::REC_ROW_H }
+}
+
 fn heading(text: &'static str, color: Hsla) -> Div {
     div().text_size(px(14.)).font_weight(FontWeight::SEMIBOLD).text_color(color).child(text)
 }
@@ -112,6 +137,39 @@ impl StartView {
                 cx.notify();
             });
         }));
+    }
+
+    /// Starts reading the apps installed lately for "Son eklenen" (3Efiles). The list of the last opening stays on the screen until the
+    /// new one comes: it is the same list nearly every time, and the grid would jump if the section came and went.
+    pub(super) fn load_added(&mut self, cx: &mut Context<Self>) {
+        if self.overview {
+            self.added.clear();
+            self._added_task = None;
+            return;
+        }
+        let work = cx.background_spawn(async move { read_added() });
+        self._added_task = Some(cx.spawn(async move |this, cx| {
+            let read = work.await;
+            let _ = this.update(cx, |me, cx| {
+                if !me.shown {
+                    return;
+                }
+                let words = Words::current();
+                me.added = read.into_iter().map(|(pick, date)| RecEntry { line: rec_line(pick.when, &date, words).into(), pick }).collect();
+                cx.notify();
+            });
+        }));
+    }
+
+    /// A click on an app of "Son eklenen": starts it (Ctrl: shows its program in its folder).
+    pub(super) fn activate_added(&mut self, j: usize, how: How, cx: &mut Context<Self>) {
+        if !self.live() {
+            return;
+        }
+        let Some(entry) = self.added.get(j).cloned() else { return };
+        if let Source::App(id) = entry.pick.source {
+            self.activate_app(AppEntry { id, name: entry.pick.name }, how, cx);
+        }
     }
 
     /// How many recommended entries are on the screen (a short panel shows fewer rows).
@@ -257,7 +315,13 @@ impl StartView {
         // (and a panel that has given up its own bottom row to the island's row has the height it had: the layout counts the row back in)
         let panel_h = f32::from(window.viewport_size().height) - crate::dock::grow_host::extra_bottom(cx) + crate::dock::grow_host::own_row_given_up(cx);
         let room = page::page_room(panel_h, self.notice.is_some());
-        let layout = if self.overview { page::overview_layout(room, pins) } else { page::home_layout(room, pins, for_layout) };
+        // "Son eklenen" (3Efiles) takes its room first, but never so much that the pinned grid is left with fewer than two rows
+        let added_n = if self.overview { 0 } else { self.added.len().min(startrecent::ADDED_LIMIT) };
+        let mut added_rows = added_n.div_ceil(page::REC_COLS);
+        while added_rows > 0 && page::home_layout(room - added_cost(added_rows), pins, for_layout).rows < 2 {
+            added_rows -= 1;
+        }
+        let layout = if self.overview { page::overview_layout(room, pins) } else { page::home_layout(room - added_cost(added_rows), pins, for_layout) };
         self.layout = layout;
         self.grid_page = page::clamp_page(self.grid_page, layout.pages);
         if let Some(Spot::Rec(j)) = self.spot
@@ -348,6 +412,62 @@ impl StartView {
             grid = grid.child(dots);
         }
 
+        // ---- "Son eklenen" (3Efiles): the apps installed in the last days, two to a row like the recommended entries
+        let added = (added_rows > 0).then(|| {
+            let entries: Vec<RecEntry> = self.added.iter().take(added_rows * page::REC_COLS).cloned().collect();
+            let mut col = v_flex().w_full();
+            for (r, pair) in entries.chunks(page::REC_COLS).enumerate() {
+                let mut line = h_flex().h(px(page::REC_ROW_H)).w_full();
+                for (c, entry) in pair.iter().enumerate() {
+                    let j = r * page::REC_COLS + c;
+                    let Source::App(id) = &entry.pick.source else { continue };
+                    let app = AppEntry { id: id.clone(), name: entry.pick.name.clone() };
+                    let icon = self.app_picture(&app, 32.0, pal, cx);
+                    line = line.child(
+                        h_flex()
+                            .id(("added", j))
+                            .relative()
+                            .flex_1()
+                            .min_w_0()
+                            .h(px(page::REC_ROW_H))
+                            .px(px(8.))
+                            .gap(px(12.))
+                            .items_center()
+                            .rounded(px(8.))
+                            .cursor_pointer()
+                            .hover(move |s| s.bg(hover))
+                            .child(div().size(px(32.)).flex_shrink_0().flex().items_center().justify_center().child(icon))
+                            .child(
+                                v_flex()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .child(div().text_size(px(13.)).truncate().child(entry.pick.name.clone()))
+                                    .child(div().text_size(px(12.)).text_color(secondary).truncate().child(entry.line.clone())),
+                            )
+                            .on_click(cx.listener(move |this, ev: &ClickEvent, _, cx| {
+                                if this.click_allowed() {
+                                    this.activate_added(j, if ev.modifiers().control { How::ShowInFolder } else { How::Open }, cx)
+                                }
+                            }))
+                            // the app's own menu (pin to Start, to the dock, ...), as on any app of the panel
+                            .on_mouse_down(MouseButton::Right, cx.listener(move |this, ev: &MouseDownEvent, _, cx| this.open_menu(app.clone(), ev.position, cx))),
+                    );
+                }
+                if pair.len() < page::REC_COLS {
+                    line = line.child(div().flex_1());
+                }
+                col = col.child(line);
+            }
+            v_flex()
+                .w_full()
+                .mt(px(page::SECTION_GAP))
+                .h(px(page::HEAD_H + added_rows as f32 * page::REC_ROW_H))
+                .flex_shrink_0()
+                .child(div().h(px(page::HEAD_H)).flex().items_center().child(heading(t!("Son eklenen"), text)))
+                .child(col)
+                .into_any_element()
+        });
+
         // ---- "Önerilenler"
         let recommended = (layout.rec_rows > 0).then(|| {
             let block = v_flex().w_full().mt(px(page::SECTION_GAP)).h(px(page::HEAD_H + layout.rec_rows as f32 * page::REC_ROW_H)).flex_shrink_0();
@@ -422,6 +542,7 @@ impl StartView {
                 .child(h_flex().h(px(page::HEAD_H)).flex_shrink_0().items_center().justify_between().child(heading(t!("Sabitlenenler"), text))
                     .when(!self.overview, |h| h.child(self.page_button("start-all", t!("Tümü"), false, pal, theme, cx, |this, window, cx| this.set_page(Page::All, window, cx)))))
                 .child(grid))
+            .children(added)
             .children(recommended)
             .when(self.overview, |d| d.child(self.apps_section(pal, theme, true, pins > 0, cx)))
             .into_any_element()

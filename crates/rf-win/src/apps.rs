@@ -98,7 +98,7 @@ fn display(item: &IShellItem, sigdn: SIGDN) -> Option<String> {
 
 /// Entries of "All apps" that are documents or web links (a readme, a help file, a vendor's
 /// web page), not something to start.
-fn is_document(id: &str) -> bool {
+pub(crate) fn is_document(id: &str) -> bool {
     let l = id.to_ascii_lowercase();
     [".url", ".chm", ".pdf", ".txt", ".html", ".htm", ".rtf", ".doc", ".docx", ".hlp", ".ini", ".log"].iter().any(|e| l.ends_with(e))
         || l.starts_with("http://")
@@ -106,7 +106,7 @@ fn is_document(id: &str) -> bool {
 }
 
 /// An "Uninstall X" shortcut: nothing to start from a search.
-fn is_uninstaller(name: &str) -> bool {
+pub(crate) fn is_uninstaller(name: &str) -> bool {
     let l = name.to_lowercase();
     l.starts_with("uninstall") || l.contains("kaldır") || l.ends_with(" uninstall") || l.ends_with(" uninstaller")
 }

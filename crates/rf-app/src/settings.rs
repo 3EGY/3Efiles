@@ -975,8 +975,17 @@ pub enum DialogPlacement {
 #[serde(default)]
 pub struct Settings {
     pub theme: ThemePref,
-    /// UI language (`system` follows the Windows UI language).
+    /// UI language (`system` follows the Windows UI language). 3Efiles starts in Arabic; Settings can change it.
     pub language: Lang,
+    /// 3Efiles: the right-to-left layout for a right-to-left language (Arabic, Hebrew, Persian), Settings › General › Language. The
+    /// three below say what it mirrors; they are drawn, and count, only while it is on (`Settings::rtl_active`).
+    pub rtl_enabled: bool,
+    /// The windows are mirrored: the sidebar on the right, the caption buttons on the left, rows and columns turned round.
+    pub rtl_windows: bool,
+    /// The bottom dock's ends swap: Start and search at the right end, the clock and the notifications at the left.
+    pub mirror_dock_rtl: bool,
+    /// The dock's apps line up from the right: the pinned ones first at the right end, the places at the left.
+    pub rtl_dock_apps: bool,
     pub default_view: DefaultView,
     /// The size a folder without a layout of its own opens at (Discussion 730): the row size of Details and List, and the tile size
     /// of the grid, as indexes of their size steps (0 the smallest, 4 the largest).
@@ -1434,6 +1443,11 @@ pub struct Settings {
     pub sync_layout: bool,
     pub default_sort: rf_core::SortKey,
     pub default_sort_desc: bool,
+    /// The columns after `default_sort` when the default sorts by several columns (issue 3226:
+    /// making a folder layout the default kept only its first sort column). Written only when
+    /// there are any, so a settings file without them reads as a single column as before.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub default_sort_then: Vec<(rf_core::SortKey, rf_core::SortDir)>,
     pub default_group: String,
     pub folders_first: bool,
     /// Files before folders (ignored while `folders_first` is on).
@@ -2099,7 +2113,11 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             theme: ThemePref::System,
-            language: Lang::System,
+            language: Lang::from_code("ar"),
+            rtl_enabled: true,
+            rtl_windows: true,
+            mirror_dock_rtl: true,
+            rtl_dock_apps: true,
             default_view: DefaultView::Adaptive,
             default_row_size: 1,
             default_grid_size: 2,
@@ -2283,6 +2301,7 @@ impl Default for Settings {
             sync_layout: false,
             default_sort: rf_core::SortKey::Name,
             default_sort_desc: false,
+            default_sort_then: Vec::new(),
             default_group: "none".into(),
             folders_first: true,
             files_first: false,
@@ -3086,12 +3105,37 @@ impl Settings {
         Self::parse_lenient(text)
     }
 
+    /// 3Efiles: whether the interface language is written right to left (the language chosen, or Windows' when it follows the system).
+    pub fn rtl_language(&self) -> bool {
+        match self.language {
+            Lang::System => crate::i18n::active().is_rtl(),
+            lang => lang.is_rtl(),
+        }
+    }
+
+    /// 3Efiles: whether the right-to-left layout is on: a right-to-left language and its switch (Settings › General › Language).
+    pub fn rtl_active(&self) -> bool {
+        self.rtl_enabled && self.rtl_language()
+    }
+
+    /// 3Efiles: whether the dock's apps line up from the right (`rtl_dock_apps`, while the right-to-left layout is on).
+    pub fn rtl_dock_apps_active(&self) -> bool {
+        self.rtl_active() && self.rtl_dock_apps
+    }
+
     pub(crate) fn apply_side_effects(&self) {
         rf_win::dock::layout::set_radius(self.dock_corner_radius as f32);
         rf_win::dock::preview::set_size(self.dock_preview_size.max(1) as f32 / 100.0);
         rf_win::dock::fullscreen::set_ignored_apps(&self.dock_fullscreen_ignored_apps);
         sync_name_index(self.name_index, &self.index_excluded, self.index_hard_drives, &self.index_drives, &self.index_clouds);
         crate::i18n::set(self.language);
+        // 3Efiles: the right-to-left layout after the language it follows (vendor/gpui-pre/src/rtl.rs, rf_win::dock::layout). Not in
+        // a test build: the setting is the process's, and tests lay elements out on threads of their own.
+        let rtl = self.rtl_active();
+        #[cfg(not(test))]
+        gpui_kit::set_layout_rtl(rtl && self.rtl_windows);
+        rf_win::dock::layout::set_mirrored(rtl && self.mirror_dock_rtl);
+        rf_win::dock::layout::set_sides_reversed(self.rtl_dock_apps_active());
         crate::aliases::set(self.folder_aliases.clone());
         crate::quick_search::set_file_search_options(self.show_hidden, self.quick_search_file_limit());
         rf_win::openrules::set(self.open_rules.clone());
@@ -3410,6 +3454,25 @@ mod tests {
         let restored = super::Settings::parse_migrated(&text).unwrap();
         assert!(restored.usb_stop_hotkey);
         assert_eq!(restored.usb_stop_hotkey_keys, "ctrl-alt-u");
+    }
+
+    /// Issue 3226: the columns after the first in the default sort are kept with their own
+    /// directions, and a file written before them reads as a single column.
+    #[test]
+    fn the_default_sort_columns_after_the_first_survive_save_and_load() {
+        use rf_core::{SortDir, SortKey};
+        let mut s = super::Settings::parse_lenient("").unwrap();
+        assert!(s.default_sort_then.is_empty());
+        s.default_sort = SortKey::Type;
+        s.default_sort_then = vec![(SortKey::Size, SortDir::Desc), (SortKey::Name, SortDir::Asc)];
+        let text = toml::to_string_pretty(&s).unwrap();
+        let back = super::Settings::parse_migrated(&text).unwrap();
+        assert_eq!(back.default_sort, SortKey::Type);
+        assert_eq!(back.default_sort_then, s.default_sort_then, "{text}");
+        // making a single column sort the default again clears the extra columns from the file
+        let mut single = back;
+        single.default_sort_then.clear();
+        assert!(!toml::to_string_pretty(&single).unwrap().contains("default_sort_then"));
     }
 
     #[test]

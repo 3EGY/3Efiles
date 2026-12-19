@@ -1144,13 +1144,13 @@
   "id": "e67eea17",
   "key": "Klasörler ve Win+E rustyfiles ile açılır. Önce scripts\\install.ps1 ile kurun (şu an derleme klasöründen çalışıyor).",
   "tr": "Klasörler ve Win+E rustyfiles ile açılır. Önce scripts\\install.ps1 ile kurun (şu an derleme klasöründen çalışıyor).",
-  "en": "Folders and Win+E open in rustyfiles. Install it first with scripts\\install.ps1 (currently running from the build folder)."
+  "en": "Folders and Win+E open in 3Efiles. Install it first with scripts\\install.ps1 (currently running from the build folder)."
  },
  {
   "id": "86ffdbca",
   "key": "Klasörler ve Win+E rustyfiles ile açılır. Yalnızca bu kullanıcı için, istediğiniz an geri alınır.",
   "tr": "Klasörler ve Win+E rustyfiles ile açılır. Yalnızca bu kullanıcı için, istediğiniz an geri alınır.",
-  "en": "Folders and Win+E open in rustyfiles. Applies to this user only and can be reverted at any time."
+  "en": "Folders and Win+E open in 3Efiles. Applies to this user only and can be reverted at any time."
  },
  {
   "id": "e733698e",
@@ -1258,13 +1258,13 @@
   "id": "ca7298dc",
   "key": "Arşivleri rustyfiles ile aç",
   "tr": "Arşivleri rustyfiles ile aç",
-  "en": "Open archives with rustyfiles"
+  "en": "Open archives with 3Efiles"
  },
  {
   "id": "ea38eca8",
   "key": "Zip, 7z, rar, tar için varsayılan uygulama Windows'ta seçilir. Açılan sayfada rustyfiles'ı varsayılan yapın.",
   "tr": "Zip, 7z, rar, tar için varsayılan uygulama Windows'ta seçilir. Açılan sayfada rustyfiles'ı varsayılan yapın.",
-  "en": "The default app for zip, 7z, rar and tar is chosen in Windows. Make rustyfiles the default on the page that opens."
+  "en": "The default app for zip, 7z, rar and tar is chosen in Windows. Make 3Efiles the default on the page that opens."
  },
  {
   "id": "819bdc03",
@@ -2476,13 +2476,13 @@
   "id": "2220b7a5",
   "key": "rustyfiles {v} indiriliyor",
   "tr": "rustyfiles {v} indiriliyor",
-  "en": "Downloading rustyfiles {v}"
+  "en": "Downloading 3Efiles {v}"
  },
  {
   "id": "7daa795d",
   "key": "rustyfiles {v} hazır",
   "tr": "rustyfiles {v} hazır",
-  "en": "rustyfiles {v} is ready"
+  "en": "3Efiles {v} is ready"
  },
  {
   "id": "099cc52a",
@@ -2800,25 +2800,25 @@
   "id": "cf1e0c2e",
   "key": "rustyfiles bilgisayarımda 100.000 dosyalık klasörü {ours} sürede açtı, Dosya Gezgini {theirs}.",
   "tr": "rustyfiles bilgisayarımda 100.000 dosyalık klasörü {ours} sürede açtı, Dosya Gezgini {theirs}.",
-  "en": "rustyfiles opened a 100,000-file folder on my PC in {ours}. File Explorer took {theirs}."
+  "en": "3Efiles opened a 100,000-file folder on my PC in {ours}. File Explorer took {theirs}."
  },
  {
   "id": "f8fbf8fa",
   "key": "rustyfiles bu bilgisayarda büyük klasörü Dosya Gezgini'nden {x} hızlı açtı.",
   "tr": "rustyfiles bu bilgisayarda büyük klasörü Dosya Gezgini'nden {x} hızlı açtı.",
-  "en": "On this PC, rustyfiles opened the big folder {x} faster than File Explorer."
+  "en": "On this PC, 3Efiles opened the big folder {x} faster than File Explorer."
  },
  {
   "id": "cee01668",
   "key": "rustyfiles motorları ve Windows",
   "tr": "rustyfiles motorları ve Windows",
-  "en": "rustyfiles' engines and Windows'"
+  "en": "3Efiles' engines and Windows'"
  },
  {
   "id": "8fcddc58",
   "key": "rustyfiles: Windows için hızlı, ücretsiz ve açık kaynak dosya yöneticisi.",
   "tr": "rustyfiles: Windows için hızlı, ücretsiz ve açık kaynak dosya yöneticisi.",
-  "en": "rustyfiles: a fast, free and open-source file manager for Windows."
+  "en": "3Efiles: a fast, free and open-source file manager for Windows."
  },
  {
   "id": "74633f5a",
@@ -2926,7 +2926,7 @@
   "id": "252ff602",
   "key": "rustyfiles ücretsiz ve tek kişinin emeği. Beğendiysen GitHub'da bir yıldız ver: başkalarının da bulmasına yardım eder.",
   "tr": "rustyfiles ücretsiz ve tek kişinin emeği. Beğendiysen GitHub'da bir yıldız ver: başkalarının da bulmasına yardım eder.",
-  "en": "rustyfiles is free and made by one person. If you like it, star it on GitHub: it helps others find it."
+  "en": "3Efiles is free and made by one person. If you like it, star it on GitHub: it helps others find it."
  },
  {
   "id": "c0ac6ae1",
@@ -3526,7 +3526,7 @@
   "id": "a28aaea5",
   "key": "rustyfiles güncel.",
   "tr": "rustyfiles güncel.",
-  "en": "rustyfiles is up to date."
+  "en": "3Efiles is up to date."
  },
  {
   "id": "809a61d8",
@@ -3598,7 +3598,7 @@
   "id": "30b905e5",
   "key": "rustyfiles işinize yarıyorsa başkalarının da bulmasına yardım eder.",
   "tr": "rustyfiles işinize yarıyorsa başkalarının da bulmasına yardım eder.",
-  "en": "If rustyfiles is useful to you, it helps others find it."
+  "en": "If 3Efiles is useful to you, it helps others find it."
  },
  {
   "id": "fb2db8ea",
@@ -3622,7 +3622,7 @@
   "id": "bc982215",
   "key": "rustyfiles işinize yarıyor mu? GitHub'da bir yıldız, başkalarının da bulmasına yardım eder.",
   "tr": "rustyfiles işinize yarıyor mu? GitHub'da bir yıldız, başkalarının da bulmasına yardım eder.",
-  "en": "Enjoying rustyfiles? A star on GitHub helps others find it."
+  "en": "Enjoying 3Efiles? A star on GitHub helps others find it."
  },
  {
   "id": "86fc237f",
@@ -3640,19 +3640,19 @@
   "id": "6685455e",
   "key": "Aç / Kaydet pencerelerinde rustyfiles",
   "tr": "Aç / Kaydet pencerelerinde rustyfiles",
-  "en": "rustyfiles in Open / Save dialogs"
+  "en": "3Efiles in Open / Save dialogs"
  },
  {
   "id": "17d99477",
   "key": "Uygulamaların dosya açma, kaydetme ve klasör seçme pencereleri rustyfiles ile açılır. Pencereye kendi seçeneklerini ekleyen uygulamalarda Windows'un penceresi açılır. Açık uygulamalarda, yeniden başlatınca geçerli olur.",
   "tr": "Uygulamaların dosya açma, kaydetme ve klasör seçme pencereleri rustyfiles ile açılır. Pencereye kendi seçeneklerini ekleyen uygulamalarda Windows'un penceresi açılır. Açık uygulamalarda, yeniden başlatınca geçerli olur.",
-  "en": "Apps' open, save and select-folder dialogs open in rustyfiles. Apps that add their own options to the dialog keep Windows' one. Apps already running pick it up once restarted."
+  "en": "Apps' open, save and select-folder dialogs open in 3Efiles. Apps that add their own options to the dialog keep Windows' one. Apps already running pick it up once restarted."
  },
  {
   "id": "dc29599a",
   "key": "rustyfiles_dialog.dll bulunamadı: rustyfiles'ı kurulum betiğiyle kurun.",
   "tr": "rustyfiles_dialog.dll bulunamadı: rustyfiles'ı kurulum betiğiyle kurun.",
-  "en": "rustyfiles_dialog.dll is missing: install rustyfiles with the install script."
+  "en": "rustyfiles_dialog.dll is missing: install 3Efiles with the install script."
  },
  {
   "id": "95e66d77",
@@ -3857,12 +3857,6 @@
   "key": "Şu an açık sekmeleri kullan",
   "tr": "Şu an açık sekmeleri kullan",
   "en": "Use currently open tabs"
- },
- {
-  "id": "76ce6444",
-  "key": "Her zaman yeni açılan sekmeye geç",
-  "tr": "Her zaman yeni açılan sekmeye geç",
-  "en": "Always switch to the newly opened tab"
  },
  {
   "id": "714b676f",
@@ -4367,7 +4361,7 @@
   "id": "346e8945",
   "key": "Windows başladığında rustyfiles'ı aç",
   "tr": "Windows başladığında rustyfiles'ı aç",
-  "en": "Open rustyfiles when Windows starts"
+  "en": "Open 3Efiles when Windows starts"
  },
  {
   "id": "e6672c8e",
@@ -4644,12 +4638,6 @@
   "key": "Arşiv oluştur",
   "tr": "Arşiv oluştur",
   "en": "Create archive"
- },
- {
-  "id": "b744be45",
-  "key": "uzantı biçime göre eklenir",
-  "tr": "uzantı biçime göre eklenir",
-  "en": "the extension follows the format"
  },
  {
   "id": "5cd66585",
@@ -4985,13 +4973,13 @@
   "id": "05fcfc72",
   "key": "Kopyalama, taşıma, sıkıştırma 10 saniyeden uzun sürdüyse ve rustyfiles önde değilse",
   "tr": "Kopyalama, taşıma, sıkıştırma 10 saniyeden uzun sürdüyse ve rustyfiles önde değilse",
-  "en": "When copying, moving or compressing took over 10 seconds and rustyfiles isn't in front"
+  "en": "When copying, moving or compressing took over 10 seconds and 3Efiles isn't in front"
  },
  {
   "id": "bcbb332c",
   "key": "rustyfiles'ı aç",
   "tr": "rustyfiles'ı aç",
-  "en": "Open rustyfiles"
+  "en": "Open 3Efiles"
  },
  {
   "id": "26a92876",
@@ -5018,12 +5006,6 @@
   "en": "Password"
  },
  {
-  "id": "17dde1d1",
-  "key": "Parola koy…",
-  "tr": "Parola koy…",
-  "en": "Set password…"
- },
- {
   "id": "0cd2e165",
   "key": "Parola boş olamaz",
   "tr": "Parola boş olamaz",
@@ -5046,12 +5028,6 @@
   "key": "Parolayı tekrar girin",
   "tr": "Parolayı tekrar girin",
   "en": "Enter the password again"
- },
- {
-  "id": "709af136",
-  "key": "Arşiv parolası",
-  "tr": "Arşiv parolası",
-  "en": "Archive password"
  },
  {
   "id": "9487b0dd",
@@ -5411,7 +5387,7 @@
   "id": "7c98a34c",
   "key": "rustyfiles'ta aç",
   "tr": "rustyfiles'ta aç",
-  "en": "Open in rustyfiles"
+  "en": "Open in 3Efiles"
  },
  {
   "id": "69c2d458",
@@ -5472,7 +5448,7 @@
   "id": "effdf47b",
   "key": "Açılınca rustyfiles arka planda çalışır ve Windows başladığında açılır (bildirim alanında simge)",
   "tr": "Açılınca rustyfiles arka planda çalışır ve Windows başladığında açılır (bildirim alanında simge)",
-  "en": "When on, rustyfiles keeps running in the background and opens when Windows starts (icon in the notification area)"
+  "en": "When on, 3Efiles keeps running in the background and opens when Windows starts (icon in the notification area)"
  },
  {
   "id": "38e53d30",
@@ -5628,13 +5604,13 @@
   "id": "1a86cf38",
   "key": "Boşluk ile önizleme. Ayrı bir program olarak çalışır: rustyfiles'ı yavaşlatmaz, biri kapanınca öteki etkilenmez.",
   "tr": "Boşluk ile önizleme. Ayrı bir program olarak çalışır: rustyfiles'ı yavaşlatmaz, biri kapanınca öteki etkilenmez.",
-  "en": "Preview with Space. Runs as a separate program: it doesn't slow rustyfiles down, and if one closes the other is unaffected."
+  "en": "Preview with Space. Runs as a separate program: it doesn't slow 3Efiles down, and if one closes the other is unaffected."
  },
  {
   "id": "8a926ab5",
   "key": "DirectLook arka planda çalışır ve Windows başladığında açılır (bildirim alanında simge); rustyfiles kapalıyken de",
   "tr": "DirectLook arka planda çalışır ve Windows başladığında açılır (bildirim alanında simge); rustyfiles kapalıyken de",
-  "en": "DirectLook keeps running in the background and opens when Windows starts (icon in the notification area), even while rustyfiles is closed"
+  "en": "DirectLook keeps running in the background and opens when Windows starts (icon in the notification area), even while 3Efiles is closed"
  },
  {
   "id": "9605c848",
@@ -5862,12 +5838,6 @@
   "key": "Sözlük boyutu (7z)",
   "tr": "Sözlük boyutu (7z)",
   "en": "Dictionary size (7z)"
- },
- {
-  "id": "951a7d36",
-  "key": "RAR parçalara bölünemiyor; ZIP ya da 7z seçin",
-  "tr": "RAR parçalara bölünemiyor; ZIP ya da 7z seçin",
-  "en": "RAR can't be split here; choose ZIP or 7z"
  },
  {
   "id": "4faff9d0",
@@ -6377,7 +6347,7 @@
   "id": "c9f93dc1",
   "key": "Ekranın altında üç yüzen ada: Başlat ve arama, uygulamalar, sistem simgeleri ve saat. Ayrı bir süreç olarak çalışır ve rustyfiles kapansa da açık kalır; Windows görev çubuğuna dokunmaz.",
   "tr": "Ekranın altında üç yüzen ada: Başlat ve arama, uygulamalar, sistem simgeleri ve saat. Ayrı bir süreç olarak çalışır ve rustyfiles kapansa da açık kalır; Windows görev çubuğuna dokunmaz.",
-  "en": "Three floating islands at the bottom of the screen: Start and search, apps, system icons and the clock. It runs as a process of its own and stays open when rustyfiles closes; the Windows taskbar is left as it is."
+  "en": "Three floating islands at the bottom of the screen: Start and search, apps, system icons and the clock. It runs as a process of its own and stays open when 3Efiles closes; the Windows taskbar is left as it is."
  },
  {
   "id": "3fdc09d4",
@@ -6509,7 +6479,7 @@
   "id": "dc8493b0",
   "key": "Bu Windows sürümünde ya da ekran görüntüsü kenarlığı izni kapalıyken rustyfiles pencereleri ekran görüntülerinde, kayıtlarda ve ekran paylaşımında görünmez.",
   "tr": "Bu Windows sürümünde ya da ekran görüntüsü kenarlığı izni kapalıyken rustyfiles pencereleri ekran görüntülerinde, kayıtlarda ve ekran paylaşımında görünmez.",
-  "en": "On this version of Windows, or while the screenshot border permission is off, rustyfiles windows do not appear in screenshots, recordings or screen sharing."
+  "en": "On this version of Windows, or while the screenshot border permission is off, 3Efiles windows do not appear in screenshots, recordings or screen sharing."
  },
  {
   "id": "ae35b06a",
@@ -6527,7 +6497,7 @@
   "id": "7aaebf4d",
   "key": "Dosyaları aramak için rustyfiles'ı arka planda başlat",
   "tr": "Dosyaları aramak için rustyfiles'ı arka planda başlat",
-  "en": "Start rustyfiles in the background to search files"
+  "en": "Start 3Efiles in the background to search files"
  },
  {
   "id": "4c46d867",
@@ -6689,25 +6659,25 @@
   "id": "c42ebb7e",
   "key": "rustyfiles Başlat menüsünü kullan",
   "tr": "rustyfiles Başlat menüsünü kullan",
-  "en": "Use the rustyfiles Start menu"
+  "en": "Use the 3Efiles Start menu"
  },
  {
   "id": "d95f3c3f",
   "key": "Dock'taki logo ve arama alanı Windows'un Başlat menüsü yerine rustyfiles'ın kendi panelini açar. Kapalıyken Windows'un Başlat menüsü ve hızlı arama açılır.",
   "tr": "Dock'taki logo ve arama alanı Windows'un Başlat menüsü yerine rustyfiles'ın kendi panelini açar. Kapalıyken Windows'un Başlat menüsü ve hızlı arama açılır.",
-  "en": "The dock's logo and search field open the rustyfiles Start panel instead of Windows' Start menu. When off, Windows' Start menu and the quick search open."
+  "en": "The dock's logo and search field open the 3Efiles Start panel instead of Windows' Start menu. When off, Windows' Start menu and the quick search open."
  },
  {
   "id": "7dbe8ecc",
   "key": "rustyfiles denetim merkezini kullan",
   "tr": "rustyfiles denetim merkezini kullan",
-  "en": "Use the rustyfiles control centre"
+  "en": "Use the 3Efiles control centre"
  },
  {
   "id": "77b68886",
   "key": "Dock'taki ağ ve ses simgeleri Windows'un hızlı ayarları yerine rustyfiles'ın panelini açar: ses, ağ, Bluetooth, şimdi çalan, parlaklık. Kapalıyken Windows'un hızlı ayarları açılır.",
   "tr": "Dock'taki ağ ve ses simgeleri Windows'un hızlı ayarları yerine rustyfiles'ın panelini açar: ses, ağ, Bluetooth, şimdi çalan, parlaklık. Kapalıyken Windows'un hızlı ayarları açılır.",
-  "en": "The dock's network and volume symbols open the rustyfiles panel instead of Windows' quick settings: sound, network, Bluetooth, now playing, brightness. When off, Windows' quick settings open."
+  "en": "The dock's network and volume symbols open the 3Efiles panel instead of Windows' quick settings: sound, network, Bluetooth, now playing, brightness. When off, Windows' quick settings open."
  },
  {
   "id": "a839a55a",
@@ -7139,13 +7109,13 @@
   "id": "11bc9f8f",
   "key": "Kural dosyası okunamadı ve yan yana alınamadı; kurallar kaydedilmeyecek. rustyfiles'ı yeniden başlatın.",
   "tr": "Kural dosyası okunamadı ve yan yana alınamadı; kurallar kaydedilmeyecek. rustyfiles'ı yeniden başlatın.",
-  "en": "The rules file could not be read or set aside; rules will not be saved. Restart rustyfiles."
+  "en": "The rules file could not be read or set aside; rules will not be saved. Restart 3Efiles."
  },
  {
   "id": "4bd0c988",
   "key": "Kural dosyası şu an okunamıyor; yazmak onu ezebileceğinden kurallar kaydedilmeyecek. rustyfiles'ı yeniden başlatın.",
   "tr": "Kural dosyası şu an okunamıyor; yazmak onu ezebileceğinden kurallar kaydedilmeyecek. rustyfiles'ı yeniden başlatın.",
-  "en": "The rules file cannot be read right now; writing could overwrite it, so rules will not be saved. Restart rustyfiles."
+  "en": "The rules file cannot be read right now; writing could overwrite it, so rules will not be saved. Restart 3Efiles."
  },
  {
   "id": "d5724b8b",
@@ -7367,7 +7337,7 @@
   "id": "9f4ea023",
   "key": "rustyfiles'ın kendi ayar ve veri klasörü düzenlenemez",
   "tr": "rustyfiles'ın kendi ayar ve veri klasörü düzenlenemez",
-  "en": "rustyfiles' own settings and data folder cannot be organized"
+  "en": "3Efiles' own settings and data folder cannot be organized"
  },
  {
   "id": "7def4607",
@@ -7607,7 +7577,7 @@
   "id": "ce92e96d",
   "key": "Klasör bulunamadı ya da açılamadı; kural kendiliğinden çalışmıyor. Klasör yerine gelince kuralı kaydedin ya da rustyfiles'ı yeniden başlatın.",
   "tr": "Klasör bulunamadı ya da açılamadı; kural kendiliğinden çalışmıyor. Klasör yerine gelince kuralı kaydedin ya da rustyfiles'ı yeniden başlatın.",
-  "en": "The folder was not found or cannot be opened; the rule is not running by itself. Save the rule once the folder is back, or restart rustyfiles."
+  "en": "The folder was not found or cannot be opened; the rule is not running by itself. Save the rule once the folder is back, or restart 3Efiles."
  },
  {
   "id": "72318c2f",
@@ -7961,13 +7931,13 @@
   "id": "4b46b10d",
   "key": "rustyfiles masaüstü (önizleme, deneme klasörü)",
   "tr": "rustyfiles masaüstü (önizleme, deneme klasörü)",
-  "en": "rustyfiles desktop (preview, scratch folder)"
+  "en": "3Efiles desktop (preview, scratch folder)"
  },
  {
   "id": "70095f3c",
   "key": "rustyfiles masaüstü (önizleme)",
   "tr": "rustyfiles masaüstü (önizleme)",
-  "en": "rustyfiles desktop (preview)"
+  "en": "3Efiles desktop (preview)"
  },
  {
   "id": "33e5715f",
@@ -8045,7 +8015,7 @@
   "id": "b28bcc80",
   "key": "Masaüstünü rustyfiles çizsin (deneysel)",
   "tr": "Masaüstünü rustyfiles çizsin (deneysel)",
-  "en": "Let rustyfiles draw the desktop (experimental)"
+  "en": "Let 3Efiles draw the desktop (experimental)"
  },
  {
   "id": "f542bb4a",
@@ -8147,19 +8117,19 @@
   "id": "c920928a",
   "key": "rustyfiles takvimini kullan",
   "tr": "rustyfiles takvimini kullan",
-  "en": "Use rustyfiles' calendar"
+  "en": "Use 3Efiles' calendar"
  },
  {
   "id": "2a186a48",
   "key": "rustyfiles bildirim panelini kullan",
   "tr": "rustyfiles bildirim panelini kullan",
-  "en": "Use rustyfiles' notification panel"
+  "en": "Use 3Efiles' notification panel"
  },
  {
   "id": "a6c4a1fe",
   "key": "Dock'taki saate tıklayınca Windows'un takvimi yerine rustyfiles'ın paneli açılır: ay, hafta numarasız gün tablosu, saniyeli saat. Kapalıyken Windows'un bildirim merkezi ve takvimi açılır.",
   "tr": "Dock'taki saate tıklayınca Windows'un takvimi yerine rustyfiles'ın paneli açılır: ay, hafta numarasız gün tablosu, saniyeli saat. Kapalıyken Windows'un bildirim merkezi ve takvimi açılır.",
-  "en": "Clicking the clock in the dock opens rustyfiles' own panel instead of Windows' calendar: the month, a grid of days without week numbers, the time with seconds. When off, Windows' notification centre and calendar open."
+  "en": "Clicking the clock in the dock opens 3Efiles' own panel instead of Windows' calendar: the month, a grid of days without week numbers, the time with seconds. When off, Windows' notification centre and calendar open."
  },
  {
   "id": "1d7d8489",
@@ -8177,25 +8147,25 @@
   "id": "fa8f574a",
   "key": "Windows tuşu rustyfiles Başlat'ını açsın (deneysel)",
   "tr": "Windows tuşu rustyfiles Başlat'ını açsın (deneysel)",
-  "en": "Windows key opens rustyfiles' Start (experimental)"
+  "en": "Windows key opens 3Efiles' Start (experimental)"
  },
  {
   "id": "7eb53d49",
   "key": "Açıkken rustyfiles klavyeyi sistem genelinde bir kancayla dinler ve yalnızca Windows tuşuna tek başına basıp bırakmaya bakar; başka hiçbir tuşu saklamaz, kaydetmez ya da başka yere göndermez. Windows'un kendi Başlat menüsü açılmasın diye tek bir görünmez, hiçbir şey yapmayan tuş gönderir. Windows tuşlu kısayollara dokunmaz. rustyfiles durursa ya da takılırsa Windows eski davranışına döner.",
   "tr": "Açıkken rustyfiles klavyeyi sistem genelinde bir kancayla dinler ve yalnızca Windows tuşuna tek başına basıp bırakmaya bakar; başka hiçbir tuşu saklamaz, kaydetmez ya da başka yere göndermez. Windows'un kendi Başlat menüsü açılmasın diye tek bir görünmez, hiçbir şey yapmayan tuş gönderir. Windows tuşlu kısayollara dokunmaz. rustyfiles durursa ya da takılırsa Windows eski davranışına döner.",
-  "en": "While on, rustyfiles listens to the keyboard with a system-wide hook and looks only at a tap of the Windows key by itself; it does not store, record or forward any other key. To keep Windows' own Start menu from opening it sends one invisible key that does nothing. Shortcuts that use the Windows key are left alone. If rustyfiles stops or stalls, Windows goes back to its own behaviour."
+  "en": "While on, 3Efiles listens to the keyboard with a system-wide hook and looks only at a tap of the Windows key by itself; it does not store, record or forward any other key. To keep Windows' own Start menu from opening it sends one invisible key that does nothing. Shortcuts that use the Windows key are left alone. If 3Efiles stops or stalls, Windows goes back to its own behaviour."
  },
  {
   "id": "0d6e292d",
   "key": "Alt+Tab rustyfiles pencere değiştiricisini açsın (deneysel)",
   "tr": "Alt+Tab rustyfiles pencere değiştiricisini açsın (deneysel)",
-  "en": "Alt+Tab opens rustyfiles' window switcher (experimental)"
+  "en": "Alt+Tab opens 3Efiles' window switcher (experimental)"
  },
  {
   "id": "147cbee7",
   "key": "Açıkken rustyfiles klavyeyi sistem genelinde bir kancayla dinler ve yalnızca Alt+Tab'a (ve açıkken Sekme, oklar, Enter, Esc, Alt'ı bırakmaya) bakar; başka hiçbir tuşu saklamaz, kaydetmez ya da başka yere göndermez. Alt bırakılırken öndeki programın menü çubuğu etkinleşmesin diye tek bir görünmez, hiçbir şey yapmayan tuş gönderir. rustyfiles durursa ya da takılırsa Windows'un kendi Alt+Tab'ı geri gelir.",
   "tr": "Açıkken rustyfiles klavyeyi sistem genelinde bir kancayla dinler ve yalnızca Alt+Tab'a (ve açıkken Sekme, oklar, Enter, Esc, Alt'ı bırakmaya) bakar; başka hiçbir tuşu saklamaz, kaydetmez ya da başka yere göndermez. Alt bırakılırken öndeki programın menü çubuğu etkinleşmesin diye tek bir görünmez, hiçbir şey yapmayan tuş gönderir. rustyfiles durursa ya da takılırsa Windows'un kendi Alt+Tab'ı geri gelir.",
-  "en": "While on, rustyfiles listens to the keyboard with a system-wide hook and looks only at Alt+Tab (and, while the switcher is open, Tab, the arrows, Enter, Esc and letting go of Alt); it does not store, record or forward any other key. To keep the menu bar of the program in front from activating when Alt is released it sends one invisible key that does nothing. If rustyfiles stops or stalls, Windows' own Alt+Tab comes back."
+  "en": "While on, 3Efiles listens to the keyboard with a system-wide hook and looks only at Alt+Tab (and, while the switcher is open, Tab, the arrows, Enter, Esc and letting go of Alt); it does not store, record or forward any other key. To keep the menu bar of the program in front from activating when Alt is released it sends one invisible key that does nothing. If 3Efiles stops or stalls, Windows' own Alt+Tab comes back."
  },
  {
   "id": "8395560c",
@@ -8249,7 +8219,7 @@
   "id": "35b8fa67",
   "key": "Dock'taki bir uygulamanın simgesine sağ tıklayınca rustyfiles'ın kendi menüsü açılır: uygulamanın adı, Dock'a sabitle / Dock'tan kaldır ve pencereleri kapat. Dock'un sabitleme listesi kendisinindir; Windows'un görev çubuğu sabitlerine yazılmaz.",
   "tr": "Dock'taki bir uygulamanın simgesine sağ tıklayınca rustyfiles'ın kendi menüsü açılır: uygulamanın adı, Dock'a sabitle / Dock'tan kaldır ve pencereleri kapat. Dock'un sabitleme listesi kendisinindir; Windows'un görev çubuğu sabitlerine yazılmaz.",
-  "en": "A right click on an app's icon in the dock opens rustyfiles' own menu: the app's name, pin to / remove from the dock, and close windows. The dock keeps its own list of pins; the Windows taskbar's pins are never written."
+  "en": "A right click on an app's icon in the dock opens 3Efiles' own menu: the app's name, pin to / remove from the dock, and close windows. The dock keeps its own list of pins; the Windows taskbar's pins are never written."
  },
  {
   "id": "fca9e5c0",
@@ -8525,13 +8495,13 @@
   "id": "ee680141",
   "key": "Tepsi simgelerini rustyfiles de toplasın (deneysel)",
   "tr": "Tepsi simgelerini rustyfiles de toplasın (deneysel)",
-  "en": "Let rustyfiles collect tray icons too (experimental)"
+  "en": "Let 3Efiles collect tray icons too (experimental)"
  },
  {
   "id": "4c5c2d8f",
   "key": "Açıkken rustyfiles, programların bildirim alanına gönderdiği simge iletilerini Explorer'ın görev çubuğu penceresinin önünde bir pencereyle karşılar, kendine kaydeder ve her iletiyi değiştirmeden Explorer'a da iletir; Explorer'ın kendi tepsisi aynen çalışır. Dock simgeleri henüz göstermez. Kapatınca ya da rustyfiles durunca bu pencere kaldırılır ve programlardan simgelerini yeniden eklemeleri istenir. Her ileti Explorer'a da gittiği için Explorer'ın kendi listesi eksiksiz kalır.",
   "tr": "Açıkken rustyfiles, programların bildirim alanına gönderdiği simge iletilerini Explorer'ın görev çubuğu penceresinin önünde bir pencereyle karşılar, kendine kaydeder ve her iletiyi değiştirmeden Explorer'a da iletir; Explorer'ın kendi tepsisi aynen çalışır. Dock simgeleri henüz göstermez. Kapatınca ya da rustyfiles durunca bu pencere kaldırılır ve programlardan simgelerini yeniden eklemeleri istenir. Her ileti Explorer'a da gittiği için Explorer'ın kendi listesi eksiksiz kalır.",
-  "en": "When on, rustyfiles receives the icon messages that programs send to the notification area with a window placed in front of the Explorer taskbar's window, keeps them, and also passes every message on to Explorer unchanged; Explorer's own tray works exactly as before. The dock does not show the icons yet. When you turn it off, or when rustyfiles stops, this window is removed and programs are asked to add their icons again. Because every message also goes to Explorer, Explorer's own list stays complete."
+  "en": "When on, 3Efiles receives the icon messages that programs send to the notification area with a window placed in front of the Explorer taskbar's window, keeps them, and also passes every message on to Explorer unchanged; Explorer's own tray works exactly as before. The dock does not show the icons yet. When you turn it off, or when 3Efiles stops, this window is removed and programs are asked to add their icons again. Because every message also goes to Explorer, Explorer's own list stays complete."
  },
  {
   "id": "445037c1",
@@ -8543,7 +8513,7 @@
   "id": "cb8c604c",
   "key": "Dock çalıştığı sürece Windows'un görev çubuğu ve bildirim alanı simgeleri gizlenir; dock durunca geri gelir. Windows'un hiçbir görev çubuğu ayarı değiştirilmez. rustyfiles beklenmedik biçimde durursa küçük bir yardımcı program (rustyfiles-shellguard.exe) görev çubuğunu bir iki saniye içinde geri getirir; yardımcı çalışmıyorsa görev çubuğu gizlenmez. Windows tuşu ve Windows'un kendi açılır pencereleri (Başlat, hızlı ayarlar, saat) hâlâ gizli görev çubuğunun yerine göre açılır; Windows tuşunun rustyfiles Başlat'ını açması için aşağıdaki Windows tuşu anahtarını da açmanız önerilir.",
   "tr": "Dock çalıştığı sürece Windows'un görev çubuğu ve bildirim alanı simgeleri gizlenir; dock durunca geri gelir. Windows'un hiçbir görev çubuğu ayarı değiştirilmez. rustyfiles beklenmedik biçimde durursa küçük bir yardımcı program (rustyfiles-shellguard.exe) görev çubuğunu bir iki saniye içinde geri getirir; yardımcı çalışmıyorsa görev çubuğu gizlenmez. Windows tuşu ve Windows'un kendi açılır pencereleri (Başlat, hızlı ayarlar, saat) hâlâ gizli görev çubuğunun yerine göre açılır; Windows tuşunun rustyfiles Başlat'ını açması için aşağıdaki Windows tuşu anahtarını da açmanız önerilir.",
-  "en": "While the dock runs, the Windows taskbar and its notification-area icons are hidden; they come back when the dock stops. None of Windows' taskbar settings is changed. If rustyfiles stops unexpectedly, a small helper program (rustyfiles-shellguard.exe) brings the taskbar back within a second or two; if the helper is not running, the taskbar is not hidden. The Windows key and Windows' own flyouts (Start, quick settings, clock) still open where the hidden taskbar was; to have the Windows key open the rustyfiles Start panel, turn on the Windows key switch below as well."
+  "en": "While the dock runs, the Windows taskbar and its notification-area icons are hidden; they come back when the dock stops. None of Windows' taskbar settings is changed. If 3Efiles stops unexpectedly, a small helper program (rustyfiles-shellguard.exe) brings the taskbar back within a second or two; if the helper is not running, the taskbar is not hidden. The Windows key and Windows' own flyouts (Start, quick settings, clock) still open where the hidden taskbar was; to have the Windows key open the 3Efiles Start panel, turn on the Windows key switch below as well."
  },
  {
   "id": "7719c317",
@@ -8879,7 +8849,7 @@
   "id": "edda4d66",
   "key": "Windows'un ayarları yalnızca okunur, hiçbir zaman değiştirilmez. \"Windows ayarını izle\" seçiliyken simge Windows'un kendi ayarına göre görünür; \"Göster\" ve \"Gizle\" yalnızca rustyfiles masaüstünü etkiler, Explorer'ın masaüstüne dokunmaz.",
   "tr": "Windows'un ayarları yalnızca okunur, hiçbir zaman değiştirilmez. \"Windows ayarını izle\" seçiliyken simge Windows'un kendi ayarına göre görünür; \"Göster\" ve \"Gizle\" yalnızca rustyfiles masaüstünü etkiler, Explorer'ın masaüstüne dokunmaz.",
-  "en": "Windows' settings are only read and never changed. With \"Follow Windows' setting\" an icon appears as Windows' own setting says; \"Show\" and \"Hide\" affect only the rustyfiles desktop and leave Explorer's desktop alone."
+  "en": "Windows' settings are only read and never changed. With \"Follow Windows' setting\" an icon appears as Windows' own setting says; \"Show\" and \"Hide\" affect only the 3Efiles desktop and leave Explorer's desktop alone."
  },
  {
   "id": "0d0746d6",
@@ -8891,7 +8861,7 @@
   "id": "688c5828",
   "key": "rustyfiles masaüstü kapalı: seçimleriniz kaydedilir ve masaüstü açılınca uygulanır.",
   "tr": "rustyfiles masaüstü kapalı: seçimleriniz kaydedilir ve masaüstü açılınca uygulanır.",
-  "en": "The rustyfiles desktop is off: your choices are saved and applied when the desktop is turned on."
+  "en": "The 3Efiles desktop is off: your choices are saved and applied when the desktop is turned on."
  },
  {
   "id": "71329280",
@@ -8915,7 +8885,7 @@
   "id": "00ab9813",
   "key": "Çift tıklayınca rustyfiles'ta açılır; sağ tık menüsünde Özellikler (Sistem) vardır.",
   "tr": "Çift tıklayınca rustyfiles'ta açılır; sağ tık menüsünde Özellikler (Sistem) vardır.",
-  "en": "A double click opens it in rustyfiles; its right-click menu has Properties (System)."
+  "en": "A double click opens it in 3Efiles; its right-click menu has Properties (System)."
  },
  {
   "id": "1c9b0657",
@@ -9269,7 +9239,7 @@
   "id": "ac337139",
   "key": "Explorer kabuk olarak çalışmıyorsa Windows tuşu hiçbir şey açmaz: Windows tuşunun rustyfiles Başlat'ını açması için bu anahtar GEREKLİDİR (Explorer çalışırken de Windows'un Başlat'ı yerine rustyfiles'ınki açılır). Açıkken rustyfiles klavyeyi sistem genelinde bir kancayla dinler ve yalnızca Windows tuşuna tek başına basıp bırakmaya (ve Windows tuşuyla E ya da D'ye) bakar; başka hiçbir tuşu saklamaz, kaydetmez ya da başka yere göndermez. Windows'un kendi Başlat menüsü açılmasın diye tek bir görünmez, hiçbir şey yapmayan tuş gönderir. Explorer kabuk değilken Win+E bir rustyfiles penceresi açar, Win+D masaüstünü gösterir; Windows tuşlu diğer kısayollara dokunmaz. rustyfiles durursa ya da takılırsa Windows eski davranışına döner.",
   "tr": "Explorer kabuk olarak çalışmıyorsa Windows tuşu hiçbir şey açmaz: Windows tuşunun rustyfiles Başlat'ını açması için bu anahtar GEREKLİDİR (Explorer çalışırken de Windows'un Başlat'ı yerine rustyfiles'ınki açılır). Açıkken rustyfiles klavyeyi sistem genelinde bir kancayla dinler ve yalnızca Windows tuşuna tek başına basıp bırakmaya (ve Windows tuşuyla E ya da D'ye) bakar; başka hiçbir tuşu saklamaz, kaydetmez ya da başka yere göndermez. Windows'un kendi Başlat menüsü açılmasın diye tek bir görünmez, hiçbir şey yapmayan tuş gönderir. Explorer kabuk değilken Win+E bir rustyfiles penceresi açar, Win+D masaüstünü gösterir; Windows tuşlu diğer kısayollara dokunmaz. rustyfiles durursa ya da takılırsa Windows eski davranışına döner.",
-  "en": "While Explorer is not the shell, the Windows key opens nothing: this switch is NEEDED for the Windows key to open the rustyfiles Start panel (with Explorer running, rustyfiles' Start opens instead of Windows'). While on, rustyfiles listens to the keyboard with a system-wide hook and looks only at a tap of the Windows key by itself (and at the Windows key with E or D); it does not store, record or forward any other key. To keep Windows' own Start menu from opening it sends one invisible key that does nothing. While Explorer is not the shell, Win+E opens a rustyfiles window and Win+D shows the desktop; other shortcuts that use the Windows key are left alone. If rustyfiles stops or stalls, Windows goes back to its own behaviour."
+  "en": "While Explorer is not the shell, the Windows key opens nothing: this switch is NEEDED for the Windows key to open the 3Efiles Start panel (with Explorer running, 3Efiles' Start opens instead of Windows'). While on, 3Efiles listens to the keyboard with a system-wide hook and looks only at a tap of the Windows key by itself (and at the Windows key with E or D); it does not store, record or forward any other key. To keep Windows' own Start menu from opening it sends one invisible key that does nothing. While Explorer is not the shell, Win+E opens a 3Efiles window and Win+D shows the desktop; other shortcuts that use the Windows key are left alone. If 3Efiles stops or stalls, Windows goes back to its own behaviour."
  },
  {
   "id": "5efd64a5",
@@ -9455,7 +9425,7 @@
   "id": "54113b92",
   "key": "Başlat, arama ve denetim merkeziyle ekranın altında üç yüzen ada.\nKendi masaüstümüz (duvar kâğıdı ve simgeler), Explorer'ınkinin üstünde.\nProgramların tepsi simgeleri Dock'ta.\nDock çalıştığı sürece Windows görev çubuğu gizlenir; Dock durunca geri gelir.\nWindows tuşu ve Alt+Tab, Windows'unkini değil rustyfiles'ınkini açar.",
   "tr": "Başlat, arama ve denetim merkeziyle ekranın altında üç yüzen ada.\nKendi masaüstümüz (duvar kâğıdı ve simgeler), Explorer'ınkinin üstünde.\nProgramların tepsi simgeleri Dock'ta.\nDock çalıştığı sürece Windows görev çubuğu gizlenir; Dock durunca geri gelir.\nWindows tuşu ve Alt+Tab, Windows'unkini değil rustyfiles'ınkini açar.",
-  "en": "Three floating islands at the bottom of the screen, with Start, search and the control centre.\nOur own desktop (wallpaper and icons), over Explorer's.\nThe programs' tray icons are in the Dock.\nWhile the Dock runs, Windows' taskbar is hidden; it comes back when the Dock stops.\nThe Windows key and Alt+Tab open rustyfiles' Start and switcher, not Windows'."
+  "en": "Three floating islands at the bottom of the screen, with Start, search and the control centre.\nOur own desktop (wallpaper and icons), over Explorer's.\nThe programs' tray icons are in the Dock.\nWhile the Dock runs, Windows' taskbar is hidden; it comes back when the Dock stops.\nThe Windows key and Alt+Tab open 3Efiles' Start and switcher, not Windows'."
  },
  {
   "id": "1dc537af",
@@ -9533,7 +9503,7 @@
   "id": "a872ef8b",
   "key": "Windows tuşu ve Alt+Tab için klavye, sistem genelinde bir kancayla dinlenir; yalnızca Windows tuşuna tek başına basmaya (ve Windows tuşuyla E ya da D'ye) ve Alt+Tab'a (açıkken Sekme, oklar, Enter, Esc ve Alt'ı bırakmaya da) bakılır, başka hiçbir tuşu saklamaz, kaydetmez ya da başka yere göndermez. Windows'un kendi Başlat menüsü ve öndeki programın menü çubuğu açılmasın diye tek bir görünmez, hiçbir şey yapmayan tuş gönderilir. Explorer kabuk değilken Win+E bir rustyfiles penceresi açar, Win+D masaüstünü gösterir; Windows tuşlu diğer kısayollara dokunulmaz. rustyfiles durursa ya da takılırsa Windows eski davranışına döner.",
   "tr": "Windows tuşu ve Alt+Tab için klavye, sistem genelinde bir kancayla dinlenir; yalnızca Windows tuşuna tek başına basmaya (ve Windows tuşuyla E ya da D'ye) ve Alt+Tab'a (açıkken Sekme, oklar, Enter, Esc ve Alt'ı bırakmaya da) bakılır, başka hiçbir tuşu saklamaz, kaydetmez ya da başka yere göndermez. Windows'un kendi Başlat menüsü ve öndeki programın menü çubuğu açılmasın diye tek bir görünmez, hiçbir şey yapmayan tuş gönderilir. Explorer kabuk değilken Win+E bir rustyfiles penceresi açar, Win+D masaüstünü gösterir; Windows tuşlu diğer kısayollara dokunulmaz. rustyfiles durursa ya da takılırsa Windows eski davranışına döner.",
-  "en": "For the Windows key and Alt+Tab the keyboard is listened to with a system-wide hook; it only looks at the Windows key pressed alone (and the Windows key with E or D) and at Alt+Tab (and, while the switcher is open, Tab, the arrows, Enter, Esc and releasing Alt), and does not keep, record or forward any other key. So that Windows' own Start menu and the foreground program's menu bar do not open, one invisible key that does nothing is sent. While Explorer is not the shell, Win+E opens a rustyfiles window and Win+D shows the desktop; other shortcuts with the Windows key are left alone. If rustyfiles stops or hangs, Windows goes back to its old behaviour."
+  "en": "For the Windows key and Alt+Tab the keyboard is listened to with a system-wide hook; it only looks at the Windows key pressed alone (and the Windows key with E or D) and at Alt+Tab (and, while the switcher is open, Tab, the arrows, Enter, Esc and releasing Alt), and does not keep, record or forward any other key. So that Windows' own Start menu and the foreground program's menu bar do not open, one invisible key that does nothing is sent. While Explorer is not the shell, Win+E opens a 3Efiles window and Win+D shows the desktop; other shortcuts with the Windows key are left alone. If 3Efiles stops or hangs, Windows goes back to its old behaviour."
  },
  {
   "id": "b2489267",
@@ -9659,7 +9629,7 @@
   "id": "2142b9ce",
   "key": "rustyfiles ayarları",
   "tr": "rustyfiles ayarları",
-  "en": "rustyfiles settings"
+  "en": "3Efiles settings"
  },
  {
   "id": "dbb620a7",
@@ -10082,7 +10052,7 @@
   "id": "633435a8",
   "key": "rustyfiles arka planda çalışırken gösterilmez: tek simge rustyfiles'ınkidir",
   "tr": "rustyfiles arka planda çalışırken gösterilmez: tek simge rustyfiles'ınkidir",
-  "en": "Not shown while rustyfiles runs in the background: then rustyfiles' icon is the only one"
+  "en": "Not shown while 3Efiles runs in the background: then 3Efiles' icon is the only one"
  },
  {
   "id": "535c8baa",
@@ -10746,19 +10716,19 @@
   "id": "8978479c",
   "key": "Merhaba, ben Özer. rustyfiles'ı tek başıma, boş zamanlarımda geliştiriyorum. İşine yarıyorsa bana bir kahve ısmarlar mısın?",
   "tr": "Merhaba, ben Özer. rustyfiles'ı tek başıma, boş zamanlarımda geliştiriyorum. İşine yarıyorsa bana bir kahve ısmarlar mısın?",
-  "en": "Hi, I'm Özer. I build rustyfiles on my own, in my spare time. If it helps you, would you buy me a coffee?"
+  "en": "Hi, I'm Özer. I build 3Efiles on my own, in my spare time. If it helps you, would you buy me a coffee?"
  },
  {
   "id": "8219562e",
   "key": "rustyfiles'ı şimdiye kadar {n} kez açtın; demek ki işine yarıyor. Bir kahveyle destek olursan bir sonraki özellik biraz daha çabuk gelir.",
   "tr": "rustyfiles'ı şimdiye kadar {n} kez açtın; demek ki işine yarıyor. Bir kahveyle destek olursan bir sonraki özellik biraz daha çabuk gelir.",
-  "en": "You've opened rustyfiles {n} times so far, so it must be earning its keep. A coffee helps the next feature arrive a little sooner."
+  "en": "You've opened 3Efiles {n} times so far, so it must be earning its keep. A coffee helps the next feature arrive a little sooner."
  },
  {
   "id": "aa48f133",
   "key": "rustyfiles ücretsiz, reklamsız ve açık kaynak; öyle de kalacak. Yaşaması, senin gibi kullananların küçük desteklerine bağlı.",
   "tr": "rustyfiles ücretsiz, reklamsız ve açık kaynak; öyle de kalacak. Yaşaması, senin gibi kullananların küçük desteklerine bağlı.",
-  "en": "rustyfiles is free, ad-free and open source, and it will stay that way. It lives on small support from people like you."
+  "en": "3Efiles is free, ad-free and open source, and it will stay that way. It lives on small support from people like you."
  },
  {
   "id": "d42a0144",
@@ -10788,7 +10758,7 @@
   "id": "7f657a3a",
   "key": "rustyfiles'ı tek başıma geliştiriyorum; her destek, devam etmeme yardım eder.",
   "tr": "rustyfiles'ı tek başıma geliştiriyorum; her destek, devam etmeme yardım eder.",
-  "en": "I build rustyfiles on my own; every bit of support helps me keep going."
+  "en": "I build 3Efiles on my own; every bit of support helps me keep going."
  },
  {
   "id": "b96dcc2f",
@@ -10800,31 +10770,31 @@
   "id": "27a4fe13",
   "key": "Bu bilgisayardaki hız testinde rustyfiles {files} dosyalık bir klasörü Dosya Gezgini'nden {x} kat hızlı açtı.",
   "tr": "Bu bilgisayardaki hız testinde rustyfiles {files} dosyalık bir klasörü Dosya Gezgini'nden {x} kat hızlı açtı.",
-  "en": "In the speed test on this PC, rustyfiles opened a folder of {files} files {x}× faster than File Explorer."
+  "en": "In the speed test on this PC, 3Efiles opened a folder of {files} files {x}× faster than File Explorer."
  },
  {
   "id": "73f2f739",
   "key": "Bu bilgisayardaki hız testinde rustyfiles aynı klasörü gösterirken, Görev Yöneticisi'ne göre Dosya Gezgini'nden {x} kat daha az bellek kullandı.",
   "tr": "Bu bilgisayardaki hız testinde rustyfiles aynı klasörü gösterirken, Görev Yöneticisi'ne göre Dosya Gezgini'nden {x} kat daha az bellek kullandı.",
-  "en": "In the speed test on this PC, showing the same folder, rustyfiles used {x}× less memory than File Explorer, as Task Manager counts it."
+  "en": "In the speed test on this PC, showing the same folder, 3Efiles used {x}× less memory than File Explorer, as Task Manager counts it."
  },
  {
   "id": "b4fb4c4a",
   "key": "Bu bilgisayardaki hız testinde rustyfiles dosyaları Windows'tan {x} kat hızlı kopyaladı.",
   "tr": "Bu bilgisayardaki hız testinde rustyfiles dosyaları Windows'tan {x} kat hızlı kopyaladı.",
-  "en": "In the speed test on this PC, rustyfiles copied files {x}× faster than Windows."
+  "en": "In the speed test on this PC, 3Efiles copied files {x}× faster than Windows."
  },
  {
   "id": "17ecb2f2",
   "key": "Bu bilgisayardaki hız testinde rustyfiles bir ZIP arşivini Windows'tan {x} kat hızlı çıkardı.",
   "tr": "Bu bilgisayardaki hız testinde rustyfiles bir ZIP arşivini Windows'tan {x} kat hızlı çıkardı.",
-  "en": "In the speed test on this PC, rustyfiles extracted a ZIP archive {x}× faster than Windows."
+  "en": "In the speed test on this PC, 3Efiles extracted a ZIP archive {x}× faster than Windows."
  },
  {
   "id": "8449c6fa",
   "key": "Bu bilgisayardaki hız testinde rustyfiles {entries} öğe arasında adla aramayı {ms} ms'de bitirdi.",
   "tr": "Bu bilgisayardaki hız testinde rustyfiles {entries} öğe arasında adla aramayı {ms} ms'de bitirdi.",
-  "en": "In the speed test on this PC, rustyfiles searched {entries} items by name in {ms} ms."
+  "en": "In the speed test on this PC, 3Efiles searched {entries} items by name in {ms} ms."
  },
  {
   "id": "dd32fa89",
@@ -11342,7 +11312,7 @@
   "id": "cb4114f9",
   "key": "Bir dosya türü için kendi program listenizi yapın: listedeki ilk program o türü çift tıklamada açar, hepsi sağ tık menüsündeki \"Birlikte aç\"ın başında durur. Programlar yollarıyla verilir; Windows'un tanımadığı bir program da olabilir. Bu listelere yalnızca rustyfiles uyar, Windows'un varsayılan programları değişmez.",
   "tr": "Bir dosya türü için kendi program listenizi yapın: listedeki ilk program o türü çift tıklamada açar, hepsi sağ tık menüsündeki \"Birlikte aç\"ın başında durur. Programlar yollarıyla verilir; Windows'un tanımadığı bir program da olabilir. Bu listelere yalnızca rustyfiles uyar, Windows'un varsayılan programları değişmez.",
-  "en": "Make your own list of programs for a file type: the first program in the list opens that type on a double click, and all of them stand at the top of \"Open with\" in the right-click menu. Programs are given by their paths, so a program Windows does not know works too. Only rustyfiles follows these lists; Windows' default programs do not change."
+  "en": "Make your own list of programs for a file type: the first program in the list opens that type on a double click, and all of them stand at the top of \"Open with\" in the right-click menu. Programs are given by their paths, so a program Windows does not know works too. Only 3Efiles follows these lists; Windows' default programs do not change."
  },
  {
   "id": "f4d44539",
@@ -11536,7 +11506,7 @@
   "id": "b596207c",
   "key": "Dock çalışırken rustyfiles kendi masaüstünü çizmez: Windows'un masaüstü, simgeleri ve masaüstünü düzenleyen başka programlar olduğu gibi kalır. Açıkken bu sayfadaki diğer seçimler bir şey yapmaz.",
   "tr": "Dock çalışırken rustyfiles kendi masaüstünü çizmez: Windows'un masaüstü, simgeleri ve masaüstünü düzenleyen başka programlar olduğu gibi kalır. Açıkken bu sayfadaki diğer seçimler bir şey yapmaz.",
-  "en": "While the Dock runs, rustyfiles does not draw its own desktop: Windows' desktop, its icons and any other program that arranges the desktop stay as they are. While this is on, the other choices on this page do nothing."
+  "en": "While the Dock runs, 3Efiles does not draw its own desktop: Windows' desktop, its icons and any other program that arranges the desktop stay as they are. While this is on, the other choices on this page do nothing."
  },
  {
   "id": "e619f52d",
@@ -11572,7 +11542,7 @@
   "id": "d8f517bd",
   "key": "rustyfiles'ı yeniden başlat",
   "tr": "rustyfiles'ı yeniden başlat",
-  "en": "Restart rustyfiles"
+  "en": "Restart 3Efiles"
  },
  {
   "id": "dac24e1d",
@@ -11688,7 +11658,7 @@
   "id": "4317c020",
   "key": "Önemli güncelleme: rustyfiles {v}",
   "tr": "Önemli güncelleme: rustyfiles {v}",
-  "en": "Important update: rustyfiles {v}"
+  "en": "Important update: 3Efiles {v}"
  },
  {
   "id": "20d40d60",
@@ -11845,7 +11815,7 @@
   "id": "067fc2a0",
   "key": "Aynı ağdaki rustyfiles'lar birbirini bulur; dosyalar şifreli olarak doğrudan cihazdan cihaza gider, sunucu ya da hesap yok. Açınca Windows Güvenlik Duvarı rustyfiles'ın ağı kullanmasına izin vermenizi isteyebilir: özel ağlar için izin verin.",
   "tr": "Aynı ağdaki rustyfiles'lar birbirini bulur; dosyalar şifreli olarak doğrudan cihazdan cihaza gider, sunucu ya da hesap yok. Açınca Windows Güvenlik Duvarı rustyfiles'ın ağı kullanmasına izin vermenizi isteyebilir: özel ağlar için izin verin.",
-  "en": "rustyfiles on the same network find each other; files go encrypted straight from device to device, with no server or account. When you turn it on, Windows Firewall may ask you to let rustyfiles use the network: allow it for private networks."
+  "en": "3Efiles on the same network find each other; files go encrypted straight from device to device, with no server or account. When you turn it on, Windows Firewall may ask you to let 3Efiles use the network: allow it for private networks."
  },
  {
   "id": "0504d607",
@@ -11938,7 +11908,7 @@
   "id": "48a5bed4",
   "key": "Diğer cihazda rustyfiles açık ve Ferry'si açık olmalı. Eşleşmemiş bir cihaz yalnızca görünürlüğü Herkes iken listelenir.",
   "tr": "Diğer cihazda rustyfiles açık ve Ferry'si açık olmalı. Eşleşmemiş bir cihaz yalnızca görünürlüğü Herkes iken listelenir.",
-  "en": "rustyfiles must be open on the other device, with Ferry on. A device you haven't paired with is listed only while its visibility is Everyone."
+  "en": "3Efiles must be open on the other device, with Ferry on. A device you haven't paired with is listed only while its visibility is Everyone."
  },
  {
   "id": "6c403ff8",
@@ -12014,7 +11984,7 @@
   "id": "d073f7af",
   "key": "Diğer cihazda rustyfiles açık ve Ferry'si açık olmalı. İki cihaz henüz eşleşmediyse en az birinin görünürlüğü Herkes olmalı.",
   "tr": "Diğer cihazda rustyfiles açık ve Ferry'si açık olmalı. İki cihaz henüz eşleşmediyse en az birinin görünürlüğü Herkes olmalı.",
-  "en": "rustyfiles must be open on the other device, with Ferry on. If the two haven't paired yet, at least one must be visible to Everyone."
+  "en": "3Efiles must be open on the other device, with Ferry on. If the two haven't paired yet, at least one must be visible to Everyone."
  },
  {
   "id": "e2e00af6",
@@ -12541,7 +12511,7 @@
   "id": "4fc8af2d",
   "key": "Eklentiler rustyfiles'a ayrı programlar olarak eklenir: yalnızca siz kurunca indirilir, rustyfiles'ın listesindeki parmak iziyle (SHA-256) denetlenir ve istediğiniz zaman kaldırılır.",
   "tr": "Eklentiler rustyfiles'a ayrı programlar olarak eklenir: yalnızca siz kurunca indirilir, rustyfiles'ın listesindeki parmak iziyle (SHA-256) denetlenir ve istediğiniz zaman kaldırılır.",
-  "en": "Add-ons join rustyfiles as programs of their own: they are downloaded only when you install them, checked against the fingerprint (SHA-256) in rustyfiles' list, and can be removed at any time."
+  "en": "Add-ons join 3Efiles as programs of their own: they are downloaded only when you install them, checked against the fingerprint (SHA-256) in 3Efiles' list, and can be removed at any time."
  },
  {
   "id": "fb510192",
@@ -13009,7 +12979,7 @@
   "id": "e0eca68c",
   "key": "Başlat menüsündeki, masaüstündeki ve görev çubuğuna sabitlenmiş rustyfiles kısayollarının simgesi. Güncellemelerden sonra da kalır.",
   "tr": "Başlat menüsündeki, masaüstündeki ve görev çubuğuna sabitlenmiş rustyfiles kısayollarının simgesi. Güncellemelerden sonra da kalır.",
-  "en": "The icon of rustyfiles' shortcuts in the Start menu, on the desktop and pinned to the taskbar. It stays after updates."
+  "en": "The icon of 3Efiles' shortcuts in the Start menu, on the desktop and pinned to the taskbar. It stays after updates."
  },
  {
   "id": "ad4e6b1d",
@@ -13745,7 +13715,7 @@
   "id": "83ecca07",
   "key": "{program} klasörleri açan program olarak kayıtlı: Windows klasörleri onunla açar, rustyfiles'ın varsayılan dosya yöneticisi ayarı geçerli olmaz.",
   "tr": "{program} klasörleri açan program olarak kayıtlı: Windows klasörleri onunla açar, rustyfiles'ın varsayılan dosya yöneticisi ayarı geçerli olmaz.",
-  "en": "{program} is registered as the program that opens folders: Windows opens them with it, and rustyfiles' default file manager setting has no effect."
+  "en": "{program} is registered as the program that opens folders: Windows opens them with it, and 3Efiles' default file manager setting has no effect."
  },
  {
   "id": "d6e6d0df",
@@ -13757,7 +13727,7 @@
   "id": "479d7896",
   "key": "Yine de rustyfiles kullansın",
   "tr": "Yine de rustyfiles kullansın",
-  "en": "Use rustyfiles anyway"
+  "en": "Use 3Efiles anyway"
  },
  {
   "id": "01e543e3",
@@ -14127,37 +14097,37 @@
   "id": "f26f2b09",
   "key": "Windows kabuğu olarak rustyfiles (deneysel)",
   "tr": "Windows kabuğu olarak rustyfiles (deneysel)",
-  "en": "rustyfiles as the Windows shell (experimental)"
+  "en": "3Efiles as the Windows shell (experimental)"
  },
  {
   "id": "94c0b6c3",
   "key": "Bir sonraki oturum açışından itibaren Explorer yerine rustyfiles'ın masaüstü, dock'u ve Başlat'ı açılır. Kapatıp oturumu yeniden açınca Explorer geri gelir. Bir sorun olursa ya da oturum açarken Shift basılı tutulursa Explorer kendiliğinden açılır.",
   "tr": "Bir sonraki oturum açışından itibaren Explorer yerine rustyfiles'ın masaüstü, dock'u ve Başlat'ı açılır. Kapatıp oturumu yeniden açınca Explorer geri gelir. Bir sorun olursa ya da oturum açarken Shift basılı tutulursa Explorer kendiliğinden açılır.",
-  "en": "From the next sign-in, rustyfiles' desktop, dock and Start open instead of Explorer. Turn it off and sign in again to get Explorer back. If something goes wrong, or Shift is held while signing in, Explorer opens by itself."
+  "en": "From the next sign-in, 3Efiles' desktop, dock and Start open instead of Explorer. Turn it off and sign in again to get Explorer back. If something goes wrong, or Shift is held while signing in, Explorer opens by itself."
  },
  {
   "id": "28e997cf",
   "key": "rustyfiles Windows kabuğu olsun mu?",
   "tr": "rustyfiles Windows kabuğu olsun mu?",
-  "en": "Make rustyfiles the Windows shell?"
+  "en": "Make 3Efiles the Windows shell?"
  },
  {
   "id": "59c01024",
   "key": "Bir sonraki oturum açışında Explorer başlamaz; masaüstü, görev çubuğu ve Başlat rustyfiles'tan gelir. Deneysel: bazı Windows parçaları (bildirimler, bazı uygulamaların açılışı) eksik kalabilir. Geri dönmek için bu anahtarı kapatıp oturumu yeniden açın; oturum açarken Shift basılı tutmak da o seferlik Explorer'ı açar.",
   "tr": "Bir sonraki oturum açışında Explorer başlamaz; masaüstü, görev çubuğu ve Başlat rustyfiles'tan gelir. Deneysel: bazı Windows parçaları (bildirimler, bazı uygulamaların açılışı) eksik kalabilir. Geri dönmek için bu anahtarı kapatıp oturumu yeniden açın; oturum açarken Shift basılı tutmak da o seferlik Explorer'ı açar.",
-  "en": "At the next sign-in Explorer does not start; the desktop, taskbar and Start come from rustyfiles. Experimental: some parts of Windows (notifications, starting some apps) may be missing. To go back, turn this switch off and sign in again; holding Shift while signing in also opens Explorer that once."
+  "en": "At the next sign-in Explorer does not start; the desktop, taskbar and Start come from 3Efiles. Experimental: some parts of Windows (notifications, starting some apps) may be missing. To go back, turn this switch off and sign in again; holding Shift while signing in also opens Explorer that once."
  },
  {
   "id": "a821856f",
   "key": "rustyfiles'ın Aç / Kaydet pencereleri",
   "tr": "rustyfiles'ın Aç / Kaydet pencereleri",
-  "en": "rustyfiles' Open / Save windows"
+  "en": "3Efiles' Open / Save windows"
  },
  {
   "id": "4463d036",
   "key": "Bu dosya rustyfiles'ın çalıştıracağı programları da değiştiriyor. Yalnızca dosyaya güveniyorsan al:",
   "tr": "Bu dosya rustyfiles'ın çalıştıracağı programları da değiştiriyor. Yalnızca dosyaya güveniyorsan al:",
-  "en": "This file also changes programs rustyfiles starts. Take them only if you trust the file:"
+  "en": "This file also changes programs 3Efiles starts. Take them only if you trust the file:"
  },
  {
   "id": "37def16a",
@@ -14299,7 +14269,7 @@
   "id": "1d914c84",
   "key": "\"rustyfiles --state\" açık pencereleri, sekmelerin klasörlerini ve seçimi JSON olarak yazar. Yalnızca bu Windows kullanıcısının programları okuyabilir; hiçbir şey değiştirilemez.",
   "tr": "\"rustyfiles --state\" açık pencereleri, sekmelerin klasörlerini ve seçimi JSON olarak yazar. Yalnızca bu Windows kullanıcısının programları okuyabilir; hiçbir şey değiştirilemez.",
-  "en": "\"rustyfiles --state\" prints the open windows, their tabs' folders and the selection as JSON. Only programs of this Windows user can read it, and nothing can be changed through it."
+  "en": "\"3Efiles --state\" prints the open windows, their tabs' folders and the selection as JSON. Only programs of this Windows user can read it, and nothing can be changed through it."
  },
  {
   "id": "f35516ac",
@@ -14354,13 +14324,13 @@
   "id": "5d3e18c7",
   "key": "Son kullanılanlarda rustyfiles menüsü",
   "tr": "Son kullanılanlarda rustyfiles menüsü",
-  "en": "rustyfiles' menu on Recent items"
+  "en": "3Efiles' menu on Recent items"
  },
  {
   "id": "f501009b",
   "key": "Giriş sayfasındaki son kullanılan öğelere sağ tıklayınca Windows'un menüsü yerine rustyfiles'ın menüsü açılır",
   "tr": "Giriş sayfasındaki son kullanılan öğelere sağ tıklayınca Windows'un menüsü yerine rustyfiles'ın menüsü açılır",
-  "en": "A right click on Home's recent items opens rustyfiles' menu instead of Windows' own"
+  "en": "A right click on Home's recent items opens 3Efiles' menu instead of Windows' own"
  },
  {
   "id": "975e41e0",
@@ -14384,7 +14354,7 @@
   "id": "4deb6dc5",
   "key": "Bir öğenin kendi resmi gelene kadar ve önizleme bölmesinde, rustyfiles'ın simgeleri yerine Windows'un o türün simgesi gösterilir (klasörün, dosya türünün, kişiselleştirilmiş simgenin)",
   "tr": "Bir öğenin kendi resmi gelene kadar ve önizleme bölmesinde, rustyfiles'ın simgeleri yerine Windows'un o türün simgesi gösterilir (klasörün, dosya türünün, kişiselleştirilmiş simgenin)",
-  "en": "Until an item's own picture comes, and in the preview pane, Windows' icon for its type (the folder's, the file type's, a custom one) instead of rustyfiles' own"
+  "en": "Until an item's own picture comes, and in the preview pane, Windows' icon for its type (the folder's, the file type's, a custom one) instead of 3Efiles' own"
  },
  {
   "id": "daad8c01",
@@ -14764,13 +14734,13 @@
   "id": "2f4ffabc",
   "key": "Masaüstü, Explorer'ın masaüstünün üstüne rustyfiles'ın çizdiği masaüstüdür: duvar kâğıdınız, simgeleriniz, sürükle-bırak ve menüler. Varsayılan olarak kapalıdır.",
   "tr": "Masaüstü, Explorer'ın masaüstünün üstüne rustyfiles'ın çizdiği masaüstüdür: duvar kâğıdınız, simgeleriniz, sürükle-bırak ve menüler. Varsayılan olarak kapalıdır.",
-  "en": "The desktop is the one rustyfiles draws over Explorer's: your wallpaper, your icons, drag and drop and menus. It is off by default."
+  "en": "The desktop is the one 3Efiles draws over Explorer's: your wallpaper, your icons, drag and drop and menus. It is off by default."
  },
  {
   "id": "0595b100",
   "key": "rustyfiles Dock'unu kullan",
   "tr": "rustyfiles Dock'unu kullan",
-  "en": "Use the rustyfiles Dock"
+  "en": "Use the 3Efiles Dock"
  },
  {
   "id": "aed5a071",
@@ -15056,7 +15026,7 @@
   "id": "0218bbfd",
   "key": "rustyfiles masaüstü bir sonraki açılışında, simgelerin Windows masaüstündeki yerlerini yeniden alır; böylece simgeleriniz karışmaz. Windows'un masaüstü kullanılırken bu anahtarı açıp \"Windows'un kendi masaüstünü kullan\"ı kapatın. Kopyalanınca kendiliğinden kapanır; rustyfiles masaüstündeki mevcut yerleşimin yerini alır.",
   "tr": "rustyfiles masaüstü bir sonraki açılışında, simgelerin Windows masaüstündeki yerlerini yeniden alır; böylece simgeleriniz karışmaz. Windows'un masaüstü kullanılırken bu anahtarı açıp \"Windows'un kendi masaüstünü kullan\"ı kapatın. Kopyalanınca kendiliğinden kapanır; rustyfiles masaüstündeki mevcut yerleşimin yerini alır.",
-  "en": "The next time the rustyfiles desktop starts, it takes the icon positions from the Windows desktop again, so your icons are not mixed up. While Windows' desktop is in use, turn this on and turn off \"Use Windows' own desktop\". It turns itself off once copied, and replaces the layout the rustyfiles desktop has now."
+  "en": "The next time the 3Efiles desktop starts, it takes the icon positions from the Windows desktop again, so your icons are not mixed up. While Windows' desktop is in use, turn this on and turn off \"Use Windows' own desktop\". It turns itself off once copied, and replaces the layout the 3Efiles desktop has now."
  },
  {
   "id": "7d965929",
@@ -15350,7 +15320,7 @@
   "id": "d013761e",
   "key": "Açınca Windows bir kez yönetici izni sorar; ondan sonra yönetici izni gereken özellikler sormadan çalışır. Kapalıyken rustyfiles hiçbir zaman yönetici izni istemez. Kapatınca yapılan her şey geri alınır.",
   "tr": "Açınca Windows bir kez yönetici izni sorar; ondan sonra yönetici izni gereken özellikler sormadan çalışır. Kapalıyken rustyfiles hiçbir zaman yönetici izni istemez. Kapatınca yapılan her şey geri alınır.",
-  "en": "Turning it on asks Windows for administrator rights once; from then on the features that need them work without asking. Off, rustyfiles never asks for administrator rights. Turning it off undoes everything it did."
+  "en": "Turning it on asks Windows for administrator rights once; from then on the features that need them work without asking. Off, 3Efiles never asks for administrator rights. Turning it off undoes everything it did."
  },
  {
   "id": "feb20fe4",
@@ -15687,7 +15657,7 @@
   "id": "2254923d",
   "key": "Bu, RAR 1.3/1.4 biçiminde çok eski bir arşiv (1990'lar); rustyfiles bu biçimi açmıyor. WinRAR ya da 7-Zip açabilir.",
   "tr": "Bu, RAR 1.3/1.4 biçiminde çok eski bir arşiv (1990'lar); rustyfiles bu biçimi açmıyor. WinRAR ya da 7-Zip açabilir.",
-  "en": "This is a very old archive in RAR 1.3/1.4 format (1990s); rustyfiles does not open this format. WinRAR or 7-Zip can."
+  "en": "This is a very old archive in RAR 1.3/1.4 format (1990s); 3Efiles does not open this format. WinRAR or 7-Zip can."
  },
  {
   "id": "7566df72",
@@ -15711,7 +15681,7 @@
   "id": "ea06733d",
   "key": "Bu arşiv RAR 1.5/2.0'ın eski şifrelemesini kullanıyor; rustyfiles bunu açmıyor. WinRAR ya da 7-Zip açabilir.",
   "tr": "Bu arşiv RAR 1.5/2.0'ın eski şifrelemesini kullanıyor; rustyfiles bunu açmıyor. WinRAR ya da 7-Zip açabilir.",
-  "en": "This archive uses the old encryption of RAR 1.5/2.0; rustyfiles does not open it. WinRAR or 7-Zip can."
+  "en": "This archive uses the old encryption of RAR 1.5/2.0; 3Efiles does not open it. WinRAR or 7-Zip can."
  },
  {
   "id": "b5bb0e55",
@@ -16192,7 +16162,7 @@
   "id": "7d9fa33a",
   "key": "Hazırlanan küçük resimler rustyfiles'ın kendi klasörüne de yazılır; bir klasör ikinci kez açılınca ya da program yeniden başlayınca diskten okunur. Dosya değişince yeniden hazırlanır. Yalnızca hız farkı yaratır.",
   "tr": "Hazırlanan küçük resimler rustyfiles'ın kendi klasörüne de yazılır; bir klasör ikinci kez açılınca ya da program yeniden başlayınca diskten okunur. Dosya değişince yeniden hazırlanır. Yalnızca hız farkı yaratır.",
-  "en": "Thumbnails that are made are also written to rustyfiles' own folder; a folder opened a second time, or after a restart, reads them from there. A changed file is made again. Only speed changes."
+  "en": "Thumbnails that are made are also written to 3Efiles' own folder; a folder opened a second time, or after a restart, reads them from there. A changed file is made again. Only speed changes."
  },
  {
   "id": "530d74a1",
@@ -16836,7 +16806,7 @@
   "id": "b4a99b5e",
   "key": "rustyfiles masaüstü ve simgeleri",
   "tr": "rustyfiles masaüstü ve simgeleri",
-  "en": "The rustyfiles desktop and its icons"
+  "en": "The 3Efiles desktop and its icons"
  },
  {
   "id": "e25009b5",
@@ -16935,7 +16905,7 @@
   "id": "3b382172",
   "key": "rustyfiles'ın hızını bu bilgisayarda ölçme",
   "tr": "rustyfiles'ın hızını bu bilgisayarda ölçme",
-  "en": "Measuring rustyfiles' speed on this PC"
+  "en": "Measuring 3Efiles' speed on this PC"
  },
  {
   "id": "65afb408",
@@ -16960,7 +16930,7 @@
   "id": "1892127a",
   "key": "Klasörler rustyfiles'ta açılsın",
   "tr": "Klasörler rustyfiles'ta açılsın",
-  "en": "Open folders in rustyfiles"
+  "en": "Open folders in 3Efiles"
  },
  {
   "id": "ee057da4",
@@ -16990,13 +16960,13 @@
   "id": "099dcaf0",
   "key": "Arşivler rustyfiles'ta açılsın",
   "tr": "Arşivler rustyfiles'ta açılsın",
-  "en": "Open archives in rustyfiles"
+  "en": "Open archives in 3Efiles"
  },
  {
   "id": "137f7d9f",
   "key": "Zip, 7z, rar çift tıklayınca açılır; Windows'un sayfasında rustyfiles'ı seçin",
   "tr": "Zip, 7z, rar çift tıklayınca açılır; Windows'un sayfasında rustyfiles'ı seçin",
-  "en": "Zip, 7z and rar open with a double-click; pick rustyfiles on Windows' page"
+  "en": "Zip, 7z and rar open with a double-click; pick 3Efiles on Windows' page"
  },
  {
   "id": "67168899",
@@ -17008,7 +16978,7 @@
   "id": "8850d321",
   "key": "Diğer programların dosya açma ve kaydetme pencereleri rustyfiles ile açılır",
   "tr": "Diğer programların dosya açma ve kaydetme pencereleri rustyfiles ile açılır",
-  "en": "Other programs' open and save dialogs open with rustyfiles"
+  "en": "Other programs' open and save dialogs open with 3Efiles"
  },
  {
   "id": "65800a42",
@@ -17051,25 +17021,25 @@
   "id": "8513add6",
   "key": "rustyfiles'tan en iyi şekilde yararlanmak için önerilenler. Hiçbiri siz açmadan açılmaz; hepsi Ayarlar'dan geri alınır.",
   "tr": "rustyfiles'tan en iyi şekilde yararlanmak için önerilenler. Hiçbiri siz açmadan açılmaz; hepsi Ayarlar'dan geri alınır.",
-  "en": "What we suggest to get the most out of rustyfiles. Nothing turns on unless you turn it on; everything can be undone in Settings."
+  "en": "What we suggest to get the most out of 3Efiles. Nothing turns on unless you turn it on; everything can be undone in Settings."
  },
  {
   "id": "cbf75ebe",
   "key": "Win+E ve masaüstündeki klasörler hâlâ Explorer'ı açıyor. rustyfiles'ta açılsınlar mı?",
   "tr": "Win+E ve masaüstündeki klasörler hâlâ Explorer'ı açıyor. rustyfiles'ta açılsınlar mı?",
-  "en": "Win+E and the folders on the desktop still open Explorer. Open them in rustyfiles?"
+  "en": "Win+E and the folders on the desktop still open Explorer. Open them in 3Efiles?"
  },
  {
   "id": "a8f2e9aa",
   "key": "Bazı programlar Explorer'ı kendileri açıyor. O pencereler de rustyfiles'ta açılsın mı?",
   "tr": "Bazı programlar Explorer'ı kendileri açıyor. O pencereler de rustyfiles'ta açılsın mı?",
-  "en": "Some programs open Explorer themselves. Open those windows in rustyfiles too?"
+  "en": "Some programs open Explorer themselves. Open those windows in 3Efiles too?"
  },
  {
   "id": "19204ebd",
   "key": "Arşivler çift tıklayınca da rustyfiles'ta açılabilir: Windows'un sayfasında rustyfiles'ı seçin.",
   "tr": "Arşivler çift tıklayınca da rustyfiles'ta açılabilir: Windows'un sayfasında rustyfiles'ı seçin.",
-  "en": "Archives can open in rustyfiles with a double-click too: pick rustyfiles on Windows' page."
+  "en": "Archives can open in 3Efiles with a double-click too: pick 3Efiles on Windows' page."
  },
  {
   "id": "eb05b5b2",
@@ -17081,7 +17051,7 @@
   "id": "5d9702f6",
   "key": "rustyfiles Dock'unu denemek ister misiniz? Görev çubuğunun yerine geçer, tek anahtarla kapanır.",
   "tr": "rustyfiles Dock'unu denemek ister misiniz? Görev çubuğunun yerine geçer, tek anahtarla kapanır.",
-  "en": "Would you like to try the rustyfiles Dock? It takes the taskbar's place, and one switch turns it off."
+  "en": "Would you like to try the 3Efiles Dock? It takes the taskbar's place, and one switch turns it off."
  },
  {
   "id": "ebd5ce73",
@@ -17094,7 +17064,7 @@
   "id": "43581bc0",
   "key": "Ana Sayfa'nın başında, rustyfiles'tan en iyi şekilde yararlanmak için önerilenler",
   "tr": "Ana Sayfa'nın başında, rustyfiles'tan en iyi şekilde yararlanmak için önerilenler",
-  "en": "At the top of Home, what we suggest to get the most out of rustyfiles"
+  "en": "At the top of Home, what we suggest to get the most out of 3Efiles"
  },
  {
   "id": "6530beb3",
@@ -17121,18 +17091,6 @@
   "key": "Kısayolları burada oluştur",
   "tr": "Kısayolları burada oluştur",
   "en": "Create shortcuts here"
- },
- {
-  "id": "390404ff",
-  "key": "Kenar çubuğunda Windows simgeleri",
-  "tr": "Kenar çubuğunda Windows simgeleri",
-  "en": "Windows icons in the sidebar"
- },
- {
-  "id": "523f5292",
-  "key": "Kenar çubuğunun satırlarında Windows Dosya Gezgini'nin simgeleri",
-  "tr": "Kenar çubuğunun satırlarında Windows Dosya Gezgini'nin simgeleri",
-  "en": "Windows File Explorer's icons on the sidebar's rows"
  },
  {
   "id": "2fd3de4f",
@@ -17245,7 +17203,7 @@
   "id": "fa2a11b7",
   "key": "Bir komuta tıklayınca sağ tık menüsünde gösterilmez; yeniden tıklayınca yine gösterilir. Burada rustyfiles açıldığından beri menülerde görülen komutlar ve gizlenenler var.",
   "tr": "Bir komuta tıklayınca sağ tık menüsünde gösterilmez; yeniden tıklayınca yine gösterilir. Burada rustyfiles açıldığından beri menülerde görülen komutlar ve gizlenenler var.",
-  "en": "Click a command to leave it out of the right-click menu, and again to show it. Listed: the commands seen in menus since rustyfiles started, and the hidden ones."
+  "en": "Click a command to leave it out of the right-click menu, and again to show it. Listed: the commands seen in menus since 3Efiles started, and the hidden ones."
  },
  {
   "id": "1510c24a",
@@ -17552,7 +17510,7 @@
   "id": "e887b6ad",
   "key": "Klasörler, Win+E ve Dosya Gezgini'nin kendisi (aramadan ya da kısayolundan açılsa da) rustyfiles ile açılır. Yalnızca bu kullanıcı için; istediğiniz an geri alınır.",
   "tr": "Klasörler, Win+E ve Dosya Gezgini'nin kendisi (aramadan ya da kısayolundan açılsa da) rustyfiles ile açılır. Yalnızca bu kullanıcı için; istediğiniz an geri alınır.",
-  "en": "Folders, Win+E and File Explorer itself (also when started from search or its shortcut) open in rustyfiles. Applies to this user only and can be reverted at any time."
+  "en": "Folders, Win+E and File Explorer itself (also when started from search or its shortcut) open in 3Efiles. Applies to this user only and can be reverted at any time."
  },
  {
   "id": "c200ad4b",
@@ -17577,7 +17535,7 @@
   "id": "59b16572",
   "key": "Diskteki bir klasörü gösteren yeni bir Explorer penceresi, onu kim açmış olursa olsun (bir program ya da siz) kapanır ve aynı yer rustyfiles'ta açılır. Bu Bilgisayar ve Denetim Masası gibi disk dışı yerler Explorer'da kalır. rustyfiles çalışırken geçerlidir.",
   "tr": "Diskteki bir klasörü gösteren yeni bir Explorer penceresi, onu kim açmış olursa olsun (bir program ya da siz) kapanır ve aynı yer rustyfiles'ta açılır. Bu Bilgisayar ve Denetim Masası gibi disk dışı yerler Explorer'da kalır. rustyfiles çalışırken geçerlidir.",
-  "en": "A new File Explorer window that shows a folder on disk is closed and the same place opens in rustyfiles, whoever opened it (a program or you). Places that are not on disk, such as This PC and Control Panel, stay in File Explorer. Works while rustyfiles is running."
+  "en": "A new File Explorer window that shows a folder on disk is closed and the same place opens in 3Efiles, whoever opened it (a program or you). Places that are not on disk, such as This PC and Control Panel, stay in File Explorer. Works while 3Efiles is running."
  },
  {
   "id": "89360cf5",
@@ -17610,16 +17568,10 @@
   "en": "Open a folder when a drag rests on it"
  },
  {
-  "id": "419b8a34",
-  "key": "Dosyaları bir klasörün (listede, kenar çubuğunda ya da ağaçta) üzerinde bir an tutunca o klasör açılır; bırakma daha derine yapılabilir",
-  "tr": "Dosyaları bir klasörün (listede, kenar çubuğunda ya da ağaçta) üzerinde bir an tutunca o klasör açılır; bırakma daha derine yapılabilir",
-  "en": "Holding files over a folder (in the list, the sidebar or the tree) for a moment opens it, so the drop can go deeper"
- },
- {
   "id": "a9f9aa0e",
   "key": "Explorer'da açılan bir klasör, onu kim açmış olursa olsun rustyfiles'ta açılır",
   "tr": "Explorer'da açılan bir klasör, onu kim açmış olursa olsun rustyfiles'ta açılır",
-  "en": "A folder opened in File Explorer opens in rustyfiles, whoever opened it"
+  "en": "A folder opened in File Explorer opens in 3Efiles, whoever opened it"
  },
  {
   "id": "74643610",
@@ -17879,7 +17831,7 @@
   "id": "6fbbc201",
   "key": "rustyfiles zaten yönetici olarak çalışıyor ve normal açılan bir rustyfiles ona ulaşamıyor. O pencereyi kullanın ya da onu kapatıp rustyfiles'ı yeniden açın.",
   "tr": "rustyfiles zaten yönetici olarak çalışıyor ve normal açılan bir rustyfiles ona ulaşamıyor. O pencereyi kullanın ya da onu kapatıp rustyfiles'ı yeniden açın.",
-  "en": "rustyfiles is already running as administrator, and a normal launch can't reach it. Use that window, or close it and open rustyfiles again."
+  "en": "3Efiles is already running as administrator, and a normal launch can't reach it. Use that window, or close it and open 3Efiles again."
  },
  {
   "id": "e4e567a8",
@@ -17922,7 +17874,7 @@
   "id": "f1cfe954",
   "key": "Kapalıyken Shift+sağ tık rustyfiles'ın menüsünü bütün komutlarıyla açar.",
   "tr": "Kapalıyken Shift+sağ tık rustyfiles'ın menüsünü bütün komutlarıyla açar.",
-  "en": "Off, Shift+right-click opens rustyfiles' menu with every command."
+  "en": "Off, Shift+right-click opens 3Efiles' menu with every command."
  },
  {
   "id": "0ba5e12d",
@@ -17934,7 +17886,7 @@
   "id": "e6662f89",
   "key": "Sağ tık, rustyfiles'ın menüsü yerine Windows'un klasik menüsünü açar",
   "tr": "Sağ tık, rustyfiles'ın menüsü yerine Windows'un klasik menüsünü açar",
-  "en": "A right click opens Windows' classic menu instead of rustyfiles' menu"
+  "en": "A right click opens Windows' classic menu instead of 3Efiles' menu"
  },
  {
   "id": "637b42e3",
@@ -17989,12 +17941,6 @@
   "key": "Canlı duvar kâğıdı uygulamaları",
   "tr": "Canlı duvar kâğıdı uygulamaları",
   "en": "Live wallpaper apps"
- },
- {
-  "id": "4b1222ae",
-  "key": "Masaüstünün arka planını saydam bırakır ve kabuk modunda duvar kâğıdı katmanı sağlar; Wallpaper Engine, Lively ve Rainmeter gibi uygulamalar simgelerinizin arkasında çalışabilir. Explorer etkinken çift simge görmemek için Explorer'da masaüstü simgelerini gizleyin.",
-  "tr": "Masaüstünün arka planını saydam bırakır ve kabuk modunda duvar kâğıdı katmanı sağlar; Wallpaper Engine, Lively ve Rainmeter gibi uygulamalar simgelerinizin arkasında çalışabilir. Explorer etkinken çift simge görmemek için Explorer'da masaüstü simgelerini gizleyin.",
-  "en": "Leaves the desktop background transparent and provides a wallpaper layer in shell mode so apps like Wallpaper Engine, Lively, and Rainmeter can draw behind your icons. While Explorer is running, hide Explorer's desktop icons to avoid duplicate icons."
  },
  {
   "id": "184faedd",
@@ -18732,7 +18678,7 @@
   "id": "b4e92107",
   "key": "Dock'taki zile tıklayınca Windows'un bildirim merkezi yerine rustyfiles'ın paneli açılır: diğer uygulamaların bildirimleri uygulamaya göre gruplanır, zilde bildirim varken vurgu renginde bir rozet ve bildirim sayısı görünür. Kapalıyken Windows'un bildirim merkezi açılır.",
   "tr": "Dock'taki zile tıklayınca Windows'un bildirim merkezi yerine rustyfiles'ın paneli açılır: diğer uygulamaların bildirimleri uygulamaya göre gruplanır, zilde bildirim varken vurgu renginde bir rozet ve bildirim sayısı görünür. Kapalıyken Windows'un bildirim merkezi açılır.",
-  "en": "Clicking the bell in the dock opens rustyfiles' own panel instead of Windows' notification centre: other apps' notifications grouped by app, and an accent-coloured badge with the number of notifications on the bell while there are any. When off, Windows' notification centre opens."
+  "en": "Clicking the bell in the dock opens 3Efiles' own panel instead of Windows' notification centre: other apps' notifications grouped by app, and an accent-coloured badge with the number of notifications on the bell while there are any. When off, Windows' notification centre opens."
  },
  {
   "id": "e1e2a35f",
@@ -18786,7 +18732,7 @@
   "id": "0a13de86",
   "key": "rustyfiles, arka planda",
   "tr": "rustyfiles, arka planda",
-  "en": "rustyfiles, in the background"
+  "en": "3Efiles, in the background"
  },
  {
   "id": "7ddca1b2",
@@ -18798,13 +18744,13 @@
   "id": "40788551",
   "key": "Arka planda çalışma sizde kapalı, bu yüzden rustyfiles'ınız klasörleri bu testteki \"rustyfiles, arka planda\" satırından yavaş açıyor. Açarsanız o hızda açar.",
   "tr": "Arka planda çalışma sizde kapalı, bu yüzden rustyfiles'ınız klasörleri bu testteki \"rustyfiles, arka planda\" satırından yavaş açıyor. Açarsanız o hızda açar.",
-  "en": "Running in the background is off for you, so your rustyfiles opens folders slower than the \"rustyfiles, in the background\" row of this test. Turn it on and it opens them at that speed."
+  "en": "Running in the background is off for you, so your 3Efiles opens folders slower than the \"3Efiles, in the background\" row of this test. Turn it on and it opens them at that speed."
  },
  {
   "id": "37d5e64a",
   "key": "Arka planda çalışma kapalı, bu yüzden rustyfiles her pencerede sıfırdan başlıyor. Açarsanız klasörler birkaç kat hızlı açılır.",
   "tr": "Arka planda çalışma kapalı, bu yüzden rustyfiles her pencerede sıfırdan başlıyor. Açarsanız klasörler birkaç kat hızlı açılır.",
-  "en": "Running in the background is off, so rustyfiles starts from scratch for every window. Turn it on and folders open several times faster."
+  "en": "Running in the background is off, so 3Efiles starts from scratch for every window. Turn it on and folders open several times faster."
  },
  {
   "id": "4869d47a",
@@ -18834,7 +18780,7 @@
   "id": "4ab5abe4",
   "key": "rustyfiles has not connected to {server} before and cannot tell that it is the server it claims to be. Its key:",
   "tr": "rustyfiles has not connected to {server} before and cannot tell that it is the server it claims to be. Its key:",
-  "en": "rustyfiles has not connected to {server} before and cannot tell that it is the server it claims to be. Its key:"
+  "en": "3Efiles has not connected to {server} before and cannot tell that it is the server it claims to be. Its key:"
  },
  {
   "id": "c6287eb4",
@@ -18950,7 +18896,7 @@
   "id": "b7922dfd",
   "key": "rustyfiles artık pencere kapanınca arka planda hazır bekliyor, böylece klasörler birkaç kat hızlı açılıyor. Bildirim alanında simgesi durur.",
   "tr": "rustyfiles artık pencere kapanınca arka planda hazır bekliyor, böylece klasörler birkaç kat hızlı açılıyor. Bildirim alanında simgesi durur.",
-  "en": "rustyfiles now stays ready in the background when its window closes, so folders open several times faster. Its icon stays in the notification area."
+  "en": "3Efiles now stays ready in the background when its window closes, so folders open several times faster. Its icon stays in the notification area."
  },
  {
   "id": "7ded94d3",
@@ -19052,7 +18998,7 @@
   "id": "2512ce68",
   "key": "rustyfiles nasıl çalışsın",
   "tr": "rustyfiles nasıl çalışsın",
-  "en": "How rustyfiles runs"
+  "en": "How 3Efiles runs"
  },
  {
   "id": "5ef4cf82",
@@ -19082,25 +19028,25 @@
   "id": "ab76380c",
   "key": "rustyfiles bir uygulama gibi açılır; klasörler, Win+E ve Windows'un görev çubuğu Explorer'da kalır.",
   "tr": "rustyfiles bir uygulama gibi açılır; klasörler, Win+E ve Windows'un görev çubuğu Explorer'da kalır.",
-  "en": "rustyfiles opens like any app; folders, Win+E and Windows' taskbar stay with Explorer."
+  "en": "3Efiles opens like any app; folders, Win+E and Windows' taskbar stay with Explorer."
  },
  {
   "id": "e55cbed8",
   "key": "Klasörler ve Win+E rustyfiles'ta açılır; Windows'un görev çubuğu ve masaüstü kalır. rustyfiles Windows'la başlar ve arka planda bekler.",
   "tr": "Klasörler ve Win+E rustyfiles'ta açılır; Windows'un görev çubuğu ve masaüstü kalır. rustyfiles Windows'la başlar ve arka planda bekler.",
-  "en": "Folders and Win+E open in rustyfiles; Windows' taskbar and desktop stay. rustyfiles starts with Windows and waits in the background."
+  "en": "Folders and Win+E open in 3Efiles; Windows' taskbar and desktop stay. 3Efiles starts with Windows and waits in the background."
  },
  {
   "id": "29d26c9d",
   "key": "Klasörler ve Win+E rustyfiles'ta açılır; Windows'un görev çubuğu yerine rustyfiles'ın Dock'u, Başlat'ı ve masaüstü gelir. Explorer arkada çalışmaya devam eder.",
   "tr": "Klasörler ve Win+E rustyfiles'ta açılır; Windows'un görev çubuğu yerine rustyfiles'ın Dock'u, Başlat'ı ve masaüstü gelir. Explorer arkada çalışmaya devam eder.",
-  "en": "Folders and Win+E open in rustyfiles, and rustyfiles' Dock, Start and desktop take the place of Windows' taskbar. Explorer keeps running underneath."
+  "en": "Folders and Win+E open in 3Efiles, and 3Efiles' Dock, Start and desktop take the place of Windows' taskbar. Explorer keeps running underneath."
  },
  {
   "id": "fb67d3f7",
   "key": "Oturum açınca Explorer hiç başlamaz; masaüstü, Dock, Başlat ve klasörler rustyfiles'tan gelir.",
   "tr": "Oturum açınca Explorer hiç başlamaz; masaüstü, Dock, Başlat ve klasörler rustyfiles'tan gelir.",
-  "en": "Explorer does not start at sign-in; the desktop, Dock, Start and folders come from rustyfiles."
+  "en": "Explorer does not start at sign-in; the desktop, Dock, Start and folders come from 3Efiles."
  },
  {
   "id": "3d5b3d3a",
@@ -19142,7 +19088,7 @@
   "id": "31e2a9df",
   "key": "Klasörler ve Win+E rustyfiles'ta",
   "tr": "Klasörler ve Win+E rustyfiles'ta",
-  "en": "Folders and Win+E in rustyfiles"
+  "en": "Folders and Win+E in 3Efiles"
  },
  {
   "id": "2211df2d",
@@ -19193,9 +19139,1731 @@
   "en": "Always one bar"
  },
  {
-  "id": "73e85597",
-  "key": "Tek çubukta üç ada, ekranın tüm genişliğinde tek bir çubukta birleşir: yalnızca bir pencere büyütülmüşken ya da her zaman. Çubuğun görünüşü \"Büyütülmüş pencerede dock arka planı\" seçiminden gelir. \"Pencereler dock'un altına girmesin\" açıkken çalışır; tam ekranda ve otomatik gizlenince yine gizlenir.",
-  "tr": "Tek çubukta üç ada, ekranın tüm genişliğinde tek bir çubukta birleşir: yalnızca bir pencere büyütülmüşken ya da her zaman. Çubuğun görünüşü \"Büyütülmüş pencerede dock arka planı\" seçiminden gelir. \"Pencereler dock'un altına girmesin\" açıkken çalışır; tam ekranda ve otomatik gizlenince yine gizlenir.",
-  "en": "With one bar, the three islands join into one bar across the whole screen: only while a window is maximized, or always. How the bar looks comes from \"Dock backdrop when maximized\". It works while \"Keep windows from going under the dock\" is on, and still hides in full screen and when auto-hidden."
+  "id": "4d4a1ec1",
+  "key": "Yapıştırılan resmin biçimi",
+  "tr": "Yapıştırılan resmin biçimi",
+  "en": "Format of the pasted picture"
+ },
+ {
+  "id": "70b59cc8",
+  "key": "Panodaki resim dosya olarak yapıştırıldığında kaydedileceği biçim. PNG kayıpsız; JPG ve WebP daha küçük dosya verir.",
+  "tr": "Panodaki resim dosya olarak yapıştırıldığında kaydedileceği biçim. PNG kayıpsız; JPG ve WebP daha küçük dosya verir.",
+  "en": "The format a picture from the clipboard is saved in when it is pasted as a file. PNG is lossless; JPG and WebP give smaller files."
+ },
+ {
+  "id": "002c57f7",
+  "key": "Dosya Gezgini'nde aç",
+  "tr": "Dosya Gezgini'nde aç",
+  "en": "Open in File Explorer"
+ },
+ {
+  "id": "bdea8024",
+  "key": "Dosya yaşı",
+  "tr": "Dosya yaşı",
+  "en": "File age"
+ },
+ {
+  "id": "81fcd002",
+  "key": "Isı haritası stili",
+  "tr": "Isı haritası stili",
+  "en": "Heatmap style"
+ },
+ {
+  "id": "4dbadcfa",
+  "key": "Tüm satır",
+  "tr": "Tüm satır",
+  "en": "Whole row"
+ },
+ {
+  "id": "616d6c9f",
+  "key": "Yaş sütunu",
+  "tr": "Yaş sütunu",
+  "en": "Age column"
+ },
+ {
+  "id": "00649965",
+  "key": "Tüm satır: öğenin kutusu renklenir. Yaş sütunu: Ayrıntılar görünümünde yaş, renkli bir kutuyla ayrı bir sütunda gösterilir ve satırlar sade kalır; diğer görünümlerde satır renklenmeye devam eder.",
+  "tr": "Tüm satır: öğenin kutusu renklenir. Yaş sütunu: Ayrıntılar görünümünde yaş, renkli bir kutuyla ayrı bir sütunda gösterilir ve satırlar sade kalır; diğer görünümlerde satır renklenmeye devam eder.",
+  "en": "Whole row: the item's box is tinted. Age column: in Details the age is shown in a column of its own as a coloured badge and the rows stay plain; the other views keep the tint."
+ },
+ {
+  "id": "bc385a38",
+  "key": "Adı kopyala",
+  "tr": "Adı kopyala",
+  "en": "Copy name"
+ },
+ {
+  "id": "60c2c76b",
+  "key": "Adı uzantısız kopyala",
+  "tr": "Adı uzantısız kopyala",
+  "en": "Copy name without extension"
+ },
+ {
+  "id": "34e22c8d",
+  "key": "İç içe arşiv salt okunur",
+  "tr": "İç içe arşiv salt okunur",
+  "en": "An archive inside an archive cannot be changed here"
+ },
+ {
+  "id": "c3e37457",
+  "key": "arşiv parçası",
+  "tr": "arşiv parçası",
+  "en": "archive part"
+ },
+ {
+  "id": "c54fe035",
+  "key": "Önizlemede iki dosyayı karşılaştır",
+  "tr": "Önizlemede iki dosyayı karşılaştır",
+  "en": "Compare two files in the preview"
+ },
+ {
+  "id": "72a3a4ec",
+  "key": "İki dosya seçiliyken (ya da bölünmüş sekmenin her panelinde birer dosya) önizleme farklarını göstermeyi önerir",
+  "tr": "İki dosya seçiliyken (ya da bölünmüş sekmenin her panelinde birer dosya) önizleme farklarını göstermeyi önerir",
+  "en": "With two files selected (or one in each pane of a split tab), the preview offers to show their differences"
+ },
+ {
+  "id": "cf7ae1a3",
+  "key": "2 dosya seçili",
+  "tr": "2 dosya seçili",
+  "en": "2 files selected"
+ },
+ {
+  "id": "11768a86",
+  "key": "Karşılaştır",
+  "tr": "Karşılaştır",
+  "en": "Compare"
+ },
+ {
+  "id": "0d506277",
+  "key": "Önizlemeye dön",
+  "tr": "Önizlemeye dön",
+  "en": "Back to the preview"
+ },
+ {
+  "id": "493309c2",
+  "key": "Liste değişti. Öğeleri yeniden seçin.",
+  "tr": "Liste değişti. Öğeleri yeniden seçin.",
+  "en": "The list changed. Select the items again."
+ },
+ {
+  "id": "5d8464d3",
+  "key": "Geri Dönüşüm Kutusu'nun tamamı okunamadı",
+  "tr": "Geri Dönüşüm Kutusu'nun tamamı okunamadı",
+  "en": "Some Recycle Bin items could not be read"
+ },
+ {
+  "id": "eae7bd8f",
+  "key": "Tek tıklama ile açmayı değiştir",
+  "tr": "Tek tıklama ile açmayı değiştir",
+  "en": "Toggle single-click to open"
+ },
+ {
+  "id": "63c270a7",
+  "key": "Dock çıkmadan önce kenarda bekle",
+  "tr": "Dock çıkmadan önce kenarda bekle",
+  "en": "Wait at the edge before the dock comes up"
+ },
+ {
+  "id": "734f9798",
+  "key": "Otomatik gizleme açıkken Dock, imleç ekranın kenarında bu kadar kalınca çıkar. Böylece penceresinin alt kenarında düğmeleri olan uygulamalar, imleç oradan her geçtiğinde Dock açılmadan kullanılabilir.",
+  "tr": "Otomatik gizleme açıkken Dock, imleç ekranın kenarında bu kadar kalınca çıkar. Böylece penceresinin alt kenarında düğmeleri olan uygulamalar, imleç oradan her geçtiğinde Dock açılmadan kullanılabilir.",
+  "en": "With auto-hide on, the dock comes up once the pointer has stayed at the screen's edge this long. Apps with buttons along the bottom of their window can then be used without the dock coming up each time the pointer passes there."
+ },
+ {
+  "id": "cce6c781",
+  "key": "Dikey sekmeler",
+  "tr": "Dikey sekmeler",
+  "en": "Vertical tabs"
+ },
+ {
+  "id": "94a02f57",
+  "key": "Daraltılmış sekme sütunu",
+  "tr": "Daraltılmış sekme sütunu",
+  "en": "Collapsed tabs column"
+ },
+ {
+  "id": "09d355fd",
+  "key": "Soldaki sekme sütunu ince bir simge şeridi olur; üstündeki düğmeyle yeniden açılır.",
+  "tr": "Soldaki sekme sütunu ince bir simge şeridi olur; üstündeki düğmeyle yeniden açılır.",
+  "en": "The tabs column at the left is a narrow strip of icons; the button at its top opens it again."
+ },
+ {
+  "id": "85aad525",
+  "key": "Sekme sütununu daralt",
+  "tr": "Sekme sütununu daralt",
+  "en": "Collapse the tabs column"
+ },
+ {
+  "id": "80ac753c",
+  "key": "Sekme sütununu aç",
+  "tr": "Sekme sütununu aç",
+  "en": "Open the tabs column"
+ },
+ {
+  "id": "e3c2c86b",
+  "key": "Sekmeler, tarayıcılardaki dikey sekmeler gibi pencerenin solunda bir sütunda durur; üstte bir şeritte değil.",
+  "tr": "Sekmeler, tarayıcılardaki dikey sekmeler gibi pencerenin solunda bir sütunda durur; üstte bir şeritte değil.",
+  "en": "The tabs stand in a column down the left of the window instead of a strip across the top, as in browsers."
+ },
+ {
+  "id": "5c23ee60",
+  "key": "Quick jump",
+  "tr": "Quick jump",
+  "en": "Quick jump"
+ },
+ {
+  "id": "c22d8dc6",
+  "key": "Quick jump (Ctrl+G)",
+  "tr": "Quick jump (Ctrl+G)",
+  "en": "Quick jump (Ctrl+G)"
+ },
+ {
+  "id": "e11231ce",
+  "key": "Quick jump: switch folder or search drives…",
+  "tr": "Quick jump: switch folder or search drives…",
+  "en": "Quick jump: switch folder or search drives…"
+ },
+ {
+  "id": "bdab74c1",
+  "key": "Quick jump: switch save folder or search drives…",
+  "tr": "Quick jump: switch save folder or search drives…",
+  "en": "Quick jump: switch save folder or search drives…"
+ },
+ {
+  "id": "935fb628",
+  "key": "Quick jump: open folders, bookmarks, or search drives…",
+  "tr": "Quick jump: open folders, bookmarks, or search drives…",
+  "en": "Quick jump: open folders, bookmarks, or search drives…"
+ },
+ {
+  "id": "538b10e9",
+  "key": "Open",
+  "tr": "Open",
+  "en": "Open"
+ },
+ {
+  "id": "ded347ea",
+  "key": "Explorer",
+  "tr": "Explorer",
+  "en": "Explorer"
+ },
+ {
+  "id": "a3a44a39",
+  "key": "Bookmark",
+  "tr": "Bookmark",
+  "en": "Bookmark"
+ },
+ {
+  "id": "50e888fe",
+  "key": "Recent",
+  "tr": "Recent",
+  "en": "Recent"
+ },
+ {
+  "id": "59646ae4",
+  "key": "File index is building — showing open, bookmarked and recent folders",
+  "tr": "File index is building — showing open, bookmarked and recent folders",
+  "en": "File index is building — showing open, bookmarked and recent folders"
+ },
+ {
+  "id": "37d62362",
+  "key": "Enable the file index in Settings to search all drives",
+  "tr": "Enable the file index in Settings to search all drives",
+  "en": "Enable the file index in Settings to search all drives"
+ },
+ {
+  "id": "e7345434",
+  "key": "Enter: Go to folder  ·  Esc: Close",
+  "tr": "Enter: Go to folder  ·  Esc: Close",
+  "en": "Enter: Go to folder  ·  Esc: Close"
+ },
+ {
+  "id": "70e95357",
+  "key": "Enter: Go / Open  ·  Ctrl+Enter: Show in folder  ·  Esc: Close",
+  "tr": "Enter: Go / Open  ·  Ctrl+Enter: Show in folder  ·  Esc: Close",
+  "en": "Enter: Go / Open  ·  Ctrl+Enter: Show in folder  ·  Esc: Close"
+ },
+ {
+  "id": "f1965042",
+  "key": "No matching folders or files",
+  "tr": "No matching folders or files",
+  "en": "No matching folders or files"
+ },
+ {
+  "id": "f56ddd8a",
+  "key": "Tepsi simgelerinin tümü adada",
+  "tr": "Tepsi simgelerinin tümü adada",
+  "en": "All tray icons on the island"
+ },
+ {
+  "id": "22817e20",
+  "key": "Sağ adadaki tepsi simgelerinin tümü, sığmayan bir simge kalmadan, adada her zaman görünür: ne bir sınıra takılırlar ne de ^ panelinde beklerler. Şerit, simgeler gerektirdiği kadar sola doğru büyür ve ada bununla genişler. Kapalıyken simgeler adaya sığdıkları kadar yerde durur, sığmayanın hepsi ^ panelindedir.",
+  "tr": "Sağ adadaki tepsi simgelerinin tümü, sığmayan bir simge kalmadan, adada her zaman görünür: ne bir sınıra takılırlar ne de ^ panelinde beklerler. Şerit, simgeler gerektirdiği kadar sola doğru büyür ve ada bununla genişler. Kapalıyken simgeler adaya sığdıkları kadar yerde durur, sığmayanın hepsi ^ panelindedir.",
+  "en": "Every tray icon of the right island is always on the island, with none left over: they are not held at a cap and none waits in the ^ panel. The strip grows to the left as far as its icons need and the island grows with it. With it off, the icons stand as many as fit the island and the rest are all in the ^ panel."
+ },
+ {
+  "id": "fec98df6",
+  "key": "Eklenti mağazası",
+  "tr": "Eklenti mağazası",
+  "en": "Add-on store"
+ },
+ {
+  "id": "bf6063f6",
+  "key": "Eklentileri ve temaları kurma, kaldırma",
+  "tr": "Eklentileri ve temaları kurma, kaldırma",
+  "en": "Installing and removing add-ons and themes"
+ },
+ {
+  "id": "92512ffb",
+  "key": "Kurulu",
+  "tr": "Kurulu",
+  "en": "Installed"
+ },
+ {
+  "id": "d4169737",
+  "key": "Kaynak kodu",
+  "tr": "Kaynak kodu",
+  "en": "Source code"
+ },
+ {
+  "id": "cacb9fdb",
+  "key": "Yeni eklentiler çıkınca burada görünür.",
+  "tr": "Yeni eklentiler çıkınca burada görünür.",
+  "en": "New add-ons show up here when they come out."
+ },
+ {
+  "id": "fde5daf6",
+  "key": "HyperDownload ayarları",
+  "tr": "HyperDownload ayarları",
+  "en": "HyperDownload settings"
+ },
+ {
+  "id": "d22c4b6b",
+  "key": "Temalar",
+  "tr": "Temalar",
+  "en": "Themes"
+ },
+ {
+  "id": "995b8f7a",
+  "key": "Tema ara",
+  "tr": "Tema ara",
+  "en": "Search themes"
+ },
+ {
+  "id": "7e073654",
+  "key": "Aydınlık",
+  "tr": "Aydınlık",
+  "en": "Light"
+ },
+ {
+  "id": "1e13d20b",
+  "key": "Daha fazla göster",
+  "tr": "Daha fazla göster",
+  "en": "Show more"
+ },
+ {
+  "id": "86b8a188",
+  "key": "Eşleşen tema yok",
+  "tr": "Eşleşen tema yok",
+  "en": "No theme matches"
+ },
+ {
+  "id": "9247169d",
+  "key": "Başka bir ad ya da yapımcı yazın, ya da süzgeci Tümü yapın.",
+  "tr": "Başka bir ad ya da yapımcı yazın, ya da süzgeci Tümü yapın.",
+  "en": "Type another name or maker, or set the filter to All."
+ },
+ {
+  "id": "f732ed51",
+  "key": "Uygulanıyor",
+  "tr": "Uygulanıyor",
+  "en": "In use"
+ },
+ {
+  "id": "45604bbd",
+  "key": "Tema listesi okunuyor…",
+  "tr": "Tema listesi okunuyor…",
+  "en": "Reading the list of themes…"
+ },
+ {
+  "id": "ef4ac68c",
+  "key": "Tema listesi okunamadı",
+  "tr": "Tema listesi okunamadı",
+  "en": "The list of themes could not be read"
+ },
+ {
+  "id": "dbbfcd52",
+  "key": "Şu an kurulabilecek bir tema yok.",
+  "tr": "Şu an kurulabilecek bir tema yok.",
+  "en": "There is no theme to install right now."
+ },
+ {
+  "id": "3f7c1926",
+  "key": "Kendi temanızı Ayarlar › Görünüm › Tema klasörü'nden de kullanabilirsiniz.",
+  "tr": "Kendi temanızı Ayarlar › Görünüm › Tema klasörü'nden de kullanabilirsiniz.",
+  "en": "You can also use a theme of your own from Settings › Appearance › Theme folder."
+ },
+ {
+  "id": "531295c9",
+  "key": "Masaüstüne kısayol",
+  "tr": "Masaüstüne kısayol",
+  "en": "Shortcut on the desktop"
+ },
+ {
+  "id": "a3d92734",
+  "key": "No decorations on the Dock",
+  "tr": "No decorations on the Dock",
+  "en": "No decorations on the Dock"
+ },
+ {
+  "id": "9f53d5f6",
+  "key": "The Dock and its Start menu stay without snow and frost, while the file manager's windows and HyperSearch keep the decorations.",
+  "tr": "The Dock and its Start menu stay without snow and frost, while the file manager's windows and HyperSearch keep the decorations.",
+  "en": "The Dock and its Start menu stay without snow and frost, while the file manager's windows and HyperSearch keep the decorations."
+ },
+ {
+  "id": "5c93c79f",
+  "key": "Başlat ve arama ortada",
+  "tr": "Başlat ve arama ortada",
+  "en": "Start and search in the middle"
+ },
+ {
+  "id": "7cea71df",
+  "key": "Başlat ile uygulamalar arasındaki boşluk",
+  "tr": "Başlat ile uygulamalar arasındaki boşluk",
+  "en": "Space between Start and the apps"
+ },
+ {
+  "id": "f4a86794",
+  "key": "Başlat ve arama ortadayken uygulamalarla aralarındaki boşluk. Büyütme açıkken küçük bir boşluk, simgelerin üzerine gelince büyüyeceği yeri azaltır.",
+  "tr": "Başlat ve arama ortadayken uygulamalarla aralarındaki boşluk. Büyütme açıkken küçük bir boşluk, simgelerin üzerine gelince büyüyeceği yeri azaltır.",
+  "en": "The space between Start and search and the apps while they are in the middle. With magnification on, a small space leaves the icons less room to grow under the pointer."
+ },
+ {
+  "id": "d91ca448",
+  "key": "Alttaki Dock'ta Başlat ve arama ekranın solu yerine uygulamaların hemen önünde durur ve ikisi birlikte ortalanır, Windows 11'deki gibi. Dock sağ kenardayken ya da uygulamalar soldayken etkisi yoktur.",
+  "tr": "Alttaki Dock'ta Başlat ve arama ekranın solu yerine uygulamaların hemen önünde durur ve ikisi birlikte ortalanır, Windows 11'deki gibi. Dock sağ kenardayken ya da uygulamalar soldayken etkisi yoktur.",
+  "en": "On a Dock at the bottom, Start and search sit right before the apps instead of on the left, and the two are centred together, as on Windows 11. No effect while the Dock is on the right edge or the apps are on the left."
+ },
+ {
+  "id": "a6c892c3",
+  "key": "Geri Dönüşüm Kutusu boşaltılsın mı?",
+  "tr": "Geri Dönüşüm Kutusu boşaltılsın mı?",
+  "en": "Empty the Recycle Bin?"
+ },
+ {
+  "id": "9e4a2192",
+  "key": "Kutudaki tüm öğeler kalıcı olarak silinecek. Bu geri alınamaz.",
+  "tr": "Kutudaki tüm öğeler kalıcı olarak silinecek. Bu geri alınamaz.",
+  "en": "Everything in the bin will be deleted permanently. This cannot be undone."
+ },
+ {
+  "id": "17f2ce19",
+  "key": "Boşalt",
+  "tr": "Boşalt",
+  "en": "Empty"
+ },
+ {
+  "id": "ec5f6cf5",
+  "key": "An item named like a Windows device (such as \"nul\") cannot go to the Recycle Bin.",
+  "tr": "An item named like a Windows device (such as \"nul\") cannot go to the Recycle Bin.",
+  "en": "An item named like a Windows device (such as \"nul\") cannot go to the Recycle Bin."
+ },
+ {
+  "id": "3d6d5e88",
+  "key": "Yeni sekmede açılan klasöre her zaman geç",
+  "tr": "Yeni sekmede açılan klasöre her zaman geç",
+  "en": "Always switch to a folder opened in a new tab"
+ },
+ {
+  "id": "4e140665",
+  "key": "Bu ayar listeden veya kenar çubuğundan yeni sekmede açılan klasörler içindir. Ctrl+T veya artı düğmesi veya sekme menüsüyle açılan sekme her zaman öne gelir.",
+  "tr": "Bu ayar listeden veya kenar çubuğundan yeni sekmede açılan klasörler içindir. Ctrl+T veya artı düğmesi veya sekme menüsüyle açılan sekme her zaman öne gelir.",
+  "en": "This covers a folder opened in a new tab from the list or the sidebar. A tab asked for with Ctrl+T or the plus button or the tab menu always comes forward."
+ },
+ {
+  "id": "6f8493a4",
+  "key": "Yeni sekmeler geçerli sekmenin yanında açılsın",
+  "tr": "Yeni sekmeler geçerli sekmenin yanında açılsın",
+  "en": "New tabs open beside the current one"
+ },
+ {
+  "id": "c03d6392",
+  "key": "Yeni sekmede açılan klasör, Ctrl+T ve artı düğmesi: sekme en sona değil, öndeki sekmenin hemen ardına eklenir",
+  "tr": "Yeni sekmede açılan klasör, Ctrl+T ve artı düğmesi: sekme en sona değil, öndeki sekmenin hemen ardına eklenir",
+  "en": "A folder opened in a new tab, Ctrl+T and the plus button: the tab goes right after the one in front, not to the end"
+ },
+ {
+  "id": "fc21da8e",
+  "key": "En son gidilen klasörler, sabitlenenlerin altında kendi bölümlerinde",
+  "tr": "En son gidilen klasörler, sabitlenenlerin altında kendi bölümlerinde",
+  "en": "The folders visited last, in a section of their own under the pinned ones"
+ },
+ {
+  "id": "1510e17c",
+  "key": "Klasör geçmişi",
+  "tr": "Klasör geçmişi",
+  "en": "Folder history"
+ },
+ {
+  "id": "efa05adf",
+  "key": "Gidilen klasörler; kenar çubuğu, Ctrl+P, Ctrl+G ve komut paleti bunları gösterir",
+  "tr": "Gidilen klasörler; kenar çubuğu, Ctrl+P, Ctrl+G ve komut paleti bunları gösterir",
+  "en": "The folders you went to; the sidebar, Ctrl+P, Ctrl+G and the command palette show them"
+ },
+ {
+  "id": "50673842",
+  "key": "Son klasörlerden kaldır",
+  "tr": "Son klasörlerden kaldır",
+  "en": "Remove from recent folders"
+ },
+ {
+  "id": "f9e39d73",
+  "key": "Klasör grupları",
+  "tr": "Klasör grupları",
+  "en": "Folder groups"
+ },
+ {
+  "id": "e3b4fab6",
+  "key": "Sabitlenenlerin altında kendi adlarınızla klasör grupları ve bir Yeni grup düğmesi",
+  "tr": "Sabitlenenlerin altında kendi adlarınızla klasör grupları ve bir Yeni grup düğmesi",
+  "en": "Groups of folders under names of your own, under the pinned folders, and a New group button"
+ },
+ {
+  "id": "6bf2112e",
+  "key": "Yeni grup",
+  "tr": "Yeni grup",
+  "en": "New group"
+ },
+ {
+  "id": "a6e2a33e",
+  "key": "Yeni grup…",
+  "tr": "Yeni grup…",
+  "en": "New group…"
+ },
+ {
+  "id": "7bde2d45",
+  "key": "Grup adı",
+  "tr": "Grup adı",
+  "en": "Group name"
+ },
+ {
+  "id": "42b45c4e",
+  "key": "Bu adla bir grup var.",
+  "tr": "Bu adla bir grup var.",
+  "en": "There is a group with this name already."
+ },
+ {
+  "id": "a9113c92",
+  "key": "Grubu sil",
+  "tr": "Grubu sil",
+  "en": "Delete group"
+ },
+ {
+  "id": "8c42b750",
+  "key": "Bu grup kenar çubuğundan kaldırılacak. İçindeki klasörler silinmez.",
+  "tr": "Bu grup kenar çubuğundan kaldırılacak. İçindeki klasörler silinmez.",
+  "en": "The group leaves the sidebar. The folders in it are not deleted."
+ },
+ {
+  "id": "d68b10ed",
+  "key": "Gruba ekle",
+  "tr": "Gruba ekle",
+  "en": "Add to group"
+ },
+ {
+  "id": "be3c4bc3",
+  "key": "Gruptan kaldır",
+  "tr": "Gruptan kaldır",
+  "en": "Remove from group"
+ },
+ {
+  "id": "03b54e82",
+  "key": "Açık klasörü bu gruba ekle",
+  "tr": "Açık klasörü bu gruba ekle",
+  "en": "Add the open folder to this group"
+ },
+ {
+  "id": "b8667b78",
+  "key": "Grup seçenekleri",
+  "tr": "Grup seçenekleri",
+  "en": "Group options"
+ },
+ {
+  "id": "cdc03de9",
+  "key": "Kenar çubuğunda ve sekmelerde Windows simgeleri",
+  "tr": "Kenar çubuğunda ve sekmelerde Windows simgeleri",
+  "en": "Windows icons in the sidebar and on tabs"
+ },
+ {
+  "id": "47578250",
+  "key": "Kenar çubuğunun satırlarında ve sekmelerde Windows Dosya Gezgini'nin simgeleri",
+  "tr": "Kenar çubuğunun satırlarında ve sekmelerde Windows Dosya Gezgini'nin simgeleri",
+  "en": "Windows File Explorer's icons on the sidebar's rows and on tabs"
+ },
+ {
+  "id": "08eb1eba",
+  "key": "QuickLook program yolu",
+  "tr": "QuickLook program yolu",
+  "en": "QuickLook executable path"
+ },
+ {
+  "id": "2b08541c",
+  "key": "Otomatik algılanır. Taşınabilir sürümü kullanmak için QuickLook.exe dosyasını seçin.",
+  "tr": "Otomatik algılanır. Taşınabilir sürümü kullanmak için QuickLook.exe dosyasını seçin.",
+  "en": "Detected automatically. To use a portable copy, select QuickLook.exe."
+ },
+ {
+  "id": "df772a83",
+  "key": "QuickLook.exe dosyasını seçin.",
+  "tr": "QuickLook.exe dosyasını seçin.",
+  "en": "Select QuickLook.exe."
+ },
+ {
+  "id": "d9bf6723",
+  "key": "Space opens Seer",
+  "tr": "Space opens Seer",
+  "en": "Space opens Seer"
+ },
+ {
+  "id": "a9358277",
+  "key": "Seer is a separate app available from 1218.io or the Microsoft Store. An open preview follows the selection.",
+  "tr": "Seer is a separate app available from 1218.io or the Microsoft Store. An open preview follows the selection.",
+  "en": "Seer is a separate app available from 1218.io or the Microsoft Store. An open preview follows the selection."
+ },
+ {
+  "id": "9f18c11b",
+  "key": "Ayrıntılar görünümünde yalnızca ad ve simgeyle seç",
+  "tr": "Ayrıntılar görünümünde yalnızca ad ve simgeyle seç",
+  "en": "Select only by name or icon in Details view"
+ },
+ {
+  "id": "2673e793",
+  "key": "Satırın geri kalanı boş alan gibi davranır. Seçim kutusu yalnızca ada veya simgeye değdiğinde öğeyi seçer.",
+  "tr": "Satırın geri kalanı boş alan gibi davranır. Seçim kutusu yalnızca ada veya simgeye değdiğinde öğeyi seçer.",
+  "en": "The rest of the row acts as empty space. A selection box must touch the name or icon to select the item."
+ },
+ {
+  "id": "b888d157",
+  "key": "Ayar dosyası okunamadı",
+  "tr": "Ayar dosyası okunamadı",
+  "en": "The settings file could not be read"
+ },
+ {
+  "id": "3465f25f",
+  "key": "Ayar dosyası geçerli bir ayar dosyası değil",
+  "tr": "Ayar dosyası geçerli bir ayar dosyası değil",
+  "en": "The settings file is not a valid settings file"
+ },
+ {
+  "id": "d3ec7db6",
+  "key": "Ayarlar alınamadı. Ayrıntı günlükte.",
+  "tr": "Ayarlar alınamadı. Ayrıntı günlükte.",
+  "en": "The settings could not be imported. The detail is in the log."
+ },
+ {
+  "id": "c4429960",
+  "key": "Win+S and Win+Q open the dock's search",
+  "tr": "Win+S and Win+Q open the dock's search",
+  "en": "Win+S and Win+Q open the dock's search"
+ },
+ {
+  "id": "d6a73225",
+  "key": "The keys open the dock's search, as a click on it does, instead of Windows' search. Works while the Windows key opens rustyfiles' Start.",
+  "tr": "The keys open the dock's search, as a click on it does, instead of Windows' search. Works while the Windows key opens rustyfiles' Start.",
+  "en": "The keys open the dock's search, as a click on it does, instead of Windows' search. Works while the Windows key opens 3Efiles' Start."
+ },
+ {
+  "id": "f2ed1598",
+  "key": "Çıkarılan dosyanın adı zaten varsa",
+  "tr": "Çıkarılan dosyanın adı zaten varsa",
+  "en": "When an extracted file's name exists"
+ },
+ {
+  "id": "64835bee",
+  "key": "Sor, kopyalamadaki gibi sorar; diğerleri sormadan bütün dosyalar için geçerlidir",
+  "tr": "Sor, kopyalamadaki gibi sorar; diğerleri sormadan bütün dosyalar için geçerlidir",
+  "en": "Ask shows the question that copying shows; the others apply to every file without asking"
+ },
+ {
+  "id": "2ec0b29f",
+  "key": "Sor",
+  "tr": "Sor",
+  "en": "Ask"
+ },
+ {
+  "id": "8a7cc669",
+  "key": "RAR parçalara bölünemiyor; ZIP, 7z, tar.zst, tar.gz ya da tar seçin",
+  "tr": "RAR parçalara bölünemiyor; ZIP, 7z, tar.zst, tar.gz ya da tar seçin",
+  "en": "RAR can't be split here; choose ZIP, 7z, tar.zst, tar.gz or tar"
+ },
+ {
+  "id": "89b960f7",
+  "key": "tar biçimleri parola desteklemez; ZIP, 7z ya da RAR seçin",
+  "tr": "tar biçimleri parola desteklemez; ZIP, 7z ya da RAR seçin",
+  "en": "tar formats don't support passwords; choose ZIP, 7z or RAR"
+ },
+ {
+  "id": "48d0aa45",
+  "key": "Parola ile koru",
+  "tr": "Parola ile koru",
+  "en": "Protect with a password"
+ },
+ {
+  "id": "d71477d8",
+  "key": "Parolayı doğrula",
+  "tr": "Parolayı doğrula",
+  "en": "Confirm password"
+ },
+ {
+  "id": "4188763c",
+  "key": "ZIP dosya adlarını gizlemez; 7z gizler.",
+  "tr": "ZIP dosya adlarını gizlemez; 7z gizler.",
+  "en": "ZIP doesn't hide the file names; 7z does."
+ },
+ {
+  "id": "a713b693",
+  "key": "Dosya adları da gizlenir.",
+  "tr": "Dosya adları da gizlenir.",
+  "en": "The file names are hidden too."
+ },
+ {
+  "id": "83399ef5",
+  "key": "25 MB (e-posta)",
+  "tr": "25 MB (e-posta)",
+  "en": "25 MB (e-mail)"
+ },
+ {
+  "id": "22889014",
+  "key": "Özel boyut…",
+  "tr": "Özel boyut…",
+  "en": "Custom size…"
+ },
+ {
+  "id": "83ab2976",
+  "key": "ör. 250 MB",
+  "tr": "ör. 250 MB",
+  "en": "e.g. 250 MB"
+ },
+ {
+  "id": "afd907a3",
+  "key": "Bir boyut girin: en az 64 KB, örneğin 250 MB ya da 1,5 GB",
+  "tr": "Bir boyut girin: en az 64 KB, örneğin 250 MB ya da 1,5 GB",
+  "en": "Enter a size: at least 64 KB, for example 250 MB or 1.5 GB"
+ },
+ {
+  "id": "4122b168",
+  "key": "Parçalar",
+  "tr": "Parçalar",
+  "en": "Parts"
+ },
+ {
+  "id": "ec3c4d50",
+  "key": "Kayıt yeri",
+  "tr": "Kayıt yeri",
+  "en": "Saved in"
+ },
+ {
+  "id": "5b591444",
+  "key": "Her bilgisayarda ek bir program olmadan açılır.",
+  "tr": "Her bilgisayarda ek bir program olmadan açılır.",
+  "en": "Opens on any computer without another program."
+ },
+ {
+  "id": "70865340",
+  "key": "Çoğu zaman ZIP'ten küçüktür; açmak için 7-Zip gerekebilir.",
+  "tr": "Çoğu zaman ZIP'ten küçüktür; açmak için 7-Zip gerekebilir.",
+  "en": "Usually smaller than ZIP; may need 7-Zip to open."
+ },
+ {
+  "id": "701f3c73",
+  "key": "Hızlı ve küçük; Linux'ta yaygındır.",
+  "tr": "Hızlı ve küçük; Linux'ta yaygındır.",
+  "en": "Fast and small; common on Linux."
+ },
+ {
+  "id": "a73fadb1",
+  "key": "Linux ve macOS'ta yaygındır.",
+  "tr": "Linux ve macOS'ta yaygındır.",
+  "en": "Common on Linux and macOS."
+ },
+ {
+  "id": "cb40a40f",
+  "key": "Sıkıştırmaz: dosyaları olduğu gibi tek bir dosyada toplar.",
+  "tr": "Sıkıştırmaz: dosyaları olduğu gibi tek bir dosyada toplar.",
+  "en": "Doesn't compress: puts the files in one file as they are."
+ },
+ {
+  "id": "9aef897a",
+  "key": "WinRAR'ın biçimi; WinRAR ile yapılır.",
+  "tr": "WinRAR'ın biçimi; WinRAR ile yapılır.",
+  "en": "WinRAR's format, made with WinRAR."
+ },
+ {
+  "id": "0c8bdb8d",
+  "key": "Devamı",
+  "tr": "Devamı",
+  "en": "More"
+ },
+ {
+  "id": "dcbc0884",
+  "key": "Daha az",
+  "tr": "Daha az",
+  "en": "Less"
+ },
+ {
+  "id": "b659dbdf",
+  "key": "Birim etiketi",
+  "tr": "Birim etiketi",
+  "en": "Volume label"
+ },
+ {
+  "id": "dba491fc",
+  "key": "Etiket yok",
+  "tr": "Etiket yok",
+  "en": "No label"
+ },
+ {
+  "id": "90ca31b7",
+  "key": "Büyütülmüş pencerede çubuk opak olsun",
+  "tr": "Büyütülmüş pencerede çubuk opak olsun",
+  "en": "The bar turns opaque for maximized windows"
+ },
+ {
+  "id": "b8dc4795",
+  "key": "Masaüstünde yalnızca adalar görünür (saydam); büyütülmüş bir pencere varken tam genişlikte çubuk ve adalar opak olur. Bir arka plan stili seçili ve \"Pencereler dock'un altına girmesin\" açık olmalı.",
+  "tr": "Masaüstünde yalnızca adalar görünür (saydam); büyütülmüş bir pencere varken tam genişlikte çubuk ve adalar opak olur. Bir arka plan stili seçili ve \"Pencereler dock'un altına girmesin\" açık olmalı.",
+  "en": "On the desktop only the islands show (translucent); while a window is maximized the full-width bar and the islands turn opaque. Needs a backdrop style and \"Keep windows from going under the dock\"."
+ },
+ {
+  "id": "f1f5aa43",
+  "key": "Tek çubukta pencere başlıklarını göster",
+  "tr": "Tek çubukta pencere başlıklarını göster",
+  "en": "Show window titles in the One bar"
+ },
+ {
+  "id": "b3e19de8",
+  "key": "Tek çubuk tarzında, Dock alttayken çalışan her uygulama simgesiyle ve penceresinin başlığıyla bir düğme olur; çubuk ince kalır ve simgeler büyümez.",
+  "tr": "Tek çubuk tarzında, Dock alttayken çalışan her uygulama simgesiyle ve penceresinin başlığıyla bir düğme olur; çubuk ince kalır ve simgeler büyümez.",
+  "en": "In the One bar style with the Dock at the bottom, each running app is a button with its icon and its window's title; the bar stays thin and the icons do not grow."
+ },
+ {
+  "id": "e7002f6e",
+  "key": "Tek çubuk uygulamanın temasını izlesin",
+  "tr": "Tek çubuk uygulamanın temasını izlesin",
+  "en": "One bar follows the app's theme"
+ },
+ {
+  "id": "f0fed5a8",
+  "key": "Tek çubuk tarzında çubuk, adaları ve Dock'un panelleri RustyFiles'ın temasının renklerini alır: Açık, Koyu, OLED siyah, tema klasörü, vurgu rengi ve malzeme.",
+  "tr": "Tek çubuk tarzında çubuk, adaları ve Dock'un panelleri RustyFiles'ın temasının renklerini alır: Açık, Koyu, OLED siyah, tema klasörü, vurgu rengi ve malzeme.",
+  "en": "In the One bar style the bar, its islands and the Dock's panels take the colours of 3Efiles' theme: Light, Dark, OLED black, a theme folder, the accent colour and the material."
+ },
+ {
+  "id": "91cbc18b",
+  "key": "Tek çubukta üç ada, ekranın tüm genişliğinde tek bir çubukta birleşir: yalnızca bir pencere büyütülmüşken ya da her zaman. Çubuğun görünüşü \"Büyütülmüş pencerede dock arka planı\" seçiminden gelir. Tek çubuk seçilince \"Pencereler dock'un altına girmesin\" açılır. Otomatik gizleme açıkken çubuk dock ile birlikte gizlenir. Tam ekranda da gizlenir.",
+  "tr": "Tek çubukta üç ada, ekranın tüm genişliğinde tek bir çubukta birleşir: yalnızca bir pencere büyütülmüşken ya da her zaman. Çubuğun görünüşü \"Büyütülmüş pencerede dock arka planı\" seçiminden gelir. Tek çubuk seçilince \"Pencereler dock'un altına girmesin\" açılır. Otomatik gizleme açıkken çubuk dock ile birlikte gizlenir. Tam ekranda da gizlenir.",
+  "en": "With one bar, the three islands join into one bar across the whole screen: only while a window is maximized, or always. How the bar looks comes from \"Dock backdrop when maximized\". Choosing one bar turns on \"Keep windows from going under the dock\". With auto-hide on, the bar hides with the dock. It hides in full screen too."
+ },
+ {
+  "id": "fa73e324",
+  "key": "Ekranı kaplayan pencerelerde kenar kırılmasını kapat",
+  "tr": "Ekranı kaplayan pencerelerde kenar kırılmasını kapat",
+  "en": "Turn off edge refraction in maximized windows"
+ },
+ {
+  "id": "0878e0e3",
+  "key": "Ağları yeniden ara",
+  "tr": "Ağları yeniden ara",
+  "en": "Scan for networks again"
+ },
+ {
+  "id": "7ac65e74",
+  "key": "Yeterli yer yok",
+  "tr": "Yeterli yer yok",
+  "en": "Not enough space"
+ },
+ {
+  "id": "dc80117d",
+  "key": "{disk} üzerinde yeterli yer yok",
+  "tr": "{disk} üzerinde yeterli yer yok",
+  "en": "Not enough space on {disk}"
+ },
+ {
+  "id": "6d3f56f5",
+  "key": "{need} gerekiyor, {free} boş.",
+  "tr": "{need} gerekiyor, {free} boş.",
+  "en": "{need} is needed, {free} is free."
+ },
+ {
+  "id": "365c91f5",
+  "key": "Yine de devam et",
+  "tr": "Yine de devam et",
+  "en": "Continue anyway"
+ },
+ {
+  "id": "18ab3d7a",
+  "key": "{n} işlem",
+  "tr": "{n} işlem",
+  "en": "{n} processes"
+ },
+ {
+  "id": "eaf105c7",
+  "key": "Highlight",
+  "tr": "Highlight",
+  "en": "Highlight"
+ },
+ {
+  "id": "c5729f83",
+  "key": "Alt+Tab'da cam arka plan",
+  "tr": "Alt+Tab'da cam arka plan",
+  "en": "Alt+Tab: glass background"
+ },
+ {
+  "id": "ace77128",
+  "key": "Açıkken Alt+Tab paneli sıvı camla açılır. Kapalıyken panel düz ve opak bir zeminle açılır: cam da yok, saydamlık da yok.",
+  "tr": "Açıkken Alt+Tab paneli sıvı camla açılır. Kapalıyken panel düz ve opak bir zeminle açılır: cam da yok, saydamlık da yok.",
+  "en": "While on, the Alt+Tab panel opens on liquid glass. Off, it opens on a solid opaque panel instead: no glass and no transparency."
+ },
+ {
+  "id": "fabe379c",
+  "key": "Başlat'ta sabitlenenleri ve tüm uygulamaları birlikte göster",
+  "tr": "Başlat'ta sabitlenenleri ve tüm uygulamaları birlikte göster",
+  "en": "Show pinned and all apps together in Start"
+ },
+ {
+  "id": "a33daec6",
+  "key": "Tüm uygulamalar, önerilenler yerine sabitlenenlerin altında görünür.",
+  "tr": "Tüm uygulamalar, önerilenler yerine sabitlenenlerin altında görünür.",
+  "en": "Show all apps under the pinned apps instead of recommendations."
+ },
+ {
+  "id": "a5aae53b",
+  "key": "Sekmeye çift tıklayınca kapat",
+  "tr": "Sekmeye çift tıklayınca kapat",
+  "en": "Double click closes a tab"
+ },
+ {
+  "id": "ac20c01c",
+  "key": "Kapalıyken çift tık sekmeyi yalnızca öne getirir. Sabitlenmiş sekmeler kapanmaz.",
+  "tr": "Kapalıyken çift tık sekmeyi yalnızca öne getirir. Sabitlenmiş sekmeler kapanmaz.",
+  "en": "Off: a double click only brings the tab forward. A pinned tab never closes this way."
+ },
+ {
+  "id": "b6e63870",
+  "key": "Üzerine gelince klasör boyutlarını hesapla",
+  "tr": "Üzerine gelince klasör boyutlarını hesapla",
+  "en": "Calculate folder sizes on hover"
+ },
+ {
+  "id": "5bc1f3a4",
+  "key": "Boyutu henüz bilinmiyorsa klasörün boyutunu üzerine gelince ayrıntı kutusunda otomatik olarak hesaplar",
+  "tr": "Boyutu henüz bilinmiyorsa klasörün boyutunu üzerine gelince ayrıntı kutusunda otomatik olarak hesaplar",
+  "en": "Automatically calculates a folder's size in the details box on hover when it is not known yet."
+ },
+ {
+  "id": "3ae7efd5",
+  "key": "Boyut hesaplanıyor…",
+  "tr": "Boyut hesaplanıyor…",
+  "en": "Calculating size…"
+ },
+ {
+  "id": "cb490405",
+  "key": "Aç / Kaydet penceresinin konumu",
+  "tr": "Aç / Kaydet penceresinin konumu",
+  "en": "Open / Save window placement"
+ },
+ {
+  "id": "39b8a87b",
+  "key": "Diğer programların Aç / Kaydet penceresi programın olduğu ekranda açılır; konumu buradan seçilir.",
+  "tr": "Diğer programların Aç / Kaydet penceresi programın olduğu ekranda açılır; konumu buradan seçilir.",
+  "en": "Other programs' Open / Save window opens on the monitor the program is on; where on it is chosen here."
+ },
+ {
+  "id": "b0ee53a9",
+  "key": "Ekranın ortası",
+  "tr": "Ekranın ortası",
+  "en": "Center of the screen"
+ },
+ {
+  "id": "5ba6e9be",
+  "key": "Sol üst köşe",
+  "tr": "Sol üst köşe",
+  "en": "Top-left corner"
+ },
+ {
+  "id": "19a593f6",
+  "key": "Uyarı: Bu Windows sürümünde ShellAppRuntime.exe yok (ör. Windows 10). Explorer olmadan Windows Ayarları, Store / UWP uygulamaları ve bazı Aç / Kaydet pencereleri çalışmaz ya da donabilir; \"Explorer'ın yerine, Dock'la\" modunu kullanmanız önerilir.",
+  "tr": "Uyarı: Bu Windows sürümünde ShellAppRuntime.exe yok (ör. Windows 10). Explorer olmadan Windows Ayarları, Store / UWP uygulamaları ve bazı Aç / Kaydet pencereleri çalışmaz ya da donabilir; \"Explorer'ın yerine, Dock'la\" modunu kullanmanız önerilir.",
+  "en": "Warning: This Windows version does not have ShellAppRuntime.exe (e.g. Windows 10). Without Explorer, Windows Settings, Store / UWP apps and some Open / Save dialogs may fail or hang; \"Instead of Explorer, with the Dock\" is recommended instead."
+ },
+ {
+  "id": "1f3bace4",
+  "key": "Dosyaları bir klasörün (listede, kenar çubuğunda, ağaçta ya da adres çubuğunda) üzerinde bir an tutunca o klasör açılır; bırakma daha derine yapılabilir",
+  "tr": "Dosyaları bir klasörün (listede, kenar çubuğunda, ağaçta ya da adres çubuğunda) üzerinde bir an tutunca o klasör açılır; bırakma daha derine yapılabilir",
+  "en": "Holding files over a folder (in the list, the sidebar, the tree or the address bar) for a moment opens it, so the drop can go deeper"
+ },
+ {
+  "id": "e30fefd3",
+  "key": "Görev Yöneticisi'ni dock'ta göster",
+  "tr": "Görev Yöneticisi'ni dock'ta göster",
+  "en": "Show Task Manager in the Dock"
+ },
+ {
+  "id": "67d4e73d",
+  "key": "Orta adanın sonuna bir Görev Yöneticisi simgesi eklenir.",
+  "tr": "Orta adanın sonuna bir Görev Yöneticisi simgesi eklenir.",
+  "en": "A Task Manager icon is added to the end of the middle island."
+ },
+ {
+  "id": "0ccfaf32",
+  "key": "Apps that never make the dock hide as for a full-screen game (for example FL64.exe, Lightshot.exe)",
+  "tr": "Apps that never make the dock hide as for a full-screen game (for example FL64.exe, Lightshot.exe)",
+  "en": "Apps that never make the dock hide as for a full-screen game (for example FL64.exe, Lightshot.exe)"
+ },
+ {
+  "id": "d699e5a6",
+  "key": "İşaretçi üzerindeyken ince kalsın",
+  "tr": "İşaretçi üzerindeyken ince kalsın",
+  "en": "Keep the dock thin under the pointer"
+ },
+ {
+  "id": "5e7863f1",
+  "key": "Açıkken, büyütülmüş bir pencere varken fare orta adaya gelse bile dock tam yüksekliğe dönmez. Simge büyütme ayarı etkilenmez.",
+  "tr": "Açıkken, büyütülmüş bir pencere varken fare orta adaya gelse bile dock tam yüksekliğe dönmez. Simge büyütme ayarı etkilenmez.",
+  "en": "When on, the dock does not return to full height when the pointer reaches the middle island while a window is maximized. Icon magnification remains controlled by its own setting."
+ },
+ {
+  "id": "b8dfa09b",
+  "key": "Alıntı alınınca ses çal",
+  "tr": "Alıntı alınınca ses çal",
+  "en": "Play a sound when a snip is taken"
+ },
+ {
+  "id": "f99fa919",
+  "key": "Bir alan seçip bırakınca kısa, yumuşak bir ses duyulur.",
+  "tr": "Bir alan seçip bırakınca kısa, yumuşak bir ses duyulur.",
+  "en": "A short, soft sound plays when you let go of the area you chose."
+ },
+ {
+  "id": "1373d9ea",
+  "key": "ses ve medya tuşları",
+  "tr": "ses ve medya tuşları",
+  "en": "volume and media keys"
+ },
+ {
+  "id": "24ba0565",
+  "key": "Ses ve medya tuşları başlatılamadı.",
+  "tr": "Ses ve medya tuşları başlatılamadı.",
+  "en": "The volume and media keys could not be started."
+ },
+ {
+  "id": "25dd3816",
+  "key": "Masaüstünün arka planını saydam bırakır ve kabuk modunda duvar kâğıdı katmanı sağlar; Wallpaper Engine, Lively ve Rainmeter gibi uygulamalar simgelerinizin arkasında çalışabilir.",
+  "tr": "Masaüstünün arka planını saydam bırakır ve kabuk modunda duvar kâğıdı katmanı sağlar; Wallpaper Engine, Lively ve Rainmeter gibi uygulamalar simgelerinizin arkasında çalışabilir.",
+  "en": "Leaves the desktop background transparent and provides a wallpaper layer in shell mode so apps like Wallpaper Engine, Lively, and Rainmeter can draw behind your icons."
+ },
+ {
+  "id": "2e732293",
+  "key": "Paylaşımı durdur",
+  "tr": "Paylaşımı durdur",
+  "en": "Stop sharing"
+ },
+ {
+  "id": "28857102",
+  "key": "Simge düğmeleri yerine satırlar",
+  "tr": "Simge düğmeleri yerine satırlar",
+  "en": "Rows instead of icon buttons"
+ },
+ {
+  "id": "c7715119",
+  "key": "Menünün üstündeki simge düğmeleri (kes, kopyala, yapıştır, yeniden adlandır, sil…) gösterilmez; bu komutlar menünün başında adları ve kısayollarıyla satır olarak listelenir.",
+  "tr": "Menünün üstündeki simge düğmeleri (kes, kopyala, yapıştır, yeniden adlandır, sil…) gösterilmez; bu komutlar menünün başında adları ve kısayollarıyla satır olarak listelenir.",
+  "en": "The icon buttons at the top of the menu (cut, copy, paste, rename, delete…) are not shown; those commands are listed as rows at the start of the menu, with their names and shortcuts."
+ },
+ {
+  "id": "c0b3356a",
+  "key": "Vurgu rengi pencerenin üstünde",
+  "tr": "Vurgu rengi pencerenin üstünde",
+  "en": "Accent colour at the top of the window"
+ },
+ {
+  "id": "f789dba3",
+  "key": "Seçili sekme, adres çubuğu ve komut çubuğu vurgu renginin hafif bir tonunu alır, her biri kendi anahtarıyla.",
+  "tr": "Seçili sekme, adres çubuğu ve komut çubuğu vurgu renginin hafif bir tonunu alır, her biri kendi anahtarıyla.",
+  "en": "The selected tab, the address bar and the command bar take a light tint of the accent colour, each on its own switch."
+ },
+ {
+  "id": "66ae3e3a",
+  "key": "Seçili sekme",
+  "tr": "Seçili sekme",
+  "en": "Selected tab"
+ },
+ {
+  "id": "6c9562de",
+  "key": "Adres çubuğu",
+  "tr": "Adres çubuğu",
+  "en": "Address bar"
+ },
+ {
+  "id": "b715ca31",
+  "key": "Komut çubuğu",
+  "tr": "Komut çubuğu",
+  "en": "Command bar"
+ },
+ {
+  "id": "ae81b1c7",
+  "key": "Sürücüleri liste olarak göster",
+  "tr": "Sürücüleri liste olarak göster",
+  "en": "Show the drives as a list"
+ },
+ {
+  "id": "58496697",
+  "key": "Sürücüler kart yerine satır satır gösterilir: ad, doluluk çubuğu, toplam boyut, boş alan ve dosya sistemi, Bu bilgisayar'ın Ayrıntılar görünümündeki gibi.",
+  "tr": "Sürücüler kart yerine satır satır gösterilir: ad, doluluk çubuğu, toplam boyut, boş alan ve dosya sistemi, Bu bilgisayar'ın Ayrıntılar görünümündeki gibi.",
+  "en": "The drives are shown as rows instead of cards: name, a bar of how full, total size, free space and file system, as in This PC's Details view."
+ },
+ {
+  "id": "be7371a5",
+  "key": "Doluluk",
+  "tr": "Doluluk",
+  "en": "Percent full"
+ },
+ {
+  "id": "f7af7669",
+  "key": "Toplam boyut",
+  "tr": "Toplam boyut",
+  "en": "Total size"
+ },
+ {
+  "id": "22d70a60",
+  "key": "HyperMouse",
+  "tr": "HyperMouse",
+  "en": "HyperMouse"
+ },
+ {
+  "id": "7c74d74c",
+  "key": "Bu sayfayı varsayılanlara döndür",
+  "tr": "Bu sayfayı varsayılanlara döndür",
+  "en": "Reset this page to default"
+ },
+ {
+  "id": "32cd8501",
+  "key": "Bu sayfadaki ayarlar ilk kurulduğundaki değerlerine döner; diğer sayfaların ayarları ve dil aynen kalır. Etiketleriniz, sık kullanılanlarınız ve açık sekmeleriniz de kalır.",
+  "tr": "Bu sayfadaki ayarlar ilk kurulduğundaki değerlerine döner; diğer sayfaların ayarları ve dil aynen kalır. Etiketleriniz, sık kullanılanlarınız ve açık sekmeleriniz de kalır.",
+  "en": "The settings on this page go back to their first-run values; other pages' settings and your language stay as they are. Your tags, favourites and open tabs stay too."
+ },
+ {
+  "id": "310d7295",
+  "key": "Sıfırla…",
+  "tr": "Sıfırla…",
+  "en": "Reset…"
+ },
+ {
+  "id": "ee881242",
+  "key": "Tüm ayarları varsayılanlara döndür",
+  "tr": "Tüm ayarları varsayılanlara döndür",
+  "en": "Reset all settings to default"
+ },
+ {
+  "id": "b9565f4d",
+  "key": "Bütün ayarlar ilk kurulduğundaki değerlerine döner. Diliniz, etiketleriniz, sık kullanılanlarınız ve açık sekmeleriniz kalır; tekrar açılışta aynı sekmelerle açılır.",
+  "tr": "Bütün ayarlar ilk kurulduğundaki değerlerine döner. Diliniz, etiketleriniz, sık kullanılanlarınız ve açık sekmeleriniz kalır; tekrar açılışta aynı sekmelerle açılır.",
+  "en": "Every setting goes back to its first-run value. Your language, tags, favourites and open tabs stay; it reopens with the same tabs."
+ },
+ {
+  "id": "3b7588f7",
+  "key": "Tümünü sıfırla…",
+  "tr": "Tümünü sıfırla…",
+  "en": "Reset all…"
+ },
+ {
+  "id": "8a76ce82",
+  "key": "Bu sayfayı sıfırla",
+  "tr": "Bu sayfayı sıfırla",
+  "en": "Reset this page"
+ },
+ {
+  "id": "bd7b24c1",
+  "key": "Bu sayfada varsayılanından farklı bir ayar yok; yapılacak bir şey yok.",
+  "tr": "Bu sayfada varsayılanından farklı bir ayar yok; yapılacak bir şey yok.",
+  "en": "No setting on this page differs from its default; there is nothing to do."
+ },
+ {
+  "id": "5eaada32",
+  "key": "Dönüş dilinize, etiketlerinize, sık kullanılanlarınıza ve sekmelerinize dokunmaz.",
+  "tr": "Dönüş dilinize, etiketlerinize, sık kullanılanlarınıza ve sekmelerinize dokunmaz.",
+  "en": "The reset does not touch your language, tags, favourites or tabs."
+ },
+ {
+  "id": "1a4e4316",
+  "key": "Şunlar varsayılanlarına dönecek:",
+  "tr": "Şunlar varsayılanlarına dönecek:",
+  "en": "These will go back to their defaults:"
+ },
+ {
+  "id": "32ecabf5",
+  "key": "Diğer sayfaların ayarları, diliniz, etiketleriniz, sık kullanılanlarınız ve sekmeleriniz aynen kalır. Birkaç ayar ancak yeniden başlatılınca etkili olur; rustyfiles bunu sorar.",
+  "tr": "Diğer sayfaların ayarları, diliniz, etiketleriniz, sık kullanılanlarınız ve sekmeleriniz aynen kalır. Birkaç ayar ancak yeniden başlatılınca etkili olur; rustyfiles bunu sorar.",
+  "en": "Other pages' settings, your language, tags, favourites and tabs stay as they are. A few settings only take effect after a restart; 3Efiles will ask."
+ },
+ {
+  "id": "a7b1c010",
+  "key": "Tüm ayarları sıfırla",
+  "tr": "Tüm ayarları sıfırla",
+  "en": "Reset all settings"
+ },
+ {
+  "id": "987d6ac7",
+  "key": "Varsayılanından farklı bir ayar yok; yapılacak bir şey yok.",
+  "tr": "Varsayılanından farklı bir ayar yok; yapılacak bir şey yok.",
+  "en": "No setting differs from its default; there is nothing to do."
+ },
+ {
+  "id": "8721dfdd",
+  "key": "Bütün ayarlar varsayılanlarına dönecek:",
+  "tr": "Bütün ayarlar varsayılanlarına dönecek:",
+  "en": "Every setting will go back to its default:"
+ },
+ {
+  "id": "eed30792",
+  "key": "Diliniz, etiketleriniz, sık kullanılanlarınız ve sekmeleriniz kalır. Birkaç ayar ancak yeniden başlatılınca etkili olur; rustyfiles bunu sorar.",
+  "tr": "Diliniz, etiketleriniz, sık kullanılanlarınız ve sekmeleriniz kalır. Birkaç ayar ancak yeniden başlatılınca etkili olur; rustyfiles bunu sorar.",
+  "en": "Your language, tags, favourites and tabs stay. A few settings only take effect after a restart; 3Efiles will ask."
+ },
+ {
+  "id": "9eb6f911",
+  "key": "Tümünü sıfırla",
+  "tr": "Tümünü sıfırla",
+  "en": "Reset all"
+ },
+ {
+  "id": "8e6e35ff",
+  "key": "Dokunmatik yüzeyle sıkıştırınca boyut değişsin",
+  "tr": "Dokunmatik yüzeyle sıkıştırınca boyut değişsin",
+  "en": "Pinching a touchpad changes the size"
+ },
+ {
+  "id": "70ae5098",
+  "key": "Açıkken iki parmakla sıkıştırmak veya açmak öğe boyutunu değiştirir (Ctrl+tekerlek gibi). Kapalıyken hareket yoksayılır.",
+  "tr": "Açıkken iki parmakla sıkıştırmak veya açmak öğe boyutunu değiştirir (Ctrl+tekerlek gibi). Kapalıyken hareket yoksayılır.",
+  "en": "When on, pinching or spreading two fingers changes the item size (like Ctrl+wheel). When off, the gesture is ignored."
+ },
+ {
+  "id": "06706370",
+  "key": "{ext} önizlemesi kullanılamıyor",
+  "tr": "{ext} önizlemesi kullanılamıyor",
+  "en": "{ext} preview unavailable"
+ },
+ {
+  "id": "31c3a26c",
+  "key": "Windows'ta {ext} dosyaları için bir önizleme işleyicisi kaydı var ama içi boş. Bu dosyaları önizleyen programı onarmak veya yeniden yüklemek genellikle sorunu çözer.",
+  "tr": "Windows'ta {ext} dosyaları için bir önizleme işleyicisi kaydı var ama içi boş. Bu dosyaları önizleyen programı onarmak veya yeniden yüklemek genellikle sorunu çözer.",
+  "en": "Windows has a preview handler entry for {ext} files, but it is empty. Repairing or reinstalling the program that previews these files usually fixes it."
+ },
+ {
+  "id": "cd59bbae",
+  "key": "Windows'ta {ext} dosyaları için bir önizleme işleyicisi kaydı var ama yüklü olmayan bir işleyiciyi gösteriyor. Bu dosyaları önizleyen programı onarmak veya yeniden yüklemek genellikle sorunu çözer.",
+  "tr": "Windows'ta {ext} dosyaları için bir önizleme işleyicisi kaydı var ama yüklü olmayan bir işleyiciyi gösteriyor. Bu dosyaları önizleyen programı onarmak veya yeniden yüklemek genellikle sorunu çözer.",
+  "en": "Windows has a preview handler entry for {ext} files, but it points to a handler that isn't installed. Repairing or reinstalling the program that previews these files usually fixes it."
+ },
+ {
+  "id": "2acdb9e9",
+  "key": "Klasör geçiş animasyonları",
+  "tr": "Klasör geçiş animasyonları",
+  "en": "Folder transition animations"
+ },
+ {
+  "id": "cb504938",
+  "key": "Klasörler ve sekmeler arasında geçerken WinUI benzeri kısa kayma ve belirme animasyonu. Hiçbir işi geciktirmez.",
+  "tr": "Klasörler ve sekmeler arasında geçerken WinUI benzeri kısa kayma ve belirme animasyonu. Hiçbir işi geciktirmez.",
+  "en": "Brief WinUI-style slide and fade transitions when navigating folders or switching tabs. Never delays any work."
+ },
+ {
+  "id": "ee2ef250",
+  "key": "Otomatik (WinUI)",
+  "tr": "Otomatik (WinUI)",
+  "en": "Auto (WinUI)"
+ },
+ {
+  "id": "7778d820",
+  "key": "Alttan üste",
+  "tr": "Alttan üste",
+  "en": "Bottom to top"
+ },
+ {
+  "id": "475924d2",
+  "key": "Üstten alta",
+  "tr": "Üstten alta",
+  "en": "Top to bottom"
+ },
+ {
+  "id": "9a9ce7f4",
+  "key": "Sağdan sola",
+  "tr": "Sağdan sola",
+  "en": "Right to left"
+ },
+ {
+  "id": "5050b7ec",
+  "key": "Soldan sağa",
+  "tr": "Soldan sağa",
+  "en": "Left to right"
+ },
+ {
+  "id": "3de42c6d",
+  "key": "Tarih:",
+  "tr": "Tarih:",
+  "en": "Created:"
+ },
+ {
+  "id": "4f216694",
+  "key": "Son 24 saat",
+  "tr": "Son 24 saat",
+  "en": "Last 24 hours"
+ },
+ {
+  "id": "902bb5fe",
+  "key": "Son 7 gün",
+  "tr": "Son 7 gün",
+  "en": "Last 7 days"
+ },
+ {
+  "id": "ce23e76e",
+  "key": "Son 30 gün",
+  "tr": "Son 30 gün",
+  "en": "Last 30 days"
+ },
+ {
+  "id": "48bb8702",
+  "key": "Boyut:",
+  "tr": "Boyut:",
+  "en": "Size:"
+ },
+ {
+  "id": "a92817c9",
+  "key": "1 MB'tan küçük",
+  "tr": "1 MB'tan küçük",
+  "en": "Under 1 MB"
+ },
+ {
+  "id": "c39d239d",
+  "key": "1-100 MB",
+  "tr": "1-100 MB",
+  "en": "1-100 MB"
+ },
+ {
+  "id": "6e9ae037",
+  "key": "100 MB'tan büyük",
+  "tr": "100 MB'tan büyük",
+  "en": "Over 100 MB"
+ },
+ {
+  "id": "13e95744",
+  "key": "Filtreye uyan öğe yok.",
+  "tr": "Filtreye uyan öğe yok.",
+  "en": "No items match the filter."
+ },
+ {
+  "id": "6409698a",
+  "key": "Seçimi temizle",
+  "tr": "Seçimi temizle",
+  "en": "Clear selection"
+ },
+ {
+  "id": "aebdc637",
+  "key": "Yol",
+  "tr": "Yol",
+  "en": "Path"
+ },
+ {
+  "id": "00f94df1",
+  "key": "Açılma",
+  "tr": "Açılma",
+  "en": "Opened"
+ },
+ {
+  "id": "a2061800",
+  "key": "Auto-play videos in preview",
+  "tr": "Auto-play videos in preview",
+  "en": "Auto-play videos in preview"
+ },
+ {
+  "id": "04b59a6f",
+  "key": "Automatically start playing video files when selected in the preview pane",
+  "tr": "Automatically start playing video files when selected in the preview pane",
+  "en": "Automatically start playing video files when selected in the preview pane"
+ },
+ {
+  "id": "d1a430c4",
+  "key": "Dil değişince göster",
+  "tr": "Dil değişince göster",
+  "en": "Show the language when it changes"
+ },
+ {
+  "id": "b229d62f",
+  "key": "Klavye dili değişince (Win+Boşluk, Alt+Shift ya da başka bir yolla) yeni dilin kısa adı bir anlığına yazı imlecinin yanında, imleç bulunamazsa fare işaretçisinin yanında görünür.",
+  "tr": "Klavye dili değişince (Win+Boşluk, Alt+Shift ya da başka bir yolla) yeni dilin kısa adı bir anlığına yazı imlecinin yanında, imleç bulunamazsa fare işaretçisinin yanında görünür.",
+  "en": "When the keyboard language changes (Win+Space, Alt+Shift or any other way), the new language's short name shows for a moment next to the text cursor, or next to the mouse pointer when the cursor cannot be found."
+ },
+ {
+  "id": "371f6a77",
+  "key": "Sistem sesleri",
+  "tr": "Sistem sesleri",
+  "en": "System sounds"
+ },
+ {
+  "id": "a6eabdbb",
+  "key": "Ses simgesi uygulama seslerini açsın",
+  "tr": "Ses simgesi uygulama seslerini açsın",
+  "en": "Volume button opens the app mixer"
+ },
+ {
+  "id": "b10b3ed5",
+  "key": "Dock'taki ses simgesine tıklayınca denetim merkezi uygulama sesleri açık gelir: her çıkış aygıtı kendi ses düzeyiyle, altında o aygıtta çalan uygulamalar simgeleri ve kendi düzeyleriyle. Simgenin üstünde fare tekerleği yine sistemin sesini değiştirir. Yalnızca rustyfiles denetim merkezi kullanılırken.",
+  "tr": "Dock'taki ses simgesine tıklayınca denetim merkezi uygulama sesleri açık gelir: her çıkış aygıtı kendi ses düzeyiyle, altında o aygıtta çalan uygulamalar simgeleri ve kendi düzeyleriyle. Simgenin üstünde fare tekerleği yine sistemin sesini değiştirir. Yalnızca rustyfiles denetim merkezi kullanılırken.",
+  "en": "A click on the dock's volume button opens the control centre with the app volumes out: every output device with its own level, and under it the apps that play on that device, each with its icon and its own level. The mouse wheel over the button still changes the system volume. Only while the 3Efiles control centre is in use."
+ },
+ {
+  "id": "4f015da6",
+  "key": "İmleç hareket bulanıklığı",
+  "tr": "İmleç hareket bulanıklığı",
+  "en": "Pointer motion blur"
+ },
+ {
+  "id": "5e2a71be",
+  "key": "Hızlıyken gerçek imleci gizle",
+  "tr": "Hızlıyken gerçek imleci gizle",
+  "en": "Hide the real pointer when fast"
+ },
+ {
+  "id": "d28b1c2a",
+  "key": "Sallayınca imleci büyüt",
+  "tr": "Sallayınca imleci büyüt",
+  "en": "Shake the pointer to make it bigger"
+ },
+ {
+  "id": "49016afd",
+  "key": "İmleç hareket bulanıklığı, sallayınca büyüyen imleç",
+  "tr": "İmleç hareket bulanıklığı, sallayınca büyüyen imleç",
+  "en": "Pointer motion blur, a pointer that grows when shaken"
+ },
+ {
+  "id": "3fb0a5ee",
+  "key": "Mac'teki gibi: fareyi hızlıca sağa sola sallayınca imleç büyür, kaybolduğunda kolayca bulunur; durunca eski boyutuna döner.",
+  "tr": "Mac'teki gibi: fareyi hızlıca sağa sola sallayınca imleç büyür, kaybolduğunda kolayca bulunur; durunca eski boyutuna döner.",
+  "en": "As on a Mac: shake the mouse quickly from side to side and the pointer grows, so it is easy to find when lost; it goes back to its size when you stop."
+ },
+ {
+  "id": "97a0cd27",
+  "key": "Fare çok hızlı giderken imleç gizlenir, yalnızca bulanıklık görünür; yavaşlayınca ya da durunca hemen geri gelir.",
+  "tr": "Fare çok hızlı giderken imleç gizlenir, yalnızca bulanıklık görünür; yavaşlayınca ya da durunca hemen geri gelir.",
+  "en": "While the mouse moves very fast the pointer is hidden and only the blur shows; it comes back as soon as the mouse slows or stops."
+ },
+ {
+  "id": "6ec5b0f6",
+  "key": "Fare hızlı hareket ederken imlecin arkasında, kendi resminin soluklaşan kopyalarından bir iz. Bütün ekranlarda ve her programda. Tam ekran oyunlarda ve sunumlarda çizilmez.",
+  "tr": "Fare hızlı hareket ederken imlecin arkasında, kendi resminin soluklaşan kopyalarından bir iz. Bütün ekranlarda ve her programda. Tam ekran oyunlarda ve sunumlarda çizilmez.",
+  "en": "While the mouse moves fast, a trail of fading copies of the pointer's own picture behind it. On every screen and over every program. Not drawn over full-screen games and presentations."
+ },
+ {
+  "id": "d066065a",
+  "key": "Opaklık",
+  "tr": "Opaklık",
+  "en": "Opacity"
+ },
+ {
+  "id": "6aae2d2c",
+  "key": "İz uzunluğu",
+  "tr": "İz uzunluğu",
+  "en": "Trail length"
+ },
+ {
+  "id": "b861bbb7",
+  "key": "Başlangıç hızı",
+  "tr": "Başlangıç hızı",
+  "en": "Start speed"
+ },
+ {
+  "id": "e92b0f15",
+  "key": "İmlece en yakın kopyanın ne kadar belirgin olacağı.",
+  "tr": "İmlece en yakın kopyanın ne kadar belirgin olacağı.",
+  "en": "How strong the copy nearest the pointer is."
+ },
+ {
+  "id": "640ab134",
+  "key": "İzin imlecin yolunu kaç milisaniye geriden izleyeceği. Uzun iz daha çok bulanık görünür.",
+  "tr": "İzin imlecin yolunu kaç milisaniye geriden izleyeceği. Uzun iz daha çok bulanık görünür.",
+  "en": "How many milliseconds of the pointer's path the trail follows. A longer trail looks more blurred."
+ },
+ {
+  "id": "03fc5f1c",
+  "key": "İzin hangi hızdan sonra başlayacağı, saniyede santimetre. Yavaş harekette iz olmaz.",
+  "tr": "İzin hangi hızdan sonra başlayacağı, saniyede santimetre. Yavaş harekette iz olmaz.",
+  "en": "From what speed on the trail shows, in centimetres a second. Slow movement leaves no trail."
+ },
+ {
+  "id": "9e38503d",
+  "key": "Son kullanılanlardan kaldır",
+  "tr": "Son kullanılanlardan kaldır",
+  "en": "Remove from recent items"
+ },
+ {
+  "id": "f1891c4a",
+  "key": "Narrow window preview",
+  "tr": "Narrow window preview",
+  "en": "Narrow window preview"
+ },
+ {
+  "id": "1c38f67f",
+  "key": "Preview pane behavior on narrow or vertical monitors: Close, Float over list, or Normal (always open)",
+  "tr": "Preview pane behavior on narrow or vertical monitors: Close, Float over list, or Normal (always open)",
+  "en": "Preview pane behavior on narrow or vertical monitors: Close, Float over list, or Normal (always open)"
+ },
+ {
+  "id": "4c816225",
+  "key": "Float",
+  "tr": "Float",
+  "en": "Float"
+ },
+ {
+  "id": "8f27d690",
+  "key": "Normal (always open)",
+  "tr": "Normal (always open)",
+  "en": "Normal (always open)"
+ },
+ {
+  "id": "aad19b4e",
+  "key": "Dock saydamlığı",
+  "tr": "Dock saydamlığı",
+  "en": "Dock opacity"
+ },
+ {
+  "id": "f27fab29",
+  "key": "Dock adalarının yoğunluğunu ayarlar (%0 tamamen şeffaf, %100 tam yoğun). Değiştirilmedikçe cam ve düz arka plan varsayılan görünümünü korur.",
+  "tr": "Dock adalarının yoğunluğunu ayarlar (%0 tamamen şeffaf, %100 tam yoğun). Değiştirilmedikçe cam ve düz arka plan varsayılan görünümünü korur.",
+  "en": "Adjusts how opaque the Dock islands are (0% fully clear, 100% dense). Unless changed, both glass and solid background keep their default appearance."
+ },
+ {
+  "id": "b8668082",
+  "key": "Başlat düğmesi simgesi",
+  "tr": "Başlat düğmesi simgesi",
+  "en": "Start button icon"
+ },
+ {
+  "id": "0a06e309",
+  "key": "Dock'taki Başlat düğmesi için özel bir resim seçin (PNG, SVG, ICO, JPG, WebP). Varsayılan 4 kareli logoya dönmek için sıfırlayın.",
+  "tr": "Dock'taki Başlat düğmesi için özel bir resim seçin (PNG, SVG, ICO, JPG, WebP). Varsayılan 4 kareli logoya dönmek için sıfırlayın.",
+  "en": "Choose a custom image for the Dock's Start button (PNG, SVG, ICO, JPG, WebP). Reset to return to the default 4-square logo."
+ },
+ {
+  "id": "70a9cc48",
+  "key": "Açık camda simgelerin altında gölge",
+  "tr": "Açık camda simgelerin altında gölge",
+  "en": "Shadow under icons on light glass"
+ },
+ {
+  "id": "b3de6b13",
+  "key": "Dock'un camı açık renge döndüğünde beyaz ve açık gri simgeler görünür kalır.",
+  "tr": "Dock'un camı açık renge döndüğünde beyaz ve açık gri simgeler görünür kalır.",
+  "en": "White and light grey icons stay visible when the Dock's glass turns light."
+ },
+ {
+  "id": "95d60be7",
+  "key": "Hide system tray icon",
+  "tr": "Hide system tray icon",
+  "en": "Hide system tray icon"
+ },
+ {
+  "id": "6ed27dc8",
+  "key": "Keep running in the background without showing an icon in the notification area",
+  "tr": "Keep running in the background without showing an icon in the notification area",
+  "en": "Keep running in the background without showing an icon in the notification area"
+ },
+ {
+  "id": "eb128f4b",
+  "key": "Güncel",
+  "tr": "Güncel",
+  "en": "Up to date"
+ },
+ {
+  "id": "77d31083",
+  "key": "HyperTask ayarları",
+  "tr": "HyperTask ayarları",
+  "en": "HyperTask settings"
+ },
+ {
+  "id": "8320a5bf",
+  "key": "Zorla durdur",
+  "tr": "Zorla durdur",
+  "en": "Force stop"
+ },
+ {
+  "id": "f6332964",
+  "key": "Bağlantı kesildi",
+  "tr": "Bağlantı kesildi",
+  "en": "Disconnected"
+ },
+ {
+  "id": "bd58215e",
+  "key": "Yeniden bağlan",
+  "tr": "Yeniden bağlan",
+  "en": "Reconnect"
+ },
+ {
+  "id": "4fc19ee7",
+  "key": "Yeniden bağlanıyor…",
+  "tr": "Yeniden bağlanıyor…",
+  "en": "Reconnecting…"
+ },
+ {
+  "id": "ff7d1304",
+  "key": "Bu aygıt kullanımda. Zorla durdurmak kaydedilmemiş verileri kaybettirebilir.",
+  "tr": "Bu aygıt kullanımda. Zorla durdurmak kaydedilmemiş verileri kaybettirebilir.",
+  "en": "This device is in use. Forcing it to stop may lose unsaved data."
+ },
+ {
+  "id": "50c70876",
+  "key": "Zorla durdurmak için yönetici yardımcısı gerekli: Ayarlar → Gelişmiş",
+  "tr": "Zorla durdurmak için yönetici yardımcısı gerekli: Ayarlar → Gelişmiş",
+  "en": "Force stop needs the administrator helper: Settings → Advanced"
+ },
+ {
+  "id": "e6f51188",
+  "key": "Aygıt zorla durdurulamadı",
+  "tr": "Aygıt zorla durdurulamadı",
+  "en": "The device could not be force-stopped"
+ },
+ {
+  "id": "e895942c",
+  "key": "Aygıt yeniden bağlanamadı",
+  "tr": "Aygıt yeniden bağlanamadı",
+  "en": "The device could not be reconnected"
+ },
+ {
+  "id": "9b9e4abd",
+  "key": "USB sürücüsünü zorla durdur / yeniden bağla",
+  "tr": "USB sürücüsünü zorla durdur / yeniden bağla",
+  "en": "Force-stop the USB drive / reconnect it"
+ },
+ {
+  "id": "887f90a3",
+  "key": "Kısayol ilk çıkarılabilir USB sürücüsünü zorla durdurur; durdurulmuş bir sürücü varsa onu yeniden bağlar. Zorla durdurma yönetici yardımcısını ister",
+  "tr": "Kısayol ilk çıkarılabilir USB sürücüsünü zorla durdurur; durdurulmuş bir sürücü varsa onu yeniden bağlar. Zorla durdurma yönetici yardımcısını ister",
+  "en": "The shortcut force-stops the first removable USB drive; if a drive is stopped it reconnects it instead. Force-stopping needs the administrator helper"
+ },
+ {
+  "id": "bf8e9214",
+  "key": "Kısayol seçin",
+  "tr": "Kısayol seçin",
+  "en": "Choose a shortcut"
+ },
+ {
+  "id": "5e98f72b",
+  "key": "Pil azaldı",
+  "tr": "Pil azaldı",
+  "en": "Battery low"
+ },
+ {
+  "id": "d7cba96d",
+  "key": "Pilde",
+  "tr": "Pilde",
+  "en": "On battery"
+ },
+ {
+  "id": "7f2df6be",
+  "key": "Çıkarılabilir",
+  "tr": "Çıkarılabilir",
+  "en": "Safe to remove"
+ },
+ {
+  "id": "fce8a705",
+  "key": "Sağdan sola düzen (RTL)",
+  "tr": "Sağdan sola düzen (RTL)",
+  "en": "Right-to-left layout (RTL)"
+ },
+ {
+  "id": "b1f4a21d",
+  "key": "Arapça gibi sağdan sola yazılan diller için. Açıkken aşağıdaki seçenekler neyin yansıtılacağını belirler.",
+  "tr": "Arapça gibi sağdan sola yazılan diller için. Açıkken aşağıdaki seçenekler neyin yansıtılacağını belirler.",
+  "en": "For languages written right to left, such as Arabic. While it is on, the options below choose what is mirrored."
+ },
+ {
+  "id": "dba57fad",
+  "key": "Pencereleri yansıt",
+  "tr": "Pencereleri yansıt",
+  "en": "Mirror the windows"
+ },
+ {
+  "id": "e566fe17",
+  "key": "Kenar çubuğu sağa, pencere düğmeleri sola geçer; düğmeler ve sütunlar ters sıraya girer.",
+  "tr": "Kenar çubuğu sağa, pencere düğmeleri sola geçer; düğmeler ve sütunlar ters sıraya girer.",
+  "en": "The sidebar goes to the right and the window buttons to the left; buttons and columns turn round."
+ },
+ {
+  "id": "c7e9f3d3",
+  "key": "Dock'un iki ucunu değiştir",
+  "tr": "Dock'un iki ucunu değiştir",
+  "en": "Swap the Dock's ends"
+ },
+ {
+  "id": "04587638",
+  "key": "Alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.",
+  "tr": "Alttaki Dock'ta Başlat ve arama sağ uca, saat ve bildirimler sol uca geçer.",
+  "en": "On the bottom Dock, Start and search go to the right end, the clock and the notifications to the left end."
+ },
+ {
+  "id": "6371f9a0",
+  "key": "Dock simgelerini sağdan sola diz",
+  "tr": "Dock simgelerini sağdan sola diz",
+  "en": "Line the Dock's icons up from the right"
+ },
+ {
+  "id": "3cc38dcb",
+  "key": "Sabitlenen uygulamalar sağdan başlar; Başlat ve saat adaları da sağdan sola dizilir. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
+  "tr": "Sabitlenen uygulamalar sağdan başlar; Başlat ve saat adaları da sağdan sola dizilir. Bu açıkken simgeler sürüklenerek yeniden sıralanamaz.",
+  "en": "Pinned apps start at the right; the Start and clock islands also read right to left. While this is on, icons cannot be dragged into another order."
+ },
+ {
+  "id": "a0d3a96b",
+  "key": "Tarayıcıda aç",
+  "tr": "Tarayıcıda aç",
+  "en": "Open in browser"
+ },
+ {
+  "id": "ac3468ad",
+  "key": "Önceki aramalar",
+  "tr": "Önceki aramalar",
+  "en": "Previous searches"
+ },
+ {
+  "id": "bedd17fb",
+  "key": "Alt+↑↓: taşı",
+  "tr": "Alt+↑↓: taşı",
+  "en": "Alt+↑↓: move"
+ },
+ {
+  "id": "e5d3f00d",
+  "key": "Delete: listeden kaldır",
+  "tr": "Delete: listeden kaldır",
+  "en": "Delete: remove from list"
+ },
+ {
+  "id": "45ed2bc0",
+  "key": "Esc: ana sayfa",
+  "tr": "Esc: ana sayfa",
+  "en": "Esc: home"
+ },
+ {
+  "id": "689e05ed",
+  "key": "{name} kendi içine ya da kendi alt klasörüne kopyalanamaz ya da taşınamaz. Hiçbir şey değiştirilmedi.",
+  "tr": "{name} kendi içine ya da kendi alt klasörüne kopyalanamaz ya da taşınamaz. Hiçbir şey değiştirilmedi.",
+  "en": "{name} cannot be copied or moved into itself or into one of its own subfolders. Nothing was changed."
+ },
+ {
+  "id": "cb4c6a9a",
+  "key": "Yeterli yer yok: arşiv {need} olarak açılıyor, hedefte {free} boş yer var.",
+  "tr": "Yeterli yer yok: arşiv {need} olarak açılıyor, hedefte {free} boş yer var.",
+  "en": "Not enough space: the archive unpacks to {need} and the destination has {free} free."
  }
 ]
