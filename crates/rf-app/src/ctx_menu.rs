@@ -219,8 +219,9 @@ impl FolderView {
         // background task as the handlers: `programs_for` is a registry read, `get_image` a
         // shell call, and neither may run on the UI executor this coroutine runs on.
         let ow_first = if background { None } else { items.first().cloned() };
+        let others_ext = ow_ext.clone();
         cx.spawn(async move |_, cx| {
-            let (apps, own) = cx
+            let (apps, own, others) = cx
                 .background_spawn(async move {
                     let apps = rx_ow.await.unwrap_or_default();
                     let own: Vec<OwnProgram> = ow_first
@@ -232,12 +233,17 @@ impl FolderView {
                             (program, icon)
                         })
                         .collect();
-                    (apps, own)
+                    // Linux has no chooser to hand "Choose another app" to: its programs are a submenu, read here too
+                    #[cfg(target_os = "linux")]
+                    let others = others_ext.as_deref().map(rf_win::openwith::other_apps).unwrap_or_default();
+                    #[cfg(not(target_os = "linux"))]
+                    let others: Vec<rf_win::openwith::App> = { let _ = others_ext; Vec::new() };
+                    (apps, own, others)
                 })
                 .await;
             let _ = cx.update(|cx| {
                 if let Some(m) = ow_weak.upgrade() {
-                    let pending = open_with_pending(&ow_me, own, ow_ext.clone(), apps, ow_items.clone(), cx);
+                    let pending = open_with_pending(&ow_me, own, ow_ext.clone(), apps, others, ow_items.clone(), cx);
                     m.update(cx, |m, cx| m.set_pending("openwith", pending, cx));
                 }
             });
@@ -697,6 +703,16 @@ impl FolderView {
                     rf_win::sta::run(move |owner| {
                         if let Err(e) = rf_win::ctxmenu::invoke_verb(owner, &ShellTarget::One(p), "mount", cursor()) {
                             log::warn!("mount: {e:#}");
+                        }
+                    });
+                }));
+            } else if rf_win::fileactions::is_inf(&p) && !in_archive && rf_win::fileactions::has_verb(&p, "install") {
+                // a setup information file: the Install verb Windows gives it which was only under Show more options (issue 3375)
+                v.push(Item::action(t!("Kur"), icon(L::Package), move |_, _| {
+                    let p = p.clone();
+                    rf_win::sta::run(move |owner| {
+                        if let Err(e) = rf_win::ctxmenu::invoke_verb(owner, &ShellTarget::One(p), "install", cursor()) {
+                            log::warn!("inf install: {e:#}");
                         }
                     });
                 }));
@@ -1243,11 +1259,16 @@ impl FolderView {
                 compress_menu(&sel)
             }
             BarMenu::Extract => {
-                let sel = self.selection_paths();
-                if sel.is_empty() || !sel.iter().all(|p| rf_archive::is_supported(p)) {
-                    return;
+                // inside an archive: the archive that is open (its members are not files to extract one by one)
+                if let Some(archive) = self.location().path().and_then(crate::archive_view::open_archive_by_name) {
+                    extract_menu(&[archive])
+                } else {
+                    let sel = self.selection_paths();
+                    if sel.is_empty() || !sel.iter().all(|p| rf_archive::is_supported(p)) {
+                        return;
+                    }
+                    extract_menu(&sel)
                 }
-                extract_menu(&sel)
             }
             BarMenu::Ferry => {
                 let sel = self.selection_paths();
@@ -1358,16 +1379,25 @@ impl FolderView {
             BarMenu::View { dual, shelf } => {
                 let mut v = layout_items(&me, self.view_mode, self.grid_style, cx);
                 v.push(Item::Separator);
-                v.push(
-                    Item::action(t!("Gizli öğeleri göster"), icon(L::Eye), act(&me, |v, _, cx| v.toggle_hidden(cx)))
-                        .checked(self.filter.show_hidden)
-                        .hint(crate::keymap_editor::menu_keys("Ctrl+H", cx)),
-                );
-                v.push(
-                    Item::action(t!("Çift panel"), icon(L::Columns2), |w, cx| w.dispatch_action(Box::new(crate::actions::ToggleDualPane), cx))
-                        .checked(dual)
-                        .hint("Ctrl+Shift+D"),
-                );
+                // (an item pinned to the command bar is left out here, so it is not offered twice: discussion 2971)
+                let pinned = {
+                    let st = cx.global::<crate::settings::Settings>();
+                    |key: &str| crate::toolbar_layout::view_item_pinned(st.show_toolbar, &st.toolbar_extra, key)
+                };
+                if !pinned("hidden") {
+                    v.push(
+                        Item::action(t!("Gizli öğeleri göster"), icon(L::Eye), act(&me, |v, _, cx| v.toggle_hidden(cx)))
+                            .checked(self.filter.show_hidden)
+                            .hint(crate::keymap_editor::menu_keys("Ctrl+H", cx)),
+                    );
+                }
+                if !pinned("dual") {
+                    v.push(
+                        Item::action(t!("Çift panel"), icon(L::Columns2), |w, cx| w.dispatch_action(Box::new(crate::actions::ToggleDualPane), cx))
+                            .checked(dual)
+                            .hint("Ctrl+Shift+D"),
+                    );
+                }
                 if dual {
                     v.push(
                         Item::action(t!("Panelleri karşılaştır"), icon(L::GitCompareArrows), |w, cx| w.dispatch_action(Box::new(crate::actions::ComparePanes), cx))
@@ -1375,7 +1405,9 @@ impl FolderView {
                             .hint("Shift+F2"),
                     );
                 }
-                v.push(Item::action(t!("Raf"), icon(L::Inbox), |w, cx| w.dispatch_action(Box::new(crate::actions::ToggleShelf), cx)).checked(shelf));
+                if !pinned("shelf") {
+                    v.push(Item::action(t!("Raf"), icon(L::Inbox), |w, cx| w.dispatch_action(Box::new(crate::actions::ToggleShelf), cx)).checked(shelf));
+                }
                 v
             }
         };
@@ -1393,7 +1425,12 @@ impl FolderView {
 }
 
 fn own_new_items(me: &Me) -> Vec<Item> {
-    vec![own_new_folder(me), own_new_text(me)]
+    vec![own_new_folder(me), own_new_many(me), own_new_text(me)]
+}
+
+/// Folders from a list of names, one per line (issue 2428).
+fn own_new_many(me: &Me) -> Item {
+    Item::action(t!("Listeden klasörler…"), icon(L::FolderPlus), act(me, |v, w, cx| v.create_many_folders(w, cx)))
 }
 
 fn own_new_folder(me: &Me) -> Item {
@@ -1830,8 +1867,8 @@ fn convert_menu(items: &[PathBuf], targets: &[rf_convert::PictureFormat]) -> Vec
                 if shift_down() {
                     convert_options_dialog(items.clone(), format, window, cx);
                 } else {
-                    let options = crate::convert_defaults::rows(cx, &format!("picture:{}", format.label()), 4)
-                        .map(|v| convert_options(v[0], v[1], v[2], v[3]))
+                    let options = crate::convert_defaults::rows(cx, &convert_key(format), 4)
+                        .map(|v| convert_options(format, v[0], v[1], v[2], v[3]))
                         .unwrap_or_default();
                     crate::status_center::convert_pictures(cx, items.clone(), format, options);
                 }
@@ -1846,14 +1883,27 @@ fn convert_menu(items: &[PathBuf], targets: &[rf_convert::PictureFormat]) -> Vec
 /// The qualities and the longest sides the options dialog offers.
 const CONVERT_QUALITIES: [u8; 6] = [60, 75, 85, 90, 95, 100];
 const CONVERT_SIDES: [u32; 5] = [4000, 2560, 1920, 1280, 800];
+/// The sizes an icon file can hold (issue 2947): the dialog offered 4000 px for ICO, which no icon file can mean.
+const CONVERT_ICO_SIDES: [u32; 7] = [256, 128, 64, 48, 32, 24, 16];
+
+/// Where a format's kept dialog rows live. The ICO key is its own: rows kept under the old key name the old
+/// longest sides (4000 and down) and would read as icon sizes at the same places (issue 2947).
+fn convert_key(format: rf_convert::PictureFormat) -> String {
+    if format == rf_convert::PictureFormat::Ico { "picture:ICO:icon".to_string() } else { format!("picture:{}", format.label()) }
+}
+
+/// The longest sides the dialog offers for `format`: an ICO gets only the sizes an icon file can hold.
+fn convert_sides(format: rf_convert::PictureFormat) -> &'static [u32] {
+    if format == rf_convert::PictureFormat::Ico { &CONVERT_ICO_SIDES } else { &CONVERT_SIDES }
+}
 
 /// What the options dialog's two rows stand for: the quality at `quality` (the usual 90 when out of range) and the longest side at
 /// `side` (0: the picture's own size).
-fn convert_options(quality: usize, side: usize, metadata: usize, frames: usize) -> rf_convert::PictureOptions {
+fn convert_options(format: rf_convert::PictureFormat, quality: usize, side: usize, metadata: usize, frames: usize) -> rf_convert::PictureOptions {
     use rf_convert::Metadata;
     rf_convert::PictureOptions {
         quality: CONVERT_QUALITIES.get(quality).copied().unwrap_or(90),
-        max_side: side.checked_sub(1).and_then(|i| CONVERT_SIDES.get(i)).copied(),
+        max_side: side.checked_sub(1).and_then(|i| convert_sides(format).get(i)).copied(),
         metadata: match metadata {
             1 => Metadata::KeepWithoutLocation,
             2 => Metadata::Keep,
@@ -1866,7 +1916,7 @@ fn convert_options(quality: usize, side: usize, metadata: usize, frames: usize) 
 
 #[cfg(test)]
 mod convert_tests {
-    use super::{archive_convert_targets, convert_options};
+    use super::{archive_convert_targets, convert_options, convert_sides};
 
     #[test]
     fn archives_are_offered_the_other_archive_formats() {
@@ -1882,19 +1932,24 @@ mod convert_tests {
 
     #[test]
     fn the_options_rows_stand_for_a_quality_and_a_longest_side() {
-        let plain = convert_options(3, 0, 0, 0);
+        use rf_convert::PictureFormat as F;
+        let plain = convert_options(F::Png, 3, 0, 0, 0);
         assert_eq!((plain.quality, plain.max_side), (90, None), "the rows as the dialog opens: what a plain click does");
         assert_eq!(plain, rf_convert::PictureOptions::default());
-        let small = convert_options(0, 3, 0, 0);
+        let small = convert_options(F::Png, 0, 3, 0, 0);
         assert_eq!((small.quality, small.max_side), (60, Some(1920)));
-        assert_eq!(convert_options(5, 5, 0, 0).max_side, Some(800));
+        assert_eq!(convert_options(F::Png, 5, 5, 0, 0).max_side, Some(800));
+        // an ICO is offered only the sizes an icon file can hold, never 4000 (issue 2947)
+        assert_eq!(convert_sides(F::Ico), [256, 128, 64, 48, 32, 24, 16]);
+        assert_eq!(convert_options(F::Ico, 3, 1, 0, 0).max_side, Some(256));
+        assert_eq!(convert_options(F::Ico, 3, 7, 0, 0).max_side, Some(16));
         // (a row out of range: the usual quality, the picture's own size, no notes)
-        let odd = convert_options(99, 99, 99, 0);
+        let odd = convert_options(F::Png, 99, 99, 99, 0);
         assert_eq!((odd.quality, odd.max_side, odd.metadata), (90, None, rf_convert::Metadata::Remove));
         // the notes and the frames
-        assert_eq!(convert_options(3, 0, 1, 0).metadata, rf_convert::Metadata::KeepWithoutLocation);
-        assert_eq!(convert_options(3, 0, 2, 1).metadata, rf_convert::Metadata::Keep);
-        assert!(convert_options(3, 0, 0, 1).first_frame_only && !convert_options(3, 0, 0, 0).first_frame_only);
+        assert_eq!(convert_options(F::Png, 3, 0, 1, 0).metadata, rf_convert::Metadata::KeepWithoutLocation);
+        assert_eq!(convert_options(F::Png, 3, 0, 2, 1).metadata, rf_convert::Metadata::Keep);
+        assert!(convert_options(F::Png, 3, 0, 0, 1).first_frame_only && !convert_options(F::Png, 3, 0, 0, 0).first_frame_only);
     }
 }
 
@@ -1905,7 +1960,7 @@ fn convert_options_dialog(items: Vec<PathBuf>, format: rf_convert::PictureFormat
     let side = std::rc::Rc::new(std::cell::Cell::new(0usize));
     let metadata = std::rc::Rc::new(std::cell::Cell::new(0usize));
     let frames = std::rc::Rc::new(std::cell::Cell::new(0usize));
-    let key = format!("picture:{}", format.label());
+    let key = convert_key(format);
     let (check, keep, reset) = crate::convert_defaults::prepare(cx, &key, &[&quality, &side, &metadata, &frames]);
     let mut choices = Vec::new();
     if format.lossy() {
@@ -1915,7 +1970,7 @@ fn convert_options_dialog(items: Vec<PathBuf>, format: rf_convert::PictureFormat
     }
     choices.push(Choice {
         label: t!("En uzun kenar").into(),
-        options: std::iter::once(SharedString::from(t!("Asıl boyut"))).chain(CONVERT_SIDES.iter().map(|s| SharedString::from(format!("{s} px")))).collect(),
+        options: std::iter::once(SharedString::from(t!("Asıl boyut"))).chain(convert_sides(format).iter().map(|s| SharedString::from(format!("{s} px")))).collect(),
         selected: side.clone(),
     });
     // the camera's notes, for the formats that can hold them
@@ -1940,7 +1995,7 @@ fn convert_options_dialog(items: Vec<PathBuf>, format: rf_convert::PictureFormat
         if keep.get() {
             crate::convert_defaults::save(cx, &key, &[&quality, &side, &metadata, &frames]);
         }
-        crate::status_center::convert_pictures(cx, items.clone(), format, convert_options(quality.get(), side.get(), metadata.get(), frames.get()));
+        crate::status_center::convert_pictures(cx, items.clone(), format, convert_options(format, quality.get(), side.get(), metadata.get(), frames.get()));
         Ok(())
     });
     let cancel = Button::new(t!("İptal"), Kind::Normal, |_, _, _| Ok(()));
@@ -1984,7 +2039,8 @@ fn extract_menu(items: &[PathBuf]) -> Vec<Item> {
     let named = if items.len() > 1 {
         t!("Her birini kendi klasörüne çıkar").to_string()
     } else {
-        format!("{} {}\\", t!("Klasöre çıkar:"), items.first().map(|i| crate::ops::archive_stem(i)).unwrap_or_default())
+        // the folder's own separator after its name: "archive/" on Linux and macOS, it said "archive\" there
+        format!("{} {}{}", t!("Klasöre çıkar:"), items.first().map(|i| crate::ops::archive_stem(i)).unwrap_or_default(), std::path::MAIN_SEPARATOR)
     };
     let pick = list.clone();
     vec![
@@ -2079,6 +2135,21 @@ pub(crate) fn open_in_inalterm(d: PathBuf) {
 
 /// "Open in Terminal as administrator" (Windows asks for permission). Off the UI thread, as [`open_terminal`].
 pub(crate) fn open_terminal_admin(d: PathBuf) {
+    // inalterm as the terminal chosen: it is the one that starts as administrator (the user, 2026-12-18: the row opened Windows
+    // Terminal whatever was chosen)
+    if rf_win::shell::is_inalterm_selected() && crate::addons::installed(INALTERM).is_some() {
+        let args: Vec<String> = inalterm_args(&d, crate::i18n::active().code(), crate::settings::theme_override()).iter().map(|a| a.to_string_lossy().into_owned()).collect();
+        std::thread::spawn(move || {
+            if !can_open_terminal(&d) {
+                return;
+            }
+            let Some(exe) = crate::addons::program(INALTERM) else { return };
+            if let Err(e) = rf_win::shell::run_elevated(&exe, &args, &d) {
+                log::warn!("inalterm (admin): could not start {}: {e:#}", exe.display());
+            }
+        });
+        return;
+    }
     std::thread::spawn(move || {
         if can_open_terminal(&d)
             && let Err(e) = rf_win::shell::open_terminal_admin(&d)
@@ -2670,7 +2741,8 @@ fn send_to_items(targets: Vec<SendTarget>, drives: Vec<(PathBuf, String, L)>, it
 /// work. The shell's classic "Open with" (the `openas` submenu) is not used any more: it was a
 /// submenu the shell fills when it opens, at the end of that work, which is what left it on
 /// "Loading…" (issue 2115).
-fn open_with_pending(me: &Me, own: Vec<OwnProgram>, ext: Option<String>, apps: Vec<rf_win::openwith::App>, items: Vec<PathBuf>, cx: &mut App) -> Pending {
+/// `others` (Linux): the programs of "Choose another app", which is then their submenu.
+fn open_with_pending(me: &Me, own: Vec<OwnProgram>, ext: Option<String>, apps: Vec<rf_win::openwith::App>, others: Vec<rf_win::openwith::App>, items: Vec<PathBuf>, cx: &mut App) -> Pending {
     let mut rows: Vec<Item> = own
         .into_iter()
         .map(|(program, picture)| {
@@ -2679,32 +2751,43 @@ fn open_with_pending(me: &Me, own: Vec<OwnProgram>, ext: Option<String>, apps: V
             Item::action(label, picture, act(me, move |v, window, cx| v.open_selection_in(program.clone(), window, cx)))
         })
         .collect();
-    match ext {
+    match &ext {
         Some(ext) => {
             if !apps.is_empty() && !rows.is_empty() {
                 rows.push(Item::Separator);
             }
             for app in &apps {
-                let (ext, name, items) = (ext.clone(), app.name.clone(), items.clone());
-                let picture = app.icon.as_ref().map(|i| fluent_menu::shell_menu_icon(i, cx)).unwrap_or_else(|| icon(L::AppWindow));
-                rows.push(Item::action(app.name.clone(), picture, move |_, cx| {
-                    let (ext, name, items) = (ext.clone(), name.clone(), items.clone());
-                    // an item inside an archive is extracted first (issue 2995)
-                    crate::archive_view::with_real_items(cx, items, move |real| {
-                        rf_win::sta::run(move |_| {
-                            if let Err(e) = rf_win::openwith::invoke(&ext, &name, &real) {
-                                log::warn!("open with {name:?}: {e:#}");
-                            }
-                        });
-                        Ok(())
-                    });
-                }));
+                rows.push(open_with_row(app, ext.clone(), items.clone(), cx));
             }
         }
         None => {}
     }
-    rows.push(Item::action(t!("Başka bir uygulama seç"), icon(L::LayoutGrid), act(me, |v, _, cx| v.open_with(cx))));
+    if let (false, Some(ext)) = (others.is_empty(), ext.as_ref()) {
+        let rows_of_others: Vec<Item> = others.iter().map(|app| open_with_row(app, ext.clone(), items.clone(), cx)).collect();
+        rows.push(Item::sub(t!("Başka bir uygulama seç"), icon(L::LayoutGrid), rows_of_others));
+    } else {
+        rows.push(Item::action(t!("Başka bir uygulama seç"), icon(L::LayoutGrid), act(me, |v, _, cx| v.open_with(cx))));
+    }
     Pending::Ready(Rc::new(rows))
+}
+
+/// One program's row of "Open with": it opens `items` with that program.
+fn open_with_row(app: &rf_win::openwith::App, ext: String, items: Vec<PathBuf>, cx: &mut App) -> Item {
+    // (opened by the handler's identity, never by its name: two programs can share one, issue 3725)
+    let id = app.id.clone();
+    let picture = app.icon.as_ref().map(|i| fluent_menu::shell_menu_icon(i, cx)).unwrap_or_else(|| icon(L::AppWindow));
+    Item::action(app.name.clone(), picture, move |_, cx| {
+        let (ext, id, items) = (ext.clone(), id.clone(), items.clone());
+        // an item inside an archive is extracted first (issue 2995)
+        crate::archive_view::with_real_items(cx, items, move |real| {
+            rf_win::sta::run(move |_| {
+                if let Err(e) = rf_win::openwith::invoke(&ext, &id, &real) {
+                    log::warn!("open with {id:?}: {e:#}");
+                }
+            });
+            Ok(())
+        });
+    })
 }
 
 /// Turns the shell menu into our three lazy lists: "Show more options" (what is left after
@@ -2777,7 +2860,7 @@ fn split_shell_items(me: &Me, session: u64, shell: Vec<ShellItem>, background: b
                 .filter(|c| !c.separator && !c.verb.eq_ignore_ascii_case("NewFolder") && !c.verb.eq_ignore_ascii_case(".txt"))
                 .collect();
             let link = rest.iter().position(|c| c.verb.eq_ignore_ascii_case("NewLink")).map(|i| rest.remove(i));
-            let mut items = vec![own_new_folder(me)];
+            let mut items = vec![own_new_folder(me), own_new_many(me)];
             if let Some(link) = link {
                 items.extend(to_items(me, session, std::slice::from_ref(&link), cx));
             }

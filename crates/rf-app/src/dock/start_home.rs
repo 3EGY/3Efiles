@@ -318,10 +318,10 @@ impl StartView {
         // "Son eklenen" (3Efiles) takes its room first, but never so much that the pinned grid is left with fewer than two rows
         let added_n = if self.overview { 0 } else { self.added.len().min(startrecent::ADDED_LIMIT) };
         let mut added_rows = added_n.div_ceil(page::REC_COLS);
-        while added_rows > 0 && page::home_layout(room - added_cost(added_rows), pins, for_layout).rows < 2 {
+        while added_rows > 0 && page::home_layout_in(self.dims, room - added_cost(added_rows), pins, for_layout).rows < 2 {
             added_rows -= 1;
         }
-        let layout = if self.overview { page::overview_layout(room, pins) } else { page::home_layout(room - added_cost(added_rows), pins, for_layout) };
+        let layout = if self.overview { page::overview_layout_in(self.dims, room, pins) } else { page::home_layout_in(self.dims, room - added_cost(added_rows), pins, for_layout) };
         self.layout = layout;
         self.grid_page = page::clamp_page(self.grid_page, layout.pages);
         if let Some(Spot::Rec(j)) = self.spot
@@ -377,7 +377,7 @@ impl StartView {
                 grid = grid.child(tile.absolute().left(px(col * CELL_W)).top(px(row * page::TILE_H)));
             }
         } else {
-            for row in shown.chunks(page::COLS) {
+            for row in shown.chunks(self.dims.cols) {
                 let mut line = h_flex().h(px(page::TILE_H)).flex_shrink_0();
                 for &i in row {
                     let Some(tile) = self.grid_tile(i, pal, theme, cx) else { continue };
@@ -745,6 +745,10 @@ mod tests {
         assert!(!Settings::default().dock_start_app_overview);
         assert!(!Settings::parse_lenient_pub("dock_start_recommended = true\n").unwrap().dock_start_app_overview);
         assert!(Settings::parse_lenient_pub("dock_start_app_overview = true\n").unwrap().dock_start_app_overview);
+        // the panel's size: 100 % unless chosen, kept through a save and a load
+        assert_eq!(Settings::default().dock_start_size, 100);
+        assert_eq!(Settings::parse_lenient_pub("theme = \"dark\"\n").unwrap().dock_start_size, 100);
+        assert_eq!(Settings::parse_lenient_pub("dock_start_size = 130\n").unwrap().dock_start_size, 130);
     }
 
     #[test]
