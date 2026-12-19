@@ -224,26 +224,26 @@ incremental = true
 # 3Efiles: the same rf-gpui revision plus a right-to-left layout for Arabic, Hebrew and Persian (github.com/3EGY/rf-gpui,
 # branch `rf-rtl`, see its RTL-3EFILES.md). To follow rustyfiles, merge the revision it pins into `rf-rtl` and use the merge here.
 # Every gpui crate comes from it, and gpui-component 1.0 with the one line the newer GPUI needs (its `compat` folder).
-gpui_bench_metrics = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_derive_refineable = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui-macros = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_platform = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_platform_apple = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_platform_ios = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_platform_linux = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_platform_macos = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_platform_web = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_platform_windows = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_renderer_d3d11 = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_renderer_metal = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_renderer_wgpu = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_scheduler = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_shared_string = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_util = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_http_client = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_refineable = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui_sum_tree = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
-gpui-component = { git = "https://github.com/3EGY/rf-gpui", rev = "6d24c1e6e677699943325721818b1b984a92213f" }
+gpui_bench_metrics = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_derive_refineable = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui-macros = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_platform = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_platform_apple = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_platform_ios = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_platform_linux = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_platform_macos = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_platform_web = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_platform_windows = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_renderer_d3d11 = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_renderer_metal = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_renderer_wgpu = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_scheduler = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_shared_string = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_util = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_http_client = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_refineable = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui_sum_tree = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
+gpui-component = { git = "https://github.com/3EGY/rf-gpui", rev = "728da4fdab02fd7c1409da79491a68cab10df8b6" }
 # Velopack with one change: its downloads trust the Windows certificate store (issue 121), see vendor/velopack/VENDORED.md
 velopack = { path = "vendor/velopack" }

@@ -9289,16 +9289,20 @@ impl FolderView {
         // left column width"). The Name column has one too (`NAME_COL`).
         // (inside the column, with the line at its edge: the part of a handle that reached into the next column lay under that
         // column's header, which takes the press)
-        let handle = |ix: usize, cx: &mut Context<Self>| {
+        // 3Efiles: right to left a column ends at its LEFT edge, so the handle stands there (an absolute place keeps its physical
+        // side in the mirrored layout) and a drag to the left widens the column
+        let rtl = gpui_kit::layout_rtl();
+        let handle = move |ix: usize, cx: &mut Context<Self>| {
             div()
                 .id(("col-resize", ix))
                 .when(cut == Some(ix), |d| d.invisible())
                 .absolute()
-                .right_0()
+                .map(|d| if rtl { d.left_0() } else { d.right_0() })
                 .top_0()
                 .h_full()
                 .w(px(8.))
                 .flex()
+                // (the line inside is laid out mirrored with everything else: at the handle's end, it stands at the left right to left)
                 .justify_end()
                 .cursor_col_resize()
                 .child(div().w(px(1.)).h_full().bg(p.divider))
@@ -9388,6 +9392,8 @@ impl FolderView {
             .on_drag_move(cx.listener(|this, e: &DragMoveEvent<ColumnResize>, _, cx| {
                 let Some((ix, sx, sw)) = this.col_drag else { return };
                 let dx = f32::from(e.event.position.x) - sx;
+                // 3Efiles: right to left a column grows toward the left (its handle is on its left edge, see `handle`)
+                let dx = if gpui_kit::layout_rtl() { -dx } else { dx };
                 // The columns after Name scroll sideways (issues 342, 372): a column may grow past the pane's edge, and the Name column
                 // may take the pane up to a strip of the others. Nothing is hidden any more for being too wide.
                 if ix == NAME_COL {
