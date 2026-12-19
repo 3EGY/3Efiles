@@ -477,6 +477,9 @@ pub mod dock {
             }
         }
         pub fn set_radius(_r: f32) {}
+        // 3Efiles: the mirrored bottom dock and the reversed island rows are Windows' own dock; Settings sets them on every platform.
+        pub fn set_mirrored(_on: bool) {}
+        pub fn set_sides_reversed(_on: bool) {}
     }
     pub mod magnify {
         #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
