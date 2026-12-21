@@ -5874,7 +5874,8 @@ impl Workspace {
             .flex()
             .flex_col()
             .bg(p.titlebar_bg)
-            .border_r_1()
+            // 3Efiles: the divider on the edge beside the list, which is the left one right to left
+            .map(|d| if gpui_kit::layout_rtl() { d.border_l_1() } else { d.border_r_1() })
             .border_color(p.divider)
             .child(header)
             .child(new_tab)
@@ -10046,7 +10047,9 @@ impl Workspace {
             let dark = Palette::for_window(window).dark;
             // (over glass the screen shows the desktop behind the window, not the window's tint; before a new dialog finishes
             // presenting, it can show the caller app behind it, issue 851)
-            self.rail_peek_bg = rf_win::window::screen_color(crate::look::window::hwnd_of(window), at(3.), at(110.), at(height - 60.))
+            // (3Efiles: right to left the rail stands at the window's right edge)
+            let x = if gpui_kit::layout_rtl() { f32::from(window.viewport_size().width) - 3. } else { 3. };
+            self.rail_peek_bg = rf_win::window::screen_color(crate::look::window::hwnd_of(window), at(x), at(110.), at(height - 60.))
                 .filter(|_| self.glass_hwnd == 0)
                 .map(|[r, g, b]| Hsla::from(gpui_kit::rgb(u32::from(r) << 16 | u32::from(g) << 8 | u32::from(b))))
                 .filter(|c| rail_peek_color_matches(*c, dark));
@@ -10129,9 +10132,15 @@ fn resize_handle<T: Clone + 'static>(id: &'static str, payload: T, left: bool) -
         .top_0()
         .h_full()
         .w(px(6.))
-        .when(left, |d| d.left(px(-3.)))
-        // the sidebar's right edge: stay inside it, the content card is painted on top
-        .when(!left, |d| d.right_0())
+        // 3Efiles: in a right-to-left layout the panes stand mirrored while an absolute offset keeps its physical side, so the handle
+        // takes the other edge: the one beside the list
+        .map(|d| match (left, gpui_kit::layout_rtl()) {
+            (true, false) => d.left(px(-3.)),
+            (true, true) => d.right(px(-3.)),
+            // the sidebar's edge beside the list: stay inside it, the content card is painted on top
+            (false, false) => d.right_0(),
+            (false, true) => d.left_0(),
+        })
         .cursor_col_resize()
         // the press is the handle's alone: it reached the list and the preview under the handle too, which started a selection box
         // and dropped the previewed file (issue 202: "Resizing the preview pane ... starts selecting things and cancels the preview")
@@ -11252,6 +11261,7 @@ impl Render for Workspace {
                 .detach();
             }
         }
+        let rtl = gpui_kit::layout_rtl();
         let peek = (peek_wanted || self.rail_peek_closing).then(|| {
             self.sidebar_rail = false;
             self.set_tree_peek(true);
@@ -11263,15 +11273,17 @@ impl Render for Workspace {
                 .id("rail-peek")
                 .absolute()
                 .top_0()
-                .left_0()
+                // 3Efiles: an absolute offset keeps its physical side in a right-to-left layout, where the rail stands at the window's
+                // right: from `left_0` the full sidebar came out past the window's right edge and only its far end (the pin buttons)
+                // was left in view, over the rail. It comes out from the rail's right edge over the list instead.
+                .map(|d| if rtl { d.right_0() } else { d.left_0() })
                 .h_full()
                 .w(px(full_w))
                 // (the sidebar inside keeps its full width while the panel's own width moves: nothing in it is laid out anew)
                 .overflow_hidden()
                 .bg(rail_peek_bg_color(glass_on, self.rail_peek_bg.filter(|c| rail_peek_color_matches(*c, p.dark)), p.content_bg))
-                .border_r_1()
+                .map(|d| if rtl { d.border_l_1().rounded_l(theme::RADIUS) } else { d.border_r_1().rounded_r(theme::RADIUS) })
                 .border_color(p.border)
-                .rounded_r(theme::RADIUS)
                 .shadow_lg()
                 // the content under it gets no hover, drag or press while it is out (Discord, 2026-11-30: a folder's details card,
                 // the splitter's cursor and a marquee showed through it)
@@ -11280,7 +11292,16 @@ impl Render for Workspace {
                     this.rail_peek[1] = *h;
                     cx.notify();
                 }))
-                .child(div().h_full().w(px(full_w)).flex_shrink_0().child(full))
+                .child(
+                    div()
+                        .h_full()
+                        .w(px(full_w))
+                        .flex_shrink_0()
+                        // 3Efiles: right to left the sidebar is held at the panel's right edge, the rail's side, while the panel's width
+                        // grows to the left (mirrored, a child wider than its parent stood at its far end and came in from there)
+                        .when(rtl, |d| d.absolute().top_0().right_0())
+                        .child(full),
+                )
                 // the rail's own handle lies under this panel while it is out: the panel's edge sizes the sidebar too, so a rail made by
                 // dragging can be dragged wide again (a user on Discord, 2026-11-20: "now seems impossible")
                 .child(resize_handle("rail-peek-resize", ResizeSidebar, false));
@@ -12009,11 +12030,13 @@ impl Render for Workspace {
                         let s = cx.global::<crate::settings::Settings>();
                         // (the content card's right margin and border: none in the Explorer look, none at the right when compact)
                         let margin = if s.windows_file_explorer_theme || s.compact_window { 0. } else { 9. };
-                        let w = f32::from(e.bounds.right() - e.event.position.x) - margin;
+                        // 3Efiles: right to left the preview stands at the left, so it grows as the pointer moves right
+                        let w = if gpui_kit::layout_rtl() { f32::from(e.event.position.x - e.bounds.left()) } else { f32::from(e.bounds.right() - e.event.position.x) } - margin;
                         this.set_pane_width(false, w, cx);
                     }))
                     .on_drag_move(cx.listener(|this, e: &DragMoveEvent<ResizeSidebar>, _, cx| {
-                        let w = f32::from(e.event.position.x - e.bounds.left());
+                        // 3Efiles: right to left the sidebar stands at the right, so it grows as the pointer moves left
+                        let w = if gpui_kit::layout_rtl() { f32::from(e.bounds.right() - e.event.position.x) } else { f32::from(e.event.position.x - e.bounds.left()) };
                         this.set_pane_width(true, w, cx);
                     }))
                     .children(sidebar.map(|s| {
@@ -12022,7 +12045,7 @@ impl Render for Workspace {
                             .h_full()
                             .relative()
                             .flex_shrink_0()
-                            .when(windows_theme && !glass_peek, |d| d.border_r_1().border_color(p.divider))
+                            .when(windows_theme && !glass_peek, |d| (if rtl { d.border_l_1() } else { d.border_r_1() }).border_color(p.divider))
                             .child(div().h_full().when(glass_peek, |d| d.opacity(0.)).child(s))
                             .child(resize_handle("sidebar-resize", ResizeSidebar, false))
                             // on the rail, a pointer that RESTS opens the full sidebar over the content: a pointer only passing over
@@ -12205,7 +12228,8 @@ impl Render for Workspace {
                         // (h_flex centers its children; the column of bars and the file list must take the row's height)
                         .items_stretch()
                         .on_drag_move(cx.listener(|this, e: &DragMoveEvent<ResizeVtabs>, _, cx| {
-                            let w = f32::from(e.event.position.x - e.bounds.left());
+                            // 3Efiles: right to left the column of tabs stands at the right
+                            let w = if gpui_kit::layout_rtl() { f32::from(e.bounds.right() - e.event.position.x) } else { f32::from(e.event.position.x - e.bounds.left()) };
                             this.set_vertical_tabs_width(w, cx);
                         }))
                         .child(rail)
